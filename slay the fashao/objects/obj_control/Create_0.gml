@@ -20,6 +20,12 @@ stats = {
 swipe_started = false;
 
 //////////////////////////////////////////
+/// Audio
+//////////////////////////////////////////
+
+audio_play_sound(main, 1, true, 0.3)
+
+//////////////////////////////////////////
 /// Tokens
 //////////////////////////////////////////
 strength = defaults.STRENGHT;
@@ -509,6 +515,7 @@ function start_event(state_type) {
             log("=== GAME OVER ===")
             with(obj_token) { instance_destroy() }
             with(obj_enemy) { enemy_attacks = [0,0,0,0,0,0,0] }
+            audio_play_sound(death, 1, false, 1)
             spawn_token(TokenType.BASIC_RESTART, 0, 20)
             spawn_token(TokenType.BASIC_QUIT, 180, 20)            
             spawn_token(TokenType.BASIC_SCREENSHOT, 270, 20)
