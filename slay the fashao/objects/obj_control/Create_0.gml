@@ -41,6 +41,8 @@ inteligence_col = make_colour_rgb(68, 48, 186);
 player_hp = defaults.HP;
 player_max_hp = defaults.HP
 
+token_fatigue = 24;
+
 stamina_cd = 0;
 stamina_inc = 9;
 stamina_y = 0;

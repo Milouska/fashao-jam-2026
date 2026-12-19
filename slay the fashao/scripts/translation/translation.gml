@@ -27,6 +27,7 @@ global.en = {
     "ui.health": "Health",
     "ui.inventory": "Inventory",
     "ui.turn": "Turn {0}",
+	"ui.fatigue": "Token fatigue {0}"
 }
 
 global.zh = {
@@ -57,7 +58,8 @@ global.zh = {
     "ui.intelligence": "智力",
     "ui.health": "生命值",
     "ui.inventory": "背包",
-    "ui.turn": "第{0}回合"
+    "ui.turn": "第{0}回合",
+	"ui.fatigue": "代币疲劳 {0}"
 }
 
 global.BABYMODE = false

@@ -82,7 +82,7 @@ if (global.BABYMODE) {
     draw_text_color(t_x + 20, t_y + 40, "urance", g_col, g_col, g_col, g_col, 1);
     draw_text_color(t_x + 20, t_y + 60, "centration", g_col, g_col, g_col, g_col, 1);
     draw_text_color(t_x + 20, t_y + 80, "dom", g_col, g_col, g_col, g_col, 1);
-    draw_text_color(t_x + 20, t_y + 100, "eligence", g_col, g_col, g_col, g_col, 1);
+    draw_text_color(t_x + 20, t_y + 100, "elligence", g_col, g_col, g_col, g_col, 1);
 }
 
 //HP
