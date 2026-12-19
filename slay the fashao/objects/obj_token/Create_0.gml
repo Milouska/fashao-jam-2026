@@ -17,3 +17,16 @@ wisdom_dir_total = 0;
 //wisdom jump when no int
 token_jump_y = 0;
 token_jump_a = 0;
+
+function play_sound() {
+    audio_play_sound(
+        choose(sfx_token_1, sfx_token_2, sfx_token_3, sfx_token_4, sfx_token_5),
+        1,
+        false,
+        random_range(0.6, 1),
+        undefined,
+        random_range(1, 2)   
+    )
+}
+
+play_sound()

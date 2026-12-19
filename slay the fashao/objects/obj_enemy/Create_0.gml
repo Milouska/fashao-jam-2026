@@ -1,4 +1,4 @@
-//enemies
+ //enemies
 enum EnemyType {
 	BABY,
 	GIANT,
@@ -20,11 +20,21 @@ enum EnemyState {
 	DEATH
 }
 
+function play_bossight() {
+    
+}
+
 // Collection of enemy damage per turn. Damage is displayed by an amount of icons corresponding to the dmg
 enemy_turn_index = 0
 
 enemy_state = EnemyState.APPEAR;
 type = array_choose(global.enemy_pool)
+
+if (obj_control.queue_bossfight) {
+    audio_play_sound(sfx_start_bossfight, 1, false)
+} else {
+    audio_play_sound(sfx_start_fight, 1, false)
+}
 
 // Always fight this tall ass head baby in first combat
 if (obj_control.stats.enemies_killed == 0) {

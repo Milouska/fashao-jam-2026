@@ -7,3 +7,7 @@ direction = random(360);
 speed = random_range(6,14);
 vspeed *= 0.7;
 friction = 0.5;
+
+if (!audio_is_playing(sfx_fire)) {
+    audio_play_sound(sfx_fire, 1, true)
+}

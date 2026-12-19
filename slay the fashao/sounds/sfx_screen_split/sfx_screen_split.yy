@@ -1,18 +1,18 @@
 {
   "$GMSound":"v2",
-  "%Name":"main",
+  "%Name":"sfx_screen_split",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
   },
   "bitDepth":1,
-  "channelFormat":1,
+  "channelFormat":0,
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":148.5,
+  "duration":0.7826304,
   "exportDir":"",
-  "name":"main",
+  "name":"sfx_screen_split",
   "parent":{
     "name":"AUDIO",
     "path":"folders/AUDIO.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"main.wav",
+  "soundFile":"sfx_screen_split.wav",
   "volume":1.0,
 }

@@ -13,6 +13,7 @@ if (selected) {
 		token_flash.image_angle = image_angle;
 		token_flash.parent = id;
 	}
+    
 	if (selected_once = false) {
 		var token_flash = instance_create_depth(x,y,-100,obj_token_quickflash);
 		token_flash.image_index = type;
@@ -21,6 +22,8 @@ if (selected) {
 		token_flash.image_angle = image_angle;
 		token_flash.parent = id;
 		selected_once = true;
+        audio_play_sound(sfx_token_hit, 1, false, 1, 0, obj_control.token_select_pitch)
+        obj_control.token_select_pitch += 0.1
 	}
 }
 if (type < 5) {
@@ -38,6 +41,7 @@ if (type > 4) token_width = 24;
 if (instance_exists(obj_barier) && point_distance(x,y,room_width/2,room_height/2) > obj_barier.radius - token_width) {
 	direction = direction - 180 - angle_difference(direction-180,point_direction(x,y,room_width/2,room_height/2));
 	motion_add(point_direction(x,y,room_width/2,room_height/2), friction * 2);
+    play_sound()
 }
 
 token_jump_a = approach(token_jump_a, 0, 0.3);

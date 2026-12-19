@@ -1,4 +1,4 @@
-if (type = TokenType.WISDOM) and (selected = false) and (obj_control.turn_finished = false) and (instance_exists(obj_line)){
+if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_finished == false) and (instance_exists(obj_line)){
 	var dir = point_direction(x, y, mouse_x, mouse_y);
 	wisdom_dir_total += angle_difference(wisdom_prev_dir, dir);
 	wisdom_prev_dir = dir;
@@ -6,7 +6,7 @@ if (type = TokenType.WISDOM) and (selected = false) and (obj_control.turn_finish
 	if (abs(wisdom_dir_total) > 360) {
 		var has_int = true;
 		with(obj_control){
-			if (game_state = GameState.COMBAT) {
+			if (game_state == GameState.COMBAT) {
 				if (inteligence > 0) {
 					array_push(collided_tokens, other.id);
 					inteligence = approach(inteligence, 0, 1);
@@ -26,7 +26,7 @@ if (type = TokenType.WISDOM) and (selected = false) and (obj_control.turn_finish
 	        }
 		}
 		with(obj_token) {
-			if (type = TokenType.WISDOM) and (has_int) {
+			if (type == TokenType.WISDOM) and (has_int) {
 				wisdom_prev_dir = dir;
 				wisdom_dir_total = 0;
 			}

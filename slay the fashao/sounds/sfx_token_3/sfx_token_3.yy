@@ -1,18 +1,18 @@
 {
   "$GMSound":"v2",
-  "%Name":"death",
+  "%Name":"sfx_token_3",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
   },
   "bitDepth":1,
-  "channelFormat":1,
+  "channelFormat":0,
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":37.5,
+  "duration":0.92199546,
   "exportDir":"",
-  "name":"death",
+  "name":"sfx_token_3",
   "parent":{
     "name":"AUDIO",
     "path":"folders/AUDIO.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"death.wav",
+  "soundFile":"sfx_token_3.wav",
   "volume":1.0,
 }
