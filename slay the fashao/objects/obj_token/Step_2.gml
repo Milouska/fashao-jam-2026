@@ -4,20 +4,40 @@ if (type = TokenType.WISDOM) and (selected = false) and (obj_control.turn_finish
 	wisdom_prev_dir = dir;
 	
 	if (abs(wisdom_dir_total) > 360) {
+		var has_int = true;
 		with(obj_control){
-			array_push(collided_tokens, other.id)
+			if (game_state = GameState.COMBAT) {
+				if (inteligence > 0) {
+					array_push(collided_tokens, other.id);
+					inteligence = approach(inteligence, 0, 1);
+					//create int effect
+					var stat = instance_create_depth(32, 135, -4, obj_stat);
+					stat.type = TokenType.INTELIGENCE;
+					stat.target_x = other.x;
+					stat.target_y = other.y;
+				} else {
+					has_int = false;
+				}
+			}
 			// WHile walking, we skip the check
 	        if (game_state != GameState.COMBAT) {
+				array_push(collided_tokens, other.id);
 	            end_player_turn()
 	        }
 		}
 		with(obj_token) {
-			if (type = TokenType.WISDOM) {
+			if (type = TokenType.WISDOM) and (has_int) {
 				wisdom_prev_dir = dir;
 				wisdom_dir_total = 0;
 			}
 		}
-		selected = true;
+		if (has_int) {
+			selected = true;
+		} else {
+			wisdom_prev_dir = dir;
+			wisdom_dir_total = 0;
+			token_jump_a = pi;
+		}
 	}
 } else {
 	wisdom_dir_total = 0;

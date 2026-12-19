@@ -6,14 +6,21 @@ if (life > 0) {
 	image_xscale = lerp(image_xscale, 1.5, 0.2);
 	image_yscale = lerp(image_yscale, 1.5, 0.2);
 	life --;
+	if (target_x != 0) life --;
 } else {
-	if (instance_exists(obj_enemy) and obj_enemy.type = EnemyType.LEECH) and (damage = false) {
+	if (instance_exists(obj_enemy) and obj_enemy.type = EnemyType.LEECH) and (damage = false) and (target_x = 0) and (target_y = 0) {
 		x = lerp(x, obj_enemy.x, 0.1);
 		y = lerp(y, obj_enemy.y, 0.05);
 		if (point_distance(x,y,obj_enemy.x,obj_enemy.y) < 32) {
 			instance_destroy();
 		}
-	}else {
+	} else if (target_x != 0 or target_y != 0) {
+		x = lerp(x, target_x, 0.1);
+		y = lerp(y, target_y, 0.05);
+		if (point_distance(x,y,target_x, target_y) < 16) {
+			instance_destroy();
+		}
+	} else {
 		image_xscale = lerp(image_xscale, 0, 0.2);
 		image_yscale = lerp(image_yscale, 0, 0.2);
 		

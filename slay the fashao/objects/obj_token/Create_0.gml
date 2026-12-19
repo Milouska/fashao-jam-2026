@@ -13,3 +13,7 @@ spin = random_range(-4,4);
 //wisdom token select calculation
 wisdom_prev_dir = 0;
 wisdom_dir_total = 0;
+
+//wisdom jump when no int
+token_jump_y = 0;
+token_jump_a = 0;

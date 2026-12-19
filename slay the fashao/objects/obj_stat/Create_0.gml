@@ -10,3 +10,6 @@ life = random_range(15,30);
 col = c_white;
 
 damage = false;
+
+target_x = 0;
+target_y = 0;

@@ -39,3 +39,6 @@ if (instance_exists(obj_barier) && point_distance(x,y,room_width/2,room_height/2
 	direction = direction - 180 - angle_difference(direction-180,point_direction(x,y,room_width/2,room_height/2));
 	motion_add(point_direction(x,y,room_width/2,room_height/2), friction * 2);
 }
+
+token_jump_a = approach(token_jump_a, 0, 0.3);
+token_jump_y = abs(sin(token_jump_a)) * 16;
