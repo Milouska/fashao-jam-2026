@@ -29,7 +29,7 @@ token_select_pitch = 0.9
 function play_draw_end() {
     log("HELLOOO")
     
-    if (!audio_is_playing(sfx_draw_end)) {
+    if (!audio_is_playing(sfx_draw_end)) and (audio_is_playing(sfx_draw_sustain)){
         audio_play_sound(sfx_draw_end, 1, false)
     }
     

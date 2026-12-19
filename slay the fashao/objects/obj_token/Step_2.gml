@@ -38,6 +38,7 @@ if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_fini
 			wisdom_prev_dir = dir;
 			wisdom_dir_total = 0;
 			token_jump_a = pi;
+			audio_play_sound(sfx_wisdom_click, 1, false, 1, 0, random_range(0.8, 1.2));
 		}
 	}
 } else {
