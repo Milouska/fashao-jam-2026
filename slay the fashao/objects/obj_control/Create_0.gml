@@ -24,7 +24,7 @@ swipe_started = false;
 //////////////////////////////////////////
 
 audio_play_sound(sfx_main_theme, 1, true, 0.3)
-token_select_pitch = 1.25
+token_select_pitch = 0.9
 
 function play_draw_end() {
     log("HELLOOO")
@@ -132,7 +132,7 @@ function end_player_turn() {
         
     play_draw_end()
         
-    token_select_pitch = 1.25
+    token_select_pitch = 0.9
     turn_finished = true
     swipe_started = false
     collided_first_type = -1

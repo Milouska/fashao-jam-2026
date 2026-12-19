@@ -43,11 +43,7 @@ at gml_Script_start_player_turn@gml_Object_obj_control_Create_0
 
 nuke removes 2
 
-late game scaling needs to go way higher with damage + 
-
 add 4th boss fight
-
-maybe more tokens?
 
 audio
 

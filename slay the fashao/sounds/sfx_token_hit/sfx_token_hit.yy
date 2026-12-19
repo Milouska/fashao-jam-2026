@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.52174604,
+  "duration":1.9291157,
   "exportDir":"",
   "name":"sfx_token_hit",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"sfx_token_hit.wav",
-  "volume":0.43,
+  "volume":0.3,
 }
