@@ -20,10 +20,6 @@ enum EnemyState {
 	DEATH
 }
 
-function play_bossight() {
-    
-}
-
 // Collection of enemy damage per turn. Damage is displayed by an amount of icons corresponding to the dmg
 enemy_turn_index = 0
 

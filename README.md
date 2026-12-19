@@ -33,18 +33,14 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 ---
 
 #### TODO
-
-error while doing fireball and dying
-
-ERROR in action number 1
-of Create Event for object tunnel_background:
-Variable obj_enemy.type(100124, -2147483648) not set before reading it.
-at gml_Script_start_player_turn@gml_Object_obj_control_Create_0
-
-nuke removes 2
-
 add 4th boss fight
 
 audio
 
+audio: split impact sound and call start of it where it is now, call end of it obj_control > create > :352
+
 isntead of upgrading / levelling up everything, maybe do two random ones (for -2 show all)
+
+add an event
+
+make events sliiightly more rare
