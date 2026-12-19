@@ -22,8 +22,7 @@ if (selected) {
 		token_flash.image_angle = image_angle;
 		token_flash.parent = id;
 		selected_once = true;
-        audio_play_sound(sfx_token_hit, 1, false, 1, 0, obj_control.token_select_pitch)
-        obj_control.token_select_pitch += 0.1
+        //play_token_hit()
 	}
 }
 if (type < 5) {

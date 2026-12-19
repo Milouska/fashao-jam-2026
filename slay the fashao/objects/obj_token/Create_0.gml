@@ -29,4 +29,9 @@ function play_sound() {
     )
 }
 
+function play_token_hit() {
+    audio_play_sound(sfx_token_hit, 1, false, 1, 0, obj_control.token_select_pitch)
+    obj_control.token_select_pitch += 0.15
+}
+
 play_sound()

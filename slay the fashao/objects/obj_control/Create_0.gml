@@ -26,6 +26,16 @@ swipe_started = false;
 audio_play_sound(sfx_main_theme, 1, true, 0.3)
 token_select_pitch = 1
 
+function play_draw_end() {
+    log("HELLOOO")
+    
+    if (!audio_is_playing(sfx_draw_end)) {
+        audio_play_sound(sfx_draw_end, 1, false)
+    }
+    
+    audio_stop_sound(sfx_draw_sustain)
+}
+
 //////////////////////////////////////////
 /// Tokens
 //////////////////////////////////////////
@@ -119,6 +129,8 @@ function end_player_turn() {
 		}
 	}
 	with(obj_levelup_bg) state = 1;
+        
+    play_draw_end()
         
     token_select_pitch = 1
     turn_finished = true

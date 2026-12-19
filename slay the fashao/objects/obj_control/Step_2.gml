@@ -4,8 +4,10 @@ if (mouse_check_button_pressed(mb_left) && !turn_finished) {
     swipe_started = true;
     
     audio_play_sound(sfx_draw_start, 1, false)
-    call_later(10, time_source_units_frames, function() {
-        audio_play_sound(sfx_draw_sustain, 1, true)
+    call_later(5, time_source_units_frames, function() {
+        if(obj_control.swipe_started) {
+            audio_play_sound(sfx_draw_sustain, 1, true)
+        }
     })
     
     with(obj_token) {
@@ -92,6 +94,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 		
         array_push(collided_tokens, collidee.id)
         collidee.selected = true
+        collidee.play_token_hit()
         
         // WHile walking, we skip the check
         if (game_state != GameState.COMBAT) {
@@ -117,9 +120,6 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 }
 
 if (mouse_check_button_released(mb_left)) {
-    audio_play_sound(sfx_draw_end, 1, false)
-    audio_stop_sound(sfx_draw_sustain)
-    
     if (!turn_finished) {
         if (swipe_started && game_state == GameState.COMBAT) {     
             end_player_turn()
@@ -131,6 +131,7 @@ if (mouse_check_button_released(mb_left)) {
     }
     
     swipe_started = false;
+    play_draw_end()
 }
 
 mouse_xprevious = mouse_x;
