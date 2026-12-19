@@ -52,6 +52,7 @@ switch (enemy_state) {
 						image_xscale = 2;
 						image_yscale = 2;
 						damage --;
+                        audio_play_sound(sfx_shield, 1, false)
 					}
 				}
 				

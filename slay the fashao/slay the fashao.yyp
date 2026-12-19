@@ -60,6 +60,7 @@
     {"id":{"name":"sfx_fireball","path":"sounds/sfx_fireball/sfx_fireball.yy",},},
     {"id":{"name":"sfx_main_theme","path":"sounds/sfx_main_theme/sfx_main_theme.yy",},},
     {"id":{"name":"sfx_screen_split","path":"sounds/sfx_screen_split/sfx_screen_split.yy",},},
+    {"id":{"name":"sfx_shield","path":"sounds/sfx_shield/sfx_shield.yy",},},
     {"id":{"name":"sfx_start_bossfight","path":"sounds/sfx_start_bossfight/sfx_start_bossfight.yy",},},
     {"id":{"name":"sfx_start_fight","path":"sounds/sfx_start_fight/sfx_start_fight.yy",},},
     {"id":{"name":"sfx_token_1","path":"sounds/sfx_token_1/sfx_token_1.yy",},},

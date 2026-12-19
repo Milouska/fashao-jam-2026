@@ -303,6 +303,9 @@ function end_player_turn() {
 		}
 		shield.row = row;
 		shield_count ++;
+        call_later(8 * shield_count, time_source_units_frames, function() {
+            audio_play_sound(sfx_shield, 1, false, 1, 0, 0.5)
+        })
 	}
 
     enemy.pending_slash = turn_strength;
