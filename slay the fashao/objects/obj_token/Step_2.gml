@@ -33,6 +33,7 @@ if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_fini
 		}
 		if (has_int) {
 			selected = true;
+			play_token_hit();
 		} else {
 			wisdom_prev_dir = dir;
 			wisdom_dir_total = 0;

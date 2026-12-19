@@ -42,9 +42,11 @@ if (pending_slash > 0) {
     alarm[0] = 30;
 } else {
     // Player's turn ended, enemy got hit. Now enemy's turn begins
-    call_later(0.78, time_source_units_seconds, method(self, function() {
-        audio_play_sound(sfx_enemy_attack, 1, false)
-    }))
+	if (enemy_attacks[turn_count] > 0) and (enemy_hp > 0) {
+	    call_later(0.78, time_source_units_seconds, method(self, function() {
+	        audio_play_sound(sfx_enemy_attack, 1, false)
+	    }))
+	}
     
     call_later(1, time_source_units_seconds, method(self, function() {
         enemy_state = EnemyState.ATTACK;
