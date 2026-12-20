@@ -9,6 +9,7 @@ enum EnemyType {
 	SPLIT_SCREEN,
 	THORNS,
 	LEECH,
+	FISH,
 } 
 
 death_callback = undefined
@@ -34,7 +35,7 @@ if (obj_control.queue_bossfight) {
 
 // Always fight this tall ass head baby in first combat
 if (obj_control.stats.enemies_killed == 0) {
-    type = EnemyType.BABY;
+    type = EnemyType.FISH;
 }
 
 // FIRST BOSSFIGHT - queued + before round 60
@@ -68,6 +69,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 100) {
 
 tokens_spawn = struct_get(attacks_data, "tokens") ?? 0
 clouds = struct_get(attacks_data, "clouds") ?? 0
+bubbles_spawn = struct_get(attacks_data, "bubbles") ?? 0
 
 max_enemy_hp = enemy_hp;
 

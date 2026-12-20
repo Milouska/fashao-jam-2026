@@ -86,6 +86,7 @@
     {"id":{"name":"sfx_token_hit","path":"sounds/sfx_token_hit/sfx_token_hit.yy",},},
     {"id":{"name":"sfx_wisdom_click","path":"sounds/sfx_wisdom_click/sfx_wisdom_click.yy",},},
     {"id":{"name":"spr_bg","path":"sprites/spr_bg/spr_bg.yy",},},
+    {"id":{"name":"spr_bubble","path":"sprites/spr_bubble/spr_bubble.yy",},},
     {"id":{"name":"spr_cloud","path":"sprites/spr_cloud/spr_cloud.yy",},},
     {"id":{"name":"spr_damage_border","path":"sprites/spr_damage_border/spr_damage_border.yy",},},
     {"id":{"name":"spr_damage","path":"sprites/spr_damage/spr_damage.yy",},},

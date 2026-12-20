@@ -43,5 +43,20 @@ if (instance_exists(obj_barier) && point_distance(x,y,room_width/2,room_height/2
     play_sound()
 }
 
+if (type = TokenType.BUBBLE_TOKEN) {
+	if (selected = false) {
+		bubble_a += 0.1;
+		bubble_xscale = 1 - sin(bubble_a) * 0.1;
+		bubble_yscale = 1 - cos(bubble_a) * 0.1;
+	} else {
+		bubble_xscale = lerp(bubble_xscale, 0, 0.2);
+		bubble_yscale = lerp(bubble_yscale, 0, 0.2);
+		bubble_alpha = approach(bubble_alpha, 0, 0.1);
+		if (bubble_alpha = 0) {
+			instance_destroy();
+		}
+	}
+}
+
 token_jump_a = approach(token_jump_a, 0, 0.3);
 token_jump_y = abs(sin(token_jump_a)) * 16;

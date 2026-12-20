@@ -97,7 +97,19 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 			token_flash.image_angle = collidee.image_angle;
 			with(collidee) instance_destroy();
 			
-			return
+			return;
+		}
+		
+		if (collidee.type = TokenType.BUBBLE_TOKEN) {
+			
+			var token_flash = instance_create_depth(collidee.x,collidee.y,-100,obj_token_quickflash);
+			token_flash.image_index = 7;
+			token_flash.image_speed = 0;
+			token_flash.sprite_index = collidee.sprite_index;
+			token_flash.image_angle = collidee.image_angle;
+			with(collidee) instance_destroy();
+			
+			return;
 		}
 		
         array_push(collided_tokens, collidee.id)

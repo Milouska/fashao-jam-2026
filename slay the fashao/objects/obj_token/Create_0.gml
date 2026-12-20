@@ -10,6 +10,11 @@ depth = -2;
 
 spin = random_range(-4,4);
 
+bubble_xscale = 1;
+bubble_yscale = 1;
+bubble_a = random_range(0,pi);
+bubble_alpha = 0.9;
+
 //wisdom token select calculation
 wisdom_prev_dir = 0;
 wisdom_dir_total = 0;

@@ -6,7 +6,7 @@ global.enemy_attacks = [
   },
   // Giant
   {
-    attacks: [0, 1, 2, 3, 4],
+    attacks: [0, 1, 2, 3],
     hp: 12,
   },
   // Manticore
@@ -16,7 +16,7 @@ global.enemy_attacks = [
   },
   // Nightmare
   {
-    attacks: [0, 0, 5],
+    attacks: [0, 0, 4],
     hp: 15,
     tokens: 4,
   },
@@ -33,7 +33,7 @@ global.enemy_attacks = [
   },
   // Split screen
   {
-    attacks: [5, 4, 3, 2, 0, 5, 4, 3, 1],
+    attacks: [4, 3, 0],
     hp: 12,
   },
   // Thorns
@@ -45,8 +45,14 @@ global.enemy_attacks = [
   {
     attacks: [3, 3],
     hp: 14,
-	  leech: 1, //how many stats does leech take
-  }
+	leech: 1, //how many stats does leech take
+  },
+  // Fish
+  {
+    attacks: [3, 0],
+    hp: 8,
+	bubbles: 2, //how many bubbles does fish spawn
+  },
 ]
 
 // Base enemy pool

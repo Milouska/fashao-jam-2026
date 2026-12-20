@@ -1,3 +1,4 @@
+/*
 global.enemy_attacks = [
   // Baby
   {
@@ -45,8 +46,14 @@ global.enemy_attacks = [
   {
     attacks: [3, 3],
     hp: 14,
-	  leech: 1, //how many stats does leech take
-  }
+	leech: 1, //how many stats does leech take
+  },
+  // Fish
+  {
+    attacks: [3, 0],
+    hp: 8,
+	bubbles: 2, //how many bubbles does fish spawn
+  },
 ]
 
 // Base enemy pool

@@ -105,6 +105,7 @@ enum TokenType {
 	
 	// ENEMY TOKENS
 	NIGHTMARE_TOKEN,
+	BUBBLE_TOKEN,
     
     BASIC_QUIT,
     BASIC_RESTART,
@@ -130,6 +131,11 @@ function start_player_turn() {
 		if (type == EnemyType.NIGHTMARE) {
 			repeat(tokens_spawn) {
 				obj_control.spawn_token(TokenType.NIGHTMARE_TOKEN);
+			}
+		}
+		if (type == EnemyType.FISH) {
+			repeat(bubbles_spawn) {
+				obj_control.spawn_token(TokenType.BUBBLE_TOKEN);
 			}
 		}
 	}
@@ -209,7 +215,21 @@ function end_player_turn() {
         }
     }
     
-    with(obj_token) instance_destroy()
+    with(obj_token) {
+		if (type = TokenType.BUBBLE_TOKEN) {
+			other.take_damage(1);
+			var token_flash = instance_create_depth(x,y,-100,obj_token_quickflash);
+			token_flash.image_index = 7;
+			token_flash.image_speed = 0;
+			token_flash.sprite_index = sprite_index;
+			token_flash.image_angle = image_angle;
+			with(obj_camera) {
+				hshake = 10;
+				vshake = 10;
+			}
+		}
+		instance_destroy();
+	}
     collided_tokens = []
         
     // For events, we do not want to run code related to combat etc, 
@@ -438,7 +458,8 @@ function start_event(state_type) {
                             EnemyType.MANTICORE,
                             EnemyType.FIRELORD,
                             EnemyType.CLOUD_MONKEY,
-                            EnemyType.NIGHTMARE
+                            EnemyType.NIGHTMARE,
+							EnemyType.FISH,
                         ]
                     } else if (inst.game_rounds > 30 && inst.game_rounds <= 50) {
                         global.enemy_attacks[EnemyType.BABY].hp = 6

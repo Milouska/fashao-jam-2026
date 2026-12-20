@@ -20,3 +20,7 @@ if (type = TokenType.WISDOM) {
 		draw_sprite_ext(spr_line_end, 0, x + lengthdir_x(len,dir + wisdom_dir_total - i * step * sign(wisdom_dir_total)), y + lengthdir_y(len,dir + wisdom_dir_total - i * step * sign(wisdom_dir_total)) - token_jump_y, 1, 1, 0, obj_control.wisdom_col, 1);
 	}
 }
+
+if (type = TokenType.BUBBLE_TOKEN) {
+	draw_sprite_ext(spr_bubble, 0, x, y, 0.2 * bubble_xscale, 0.2 * bubble_yscale, image_angle, c_white, bubble_alpha);
+}
