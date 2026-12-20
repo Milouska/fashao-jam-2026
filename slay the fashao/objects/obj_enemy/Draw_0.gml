@@ -20,7 +20,11 @@ draw_set_colour(c_white)
 draw_set_alpha(1)
 */
 if (enemy_state != EnemyState.APPEAR) {
-	var damage = enemy_attacks[turn_count]
+	var damage = 0;
+	if (turn_count < array_length(enemy_attacks)) {
+		damage = enemy_attacks[turn_count]
+	}
+	
 	if (damage > 0) {
 		for (var i = 0; i < damage; i++) {
 			draw_sprite_ext(spr_damage, 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);

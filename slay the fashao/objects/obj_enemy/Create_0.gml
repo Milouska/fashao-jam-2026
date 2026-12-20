@@ -59,7 +59,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds > 60 && obj_control.g
     obj_control.queue_bossfight = false
 }
 
-// THIRD BOSSFIGHT - queued + after round 60
+// THIRD BOSSFIGHT - queued + after round 99
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 100) {
     type = EnemyType.BABY;
     enemy_attacks = [0, 0, 0, 12, 0]
