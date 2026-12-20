@@ -26,13 +26,14 @@ swipe_started = false;
 audio_play_sound(sfx_main_theme, 1, true, 0.3)
 token_select_pitch = 0.9
 
-function play_draw_end() {
+function play_draw_end(pitch = 8) {
     log("HELLOOO")
     
     if (!audio_is_playing(sfx_draw_end)) and (audio_is_playing(sfx_draw_sustain)){
-        audio_play_sound(sfx_draw_end, 1, false)
+        var draw_end = audio_play_sound(sfx_draw_end, 1, false);
+		audio_sound_gain(draw_end, 0.3, 0);
+		audio_sound_pitch(draw_end, 0.8);
     }
-    
     audio_stop_sound(sfx_draw_sustain)
 }
 

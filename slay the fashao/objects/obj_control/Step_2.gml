@@ -3,7 +3,7 @@
 if (mouse_check_button_pressed(mb_left) && !turn_finished) {
     swipe_started = true;
     
-    audio_play_sound(sfx_draw_start, 1, false)
+    //audio_play_sound(sfx_draw_start, 1, false)
     call_later(5, time_source_units_frames, function() {
         if(obj_control.swipe_started) {
             audio_play_sound(sfx_draw_sustain, 1, true)
@@ -23,6 +23,14 @@ if (mouse_check_button_pressed(mb_left) && !turn_finished) {
 if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	
     var dist = point_distance(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious);
+	
+	var volume = dist / 32;
+	volume = clamp(volume, 0, 1);
+	var pitch = dist / 48;
+	pitch = clamp(pitch, 0.3, 2);
+	
+	audio_sound_gain(sfx_draw_sustain, volume, 1);
+	audio_sound_pitch(sfx_draw_sustain, pitch);
 	
 	//If we run out of concentration, we stop the movement
 	if (game_state == GameState.COMBAT) {
@@ -131,7 +139,9 @@ if (mouse_check_button_released(mb_left)) {
     }
     
     swipe_started = false;
-    play_draw_end()
+	
+	var dist = point_distance(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious);
+    play_draw_end(dist);
 }
 
 mouse_xprevious = mouse_x;
