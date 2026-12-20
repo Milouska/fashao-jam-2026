@@ -25,7 +25,7 @@ function play_sound() {
         false,
         random_range(0.6, 1),
         undefined,
-        random_range(1, 2)   
+        random_range(1, 2)
     )
 }
 
