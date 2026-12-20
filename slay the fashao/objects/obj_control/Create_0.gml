@@ -23,8 +23,20 @@ swipe_started = false;
 /// Audio
 //////////////////////////////////////////
 
-audio_play_sound(sfx_main_theme, 1, true, 0.3)
-token_select_pitch = 0.9
+audio_play_sound(sfx_main_theme, 8, true, 0.3)
+//synced audio for enemies
+sfx_cloudmonkey = audio_play_sound(sfx_enemy_cloudmonkey, 6, true, 0.3)
+audio_sound_gain(sfx_cloudmonkey, 0, 0);
+sfx_firelord = audio_play_sound(sfx_enemy_firelord, 6, true, 0.3)
+audio_sound_gain(sfx_firelord, 0, 0);
+sfx_giant = audio_play_sound(sfx_enemy_giant, 6, true, 0.3)
+audio_sound_gain(sfx_giant, 0, 0);
+sfx_splitscreen = audio_play_sound(sfx_enemy_split_screen, 6, true, 0.3)
+audio_sound_gain(sfx_splitscreen, 0, 0);
+sfx_thorns = audio_play_sound(sfx_enemy_thorns, 6, true, 0.3)
+audio_sound_gain(sfx_thorns, 0, 0);
+
+token_select_pitch = 0.9;
 
 function play_draw_end(pitch = 8) {
     log("HELLOOO")
