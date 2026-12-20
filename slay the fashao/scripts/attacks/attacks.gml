@@ -6,7 +6,7 @@ global.enemy_attacks = [
   },
   // Giant
   {
-    attacks: [0, 1, 2, 3, 4],
+    attacks: [0, 1, 2, 3],
     hp: 12,
   },
   // Manticore
@@ -16,7 +16,7 @@ global.enemy_attacks = [
   },
   // Nightmare
   {
-    attacks: [0, 0, 5],
+    attacks: [0, 0, 4],
     hp: 15,
     tokens: 4,
   },
