@@ -101,6 +101,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 		}
 		
 		if (collidee.type = TokenType.BUBBLE_TOKEN) {
+			audio_play_sound(sfx_bubble_pop, 4, false, 1, 0, random_range(0.8, 1.2));
 			
 			var token_flash = instance_create_depth(collidee.x,collidee.y,-100,obj_token_quickflash);
 			token_flash.image_index = 7;

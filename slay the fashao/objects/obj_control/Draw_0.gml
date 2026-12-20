@@ -103,6 +103,21 @@ repeat(player_max_hp) {
 	}
 }
 
+//draw bubbles on hp
+var bub = false;
+with(obj_token) {
+	if (type = TokenType.BUBBLE_TOKEN) bub ++;
+}
+
+bub = clamp(bub, 0, player_hp);
+
+var bub_total = bub;
+
+repeat(bub) {
+	draw_sprite_ext(spr_bubble, 0, 44 + (player_hp-bub_total+bub - 1)%8 * 11, room_height / 2 - 10 + floor((player_hp+bub - 1)/8) * 20, 0.1, 0.1, 0, c_white, 0.8);
+	bub --;
+}
+
 draw_text_color(t_x - 48, t_hp_y, global.t("ui.health") + ":\n" + max_hp_text,c_dkgray,c_dkgray,c_dkgray,c_dkgray,1);
 draw_text_color(t_x - 48, t_hp_y, global.t("ui.health") + ":\n" + hp_text,strength_col,strength_col,strength_col,strength_col,1);
 

@@ -143,7 +143,7 @@ switch (enemy_state) {
 	break;
 	case EnemyState.DEATH:
 		enemy_alpha = approach(enemy_alpha, 0, 0.05);
-		if (enemy_alpha = 0) {
+		if (enemy_alpha = 0) and (obj_control.player_hp > 0) {
 			instance_destroy();
 			with(obj_shield) {
 				gone = true;

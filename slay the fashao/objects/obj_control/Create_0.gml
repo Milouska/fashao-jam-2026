@@ -134,6 +134,7 @@ function start_player_turn() {
 			}
 		}
 		if (type == EnemyType.FISH) {
+			if (obj_control.player_hp > 0) audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
 			repeat(bubbles_spawn) {
 				obj_control.spawn_token(TokenType.BUBBLE_TOKEN);
 			}
@@ -218,6 +219,7 @@ function end_player_turn() {
     with(obj_token) {
 		if (type = TokenType.BUBBLE_TOKEN) {
 			other.take_damage(1);
+			if (obj_control.player_hp >= 0) audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.6, 0.8));
 			var token_flash = instance_create_depth(x,y,-100,obj_token_quickflash);
 			token_flash.image_index = 7;
 			token_flash.image_speed = 0;
@@ -486,10 +488,12 @@ function start_event(state_type) {
                         ]
                     } else if (inst.game_rounds > 50) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
-                        global.enemy_attacks[EnemyType.GIANT].hp = 32
+                        global.enemy_attacks[EnemyType.GIANT].hp = 24
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+						global.enemy_attacks[EnemyType.FISH].bubbles = 3
                         global.enemy_pool = [
                             EnemyType.BABY,
+							EnemyType.FISH,
                             EnemyType.MANTICORE,
                             EnemyType.GIANT,
                             EnemyType.FIRELORD,
