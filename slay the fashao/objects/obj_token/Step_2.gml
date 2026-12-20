@@ -35,6 +35,7 @@ if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_fini
 			selected = true;
 			play_token_hit();
 		} else {
+			obj_control.int_shake = 10;
 			wisdom_prev_dir = dir;
 			wisdom_dir_total = 0;
 			token_jump_a = pi;

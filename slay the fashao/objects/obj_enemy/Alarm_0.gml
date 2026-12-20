@@ -20,11 +20,11 @@ if (pending_slash > 0) {
 	var fireball = instance_create_depth(x + lengthdir_x(len, ang), y + lengthdir_y(len, ang), -5, obj_fireball);
 	fireball.spd = spd;
 	call_later(len / spd, time_source_units_frames, method(self, function() {
-                    enemy_hp -= 3;
-                    obj_control.stats.damage_given += 3
+                    enemy_hp -= 4;
+                    obj_control.stats.damage_given += 4
 					if (type = EnemyType.FIRELORD) {
-						enemy_hp += 3;
-						obj_control.stats.damage_given -= 3;
+						enemy_hp += 4;
+						obj_control.stats.damage_given -= 4;
 					}
                     if (enemy_hp <= 0) {
 						enemy_state = EnemyState.DEATH;

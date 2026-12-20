@@ -33,7 +33,7 @@ global.enemy_attacks = [
   },
   // Split screen
   {
-    attacks: [5, 4, 3, 2, 0, 5, 4, 3, 1],
+    attacks: [4, 3, 0],
     hp: 12,
   },
   // Thorns

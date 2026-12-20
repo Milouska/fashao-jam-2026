@@ -72,7 +72,10 @@ draw_text_color(t_x + 16 + (global.BABYMODE ? 0 : 9), t_y + 20, string(strength)
 draw_text_color(t_x + 16 + (global.BABYMODE ? 0 : 9), t_y + 40, string(endurance) + (global.BABYMODE ? " : END" : (" : " + global.t("ui.endurance"))),endurance_col,endurance_col,endurance_col,endurance_col,1);
 draw_text_color(t_x + 16 + (global.BABYMODE ? 0 : 9), t_y + 60, string(stamina) + (global.BABYMODE ? " : CON" : (" : " + global.t("ui.stamina"))),stamina_col,stamina_col,stamina_col,stamina_col,1);
 draw_text_color(t_x + 16 + (global.BABYMODE ? 0 : 9), t_y + 80, string(wisdom) + (global.BABYMODE ? " : WIS" : (" : " + global.t("ui.wisdom"))),wisdom_col,wisdom_col,wisdom_col,wisdom_col,1);
-draw_text_color(t_x + 16 + (global.BABYMODE ? 0 : 9), t_y + 100, string(inteligence) + (global.BABYMODE ? " : INT" : (" : " + global.t("ui.intelligence"))),inteligence_col,inteligence_col,inteligence_col,inteligence_col,1);
+var int_col = inteligence_col;
+if (int_shake > 0) and (random(2) < 1) int_col = c_red;
+var int_sh = random_range(-int_shake, int_shake);
+draw_text_color(t_x + 16 + (global.BABYMODE ? 0 : 9) + int_sh, t_y + 100, string(inteligence) + (global.BABYMODE ? " : INT" : (" : " + global.t("ui.intelligence"))),int_col,int_col,int_col,int_col,1);
 
 draw_set_halign(fa_left);
 
@@ -82,7 +85,7 @@ if (global.BABYMODE) {
     draw_text_color(t_x + 20, t_y + 40, "urance", g_col, g_col, g_col, g_col, 1);
     draw_text_color(t_x + 20, t_y + 60, "centration", g_col, g_col, g_col, g_col, 1);
     draw_text_color(t_x + 20, t_y + 80, "dom", g_col, g_col, g_col, g_col, 1);
-    draw_text_color(t_x + 20, t_y + 100, "elligence", g_col, g_col, g_col, g_col, 1);
+    draw_text_color(t_x + 20 + int_sh, t_y + 100, "elligence", g_col, g_col, g_col, g_col, 1);
 }
 
 //HP

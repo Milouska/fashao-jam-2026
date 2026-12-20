@@ -1,5 +1,6 @@
 if (impact_timer > 0) impact_timer--;
 if (player_dead) death_amount = min(death_amount + 0.02, 0.6);
+int_shake = approach(int_shake, 0, 0.5);
 
 var en = noone;
 

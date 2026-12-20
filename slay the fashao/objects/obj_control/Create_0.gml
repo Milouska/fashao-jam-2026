@@ -71,6 +71,8 @@ stamina_cd = 0;
 stamina_inc = 9;
 stamina_y = 0;
 
+int_shake = 0;
+
 thorned = false; //for checking thorn interaction
 
 function heal(by = 1) {
@@ -439,10 +441,10 @@ function start_event(state_type) {
                             EnemyType.NIGHTMARE
                         ]
                     } else if (inst.game_rounds > 30 && inst.game_rounds <= 50) {
-                        global.enemy_attacks[EnemyType.BABY].hp = 11
+                        global.enemy_attacks[EnemyType.BABY].hp = 6
                         global.enemy_attacks[EnemyType.BABY].attacks = [3, 3]
-                        global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7]
-                        global.enemy_attacks[EnemyType.GIANT].hp = 18
+                        global.enemy_attacks[EnemyType.GIANT].attacks = [1, 2, 3, 4, 5]
+                        global.enemy_attacks[EnemyType.GIANT].hp = 12
 
                         global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [0,0,6]
                         global.enemy_attacks[EnemyType.NIGHTMARE].hp = 14
