@@ -139,6 +139,23 @@ function start_player_turn() {
 				obj_control.spawn_token(TokenType.BUBBLE_TOKEN);
 			}
 		}
+		if (type == EnemyType.TRIDENT) {
+			if (obj_control.player_hp > 0) audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
+			var delay = 0.2;
+			repeat(tridents_spawn) {
+				call_later(delay, time_source_units_seconds, method(self, function() {
+			        var spear = instance_create_depth(room_width / 2, room_height / 2 - 128, -5, obj_trident);
+					spear.target = instance_nearest(random_range(-1000, 1000), random_range(-1000, 1000), obj_token);
+					
+					with(obj_camera) {
+						vshake = 16;
+					}
+					
+					enemy_shake = 8;
+			    }))
+				delay += 0.2;
+			}
+		}
 	}
 }
 

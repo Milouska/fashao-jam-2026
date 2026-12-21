@@ -7,7 +7,7 @@ if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_fini
 		var has_int = true;
 		with(obj_control){
 			if (game_state == GameState.COMBAT) {
-				if (inteligence > 0) {
+				if (inteligence > 0) and (!other.deactivated){
 					array_push(collided_tokens, other.id);
 					inteligence = approach(inteligence, 0, 1);
 					//create int effect
@@ -31,7 +31,7 @@ if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_fini
 				wisdom_dir_total = 0;
 			}
 		}
-		if (has_int) {
+		if (has_int) and (!deactivated) {
 			selected = true;
 			play_token_hit();
 		} else {

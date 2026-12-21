@@ -83,7 +83,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
     var collidee = collision_line(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious, obj_token, true, true)
     
     // We ignore wisdom tokens, as those have special detection
-    if (collidee && !array_contains(collided_tokens, collidee.id) && collidee.type != TokenType.WISDOM) {
+    if (collidee && !array_contains(collided_tokens, collidee.id) && collidee.type != TokenType.WISDOM) and (collidee.deactivated = false) {
 		if (collidee.type = TokenType.NIGHTMARE_TOKEN) {
 			take_damage(1);
 			with(obj_camera) {

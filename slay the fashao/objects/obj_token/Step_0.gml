@@ -4,7 +4,7 @@ image_yscale = lerp(image_yscale, 1, 0.2);
 image_angle += spin * speed;
 
 
-if (selected) {
+if (selected) and (!deactivated) {
 	if (type < 5) {
 		var token_flash = instance_create_depth(x,y,-100,obj_token_select);
 		token_flash.image_index = type;
@@ -25,7 +25,7 @@ if (selected) {
         //play_token_hit()
 	}
 }
-if (type < 5) {
+if (type < 5) and (!deactivated) {
 	var token_flash = instance_create_depth(x,y,-100,obj_token_select);
 	token_flash.image_index = type;
 	token_flash.image_speed = 0;

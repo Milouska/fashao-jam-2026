@@ -1,0 +1,1 @@
+draw_sprite_ext(sprite_index, image_index, x, y - token_jump_y, image_xscale, image_yscale, image_angle + sin(wiggle_a) * wiggle_amount + token_spin, c_white, 1);

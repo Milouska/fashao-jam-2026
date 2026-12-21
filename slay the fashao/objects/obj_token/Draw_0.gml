@@ -4,13 +4,19 @@ if (type > 4) thickness = 6;
 
 var bcol = make_color_rgb(100,100,100);
 
+var tcol = c_white;
+if (deactivated) and (random(160) < 159) {
+	tcol = make_color_rgb(150,150,150);
+	bcol = make_color_rgb(80,80,80);
+}
+
 for (var i = 1; i < thickness; i++) {
 	draw_sprite_ext(spr_token, type, x, y + i - token_jump_y, image_xscale, image_yscale, image_angle + sin((token_jump_y/16) * pi * 2) * 10, bcol, 1);
 }
 
-draw_sprite_ext(spr_token, type, x, y - token_jump_y, image_xscale, image_yscale, image_angle + sin((token_jump_y/16) * pi * 2) * 10, c_white, 1);
+draw_sprite_ext(spr_token, type, x, y - token_jump_y, image_xscale, image_yscale, image_angle + sin((token_jump_y/16) * pi * 2) * 10, tcol, 1);
 
-if (type = TokenType.WISDOM) {
+if (type = TokenType.WISDOM) and (!deactivated) {
 	var dir = point_direction(x,y,mouse_x,mouse_y);
 	var len = 24;
 	draw_sprite_ext(spr_line_end, 0, x + lengthdir_x(len,dir), y + lengthdir_y(len,dir), 1, 1, 0, obj_control.wisdom_col, 1);

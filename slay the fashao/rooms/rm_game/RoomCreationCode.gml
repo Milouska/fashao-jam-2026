@@ -38,13 +38,13 @@ global.enemy_attacks = [
   },
   // Thorns
   {
-    attacks: [3, 4, 0],
-    hp: 19,
+    attacks: [4, 0],
+    hp: 12,
   },
   // Leech
   {
     attacks: [3, 3],
-    hp: 14,
+    hp: 9,
 	leech: 1, //how many stats does leech take
   },
   // Fish
@@ -52,6 +52,12 @@ global.enemy_attacks = [
     attacks: [3, 0],
     hp: 8,
 	bubbles: 2, //how many bubbles does fish spawn
+  },
+  // Trident
+  {
+	attacks: [3, 1],
+    hp: 12,
+	tridents: 3, //how many tridents to throw
   },
 ]
 
