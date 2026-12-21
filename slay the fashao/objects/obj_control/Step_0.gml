@@ -43,6 +43,7 @@ if (instance_exists(obj_enemy)) {
 				audio_sound_gain(sfx_giant, 0, 2500);
 				audio_sound_gain(sfx_splitscreen, 0, 2500);
 				audio_sound_gain(sfx_thorns, 0, 2500);
+				audio_sound_gain(sfx_fihh, 0, 2500);
 			}
 		break;
 		case EnemyType.FIRELORD:
@@ -52,6 +53,7 @@ if (instance_exists(obj_enemy)) {
 				audio_sound_gain(sfx_giant, 0, 2500);
 				audio_sound_gain(sfx_splitscreen, 0, 2500);
 				audio_sound_gain(sfx_thorns, 0, 2500);
+				audio_sound_gain(sfx_fihh, 0, 2500);
 			}
 		break;
 		case EnemyType.GIANT:
@@ -61,6 +63,7 @@ if (instance_exists(obj_enemy)) {
 				audio_sound_gain(sfx_giant, 1, 2500);
 				audio_sound_gain(sfx_splitscreen, 0, 2500);
 				audio_sound_gain(sfx_thorns, 0, 2500);
+				audio_sound_gain(sfx_fihh, 0, 2500);
 			}
 		break;
 		case EnemyType.SPLIT_SCREEN:
@@ -70,6 +73,7 @@ if (instance_exists(obj_enemy)) {
 				audio_sound_gain(sfx_giant, 0, 2500);
 				audio_sound_gain(sfx_splitscreen, 1, 2500);
 				audio_sound_gain(sfx_thorns, 0, 2500);
+				audio_sound_gain(sfx_fihh, 0, 2500);
 			}
 		break;
 		case EnemyType.THORNS:
@@ -79,6 +83,18 @@ if (instance_exists(obj_enemy)) {
 				audio_sound_gain(sfx_giant, 0, 2500);
 				audio_sound_gain(sfx_splitscreen, 0, 2500);
 				audio_sound_gain(sfx_thorns, 1, 2500);
+				audio_sound_gain(sfx_fihh, 0, 2500);
+			}
+		break;
+		case EnemyType.FISH:
+		case EnemyType.TRIDENT:
+			if (audio_sound_get_gain(sfx_fihh) = 0) {
+				audio_sound_gain(sfx_cloudmonkey, 0, 2500);
+				audio_sound_gain(sfx_firelord, 0, 2500);
+				audio_sound_gain(sfx_giant, 0, 2500);
+				audio_sound_gain(sfx_splitscreen, 0, 2500);
+				audio_sound_gain(sfx_thorns, 0, 2500);
+				audio_sound_gain(sfx_fihh, 1, 2500);
 			}
 		break;
 		
@@ -88,6 +104,8 @@ if (instance_exists(obj_enemy)) {
 			audio_sound_gain(sfx_giant, 0, 1000);
 			audio_sound_gain(sfx_splitscreen, 0, 1000);
 			audio_sound_gain(sfx_thorns, 0, 1000);
+			audio_sound_gain(sfx_fihh, 0, 1000);
+			
 		break;
 	}
 } else {
@@ -96,6 +114,7 @@ if (instance_exists(obj_enemy)) {
 	audio_sound_gain(sfx_giant, 0, 1000);
 	audio_sound_gain(sfx_splitscreen, 0, 1000);
 	audio_sound_gain(sfx_thorns, 0, 1000);
+	audio_sound_gain(sfx_fihh, 0, 1000);
 }
 
 if (random(6000) < 1) {

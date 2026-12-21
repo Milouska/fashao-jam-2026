@@ -35,6 +35,8 @@ sfx_splitscreen = audio_play_sound(sfx_enemy_split_screen, 6, true, 0.3)
 audio_sound_gain(sfx_splitscreen, 0, 0);
 sfx_thorns = audio_play_sound(sfx_enemy_thorns, 6, true, 0.3)
 audio_sound_gain(sfx_thorns, 0, 0);
+sfx_fihh = audio_play_sound(sfx_enemy_fihh, 6, true, 0.3)
+audio_sound_gain(sfx_fihh, 0, 0);
 
 token_select_pitch = 0.9;
 
