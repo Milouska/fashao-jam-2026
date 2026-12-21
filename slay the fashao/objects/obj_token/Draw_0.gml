@@ -1,6 +1,7 @@
 var thickness = 4;
 
 if (type > 4) thickness = 6;
+if (type = TokenType.NOTE1_TOKEN or type = TokenType.NOTE2_TOKEN or type = TokenType.NOTE3_TOKEN) thickness = 4;
 
 var bcol = make_color_rgb(100,100,100);
 

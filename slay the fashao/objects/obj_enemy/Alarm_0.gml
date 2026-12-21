@@ -4,8 +4,13 @@ if (pending_slash > 0) {
 	var slash = instance_create_depth(x + lengthdir_x(len, ang), y + lengthdir_y(len, ang), -5, obj_slash);
 	slash.image_xscale = choose(-1,1);
 	call_later(10, time_source_units_frames, method(self, function() {
-                    enemy_hp --;
-                    obj_control.stats.damage_given += 1
+					if (!bubble_barrier) {
+						enemy_hp --;
+						obj_control.stats.damage_given += 1
+					}else {
+						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
+						bubble_shake = 20;
+					}
                     if (enemy_hp <= 0) {
 						enemy_state = EnemyState.DEATH;
 					}
@@ -20,8 +25,14 @@ if (pending_slash > 0) {
 	var fireball = instance_create_depth(x + lengthdir_x(len, ang), y + lengthdir_y(len, ang), -5, obj_fireball);
 	fireball.spd = spd;
 	call_later(len / spd, time_source_units_frames, method(self, function() {
-                    enemy_hp -= 4;
-                    obj_control.stats.damage_given += 4
+                    if (!bubble_barrier) {
+						enemy_hp -= 4;
+						obj_control.stats.damage_given += 4
+						enemy_shake = 24;
+					}else {
+						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
+						bubble_shake = 40;
+					}
 					if (type = EnemyType.FIRELORD) {
 						enemy_hp += 4;
 						obj_control.stats.damage_given -= 4;

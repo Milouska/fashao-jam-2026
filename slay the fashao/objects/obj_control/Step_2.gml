@@ -113,6 +113,31 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 			return;
 		}
 		
+		if (collidee.type = TokenType.NOTE1_TOKEN or collidee.type = TokenType.NOTE2_TOKEN or collidee.type = TokenType.NOTE3_TOKEN) {
+			if (instance_exists(obj_enemy)) {
+				var number_notes = 0;
+				with(obj_token) {
+					if (type = TokenType.NOTE1_TOKEN or type = TokenType.NOTE2_TOKEN or type = TokenType.NOTE3_TOKEN) number_notes ++;
+				}
+				
+				if (obj_enemy.bubble_failed = false) and (collidee.note = obj_enemy.bubble_melody[obj_enemy.enemy_attacks[obj_enemy.turn_count] - number_notes]) {
+					if (number_notes = 1) {
+						with(obj_enemy) {
+							bubble_barrier = false;
+							bubble_scale = 2;
+							bubble_shake = 10;
+							enemy_shake = 10;
+						}
+					}
+				} else {
+					obj_enemy.bubble_failed = true;
+				}
+				with(collidee) instance_destroy();
+			}
+			
+			return;
+		}
+		
         array_push(collided_tokens, collidee.id)
         collidee.selected = true
         collidee.play_token_hit()

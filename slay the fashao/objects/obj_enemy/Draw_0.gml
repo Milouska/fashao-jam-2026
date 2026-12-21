@@ -19,21 +19,40 @@ draw_rectangle(
 draw_set_colour(c_white)
 draw_set_alpha(1)
 */
+
 if (enemy_state != EnemyState.APPEAR) {
 	var damage = 0;
 	if (turn_count < array_length(enemy_attacks)) {
 		damage = enemy_attacks[turn_count]
 	}
 	
+	if (type = EnemyType.LUTE) damage = array_length(bubble_melody);
+	
 	if (damage > 0) {
 		for (var i = 0; i < damage; i++) {
-			draw_sprite_ext(spr_damage, 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);
+			if (type = EnemyType.LUTE) and (bubble_failed = false) {
+				draw_sprite_ext(spr_notes_damage, bubble_melody[i] - 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);
+			} else {
+				draw_sprite_ext(spr_damage, 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);
+			}
 			if (i > 0) {
 				draw_sprite_ext(spr_damage_border, 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset, room_height / 2 - 128, 0.172, 0.172, 0, c_white, 1);
 			}
 		}
 		for (var i = 0; i < damage; i++) {
-			draw_sprite_ext(spr_damage, 0, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);
+			if (type = EnemyType.LUTE) {
+				if (bubble_failed = false) {
+					for (var j = 0; j < array_length(bubble_melody); j ++) {
+						draw_sprite_ext(spr_notes, bubble_melody[j] - 1, room_width / 2 - (damage / 2) * damage_offset + j * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+					}
+				} else {
+					for (var j = 0; j < array_length(bubble_melody); j ++) {
+						draw_sprite_ext(spr_notes, bubble_melody[j] - 1 + 3, room_width / 2 - (damage / 2) * damage_offset + j * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+					}
+				}
+			} else {
+				draw_sprite_ext(spr_damage, 0, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);
+			}
 		}
 	}
 	
@@ -53,3 +72,7 @@ if (enemy_state != EnemyState.APPEAR) {
 }
 
 draw_sprite_ext(sprite_index, type, room_width / 2 + shake_x, room_height / 2 - enemy_y + shake_y, enemy_scale, enemy_scale, enemy_rot, c_white, enemy_alpha);
+
+if (bubble_barrier) {
+	draw_sprite_ext(spr_bubble, 0, room_width / 2 + shake_x, room_height / 2 - enemy_y + shake_y, bubble_scale * bubble_xscale * enemy_scale, bubble_scale * bubble_yscale * enemy_scale, bubble_ang + random_range(-bubble_shake * 4, bubble_shake * 4), c_white, bubble_alpha);
+}

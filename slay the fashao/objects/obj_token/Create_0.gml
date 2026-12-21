@@ -26,6 +26,9 @@ token_jump_a = 0;
 //trident interaction
 deactivated = false;
 
+//bubble melody note
+note = -1; //1,2,3
+
 function play_sound() {
     audio_play_sound(
         choose(sfx_token_1, sfx_token_2, sfx_token_3, sfx_token_4, sfx_token_5),

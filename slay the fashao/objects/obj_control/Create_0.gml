@@ -110,6 +110,9 @@ enum TokenType {
 	// ENEMY TOKENS
 	NIGHTMARE_TOKEN,
 	BUBBLE_TOKEN,
+	NOTE1_TOKEN,
+	NOTE2_TOKEN,
+	NOTE3_TOKEN,
     
     BASIC_QUIT,
     BASIC_RESTART,
@@ -159,6 +162,86 @@ function start_player_turn() {
 					enemy_shake = 8;
 			    }))
 				delay += 0.2;
+			}
+		}
+		if (type == EnemyType.LUTE) {
+		    bubble_melody = [1, 2, 3];
+		    bubble_melody = array_shuffle(bubble_melody);
+			repeat(3 - enemy_attacks[turn_count]) {
+				array_delete(bubble_melody, 0, 1);
+			}
+			
+		    var delay = 0.25;
+			var len = array_length(bubble_melody);
+			
+			switch(len) {
+				case 3:
+				    call_later(0 * delay, time_source_units_seconds, method(self, function() {
+				        var token = instance_create_depth(room_width / 2, room_height / 2, 0, obj_token);
+				        token.type = TokenType.NOTE1_TOKEN + (bubble_melody[0] - 1);
+				        token.note = bubble_melody[0];
+				        token.speed = random_range(2, 4);
+				        token.direction = random(360);
+				        enemy_shake = 8;
+				    }));
+
+				    call_later(1 * delay, time_source_units_seconds, method(self, function() {
+				        var token = instance_create_depth(room_width / 2, room_height / 2, 0, obj_token);
+				        token.type = TokenType.NOTE1_TOKEN + (bubble_melody[1] - 1);
+				        token.note = bubble_melody[1];
+				        token.speed = random_range(2, 4);
+				        token.direction = random(360);
+				        enemy_shake = 8;
+				    }));
+
+				    call_later(2 * delay, time_source_units_seconds, method(self, function() {
+				        var token = instance_create_depth(room_width / 2, room_height / 2, 0, obj_token);
+				        token.type = TokenType.NOTE1_TOKEN + (bubble_melody[2] - 1);
+				        token.note = bubble_melody[2];
+				        token.speed = random_range(2, 4);
+				        token.direction = random(360);
+				        enemy_shake = 8;
+						bubble_barrier = true;
+						bubble_failed = false;
+				    }));
+					break;
+				case 2:
+					call_later(0 * delay, time_source_units_seconds, method(self, function() {
+				        var token = instance_create_depth(room_width / 2, room_height / 2, 0, obj_token);
+				        token.type = TokenType.NOTE1_TOKEN + (bubble_melody[0] - 1);
+				        token.note = bubble_melody[0];
+				        token.speed = random_range(2, 4);
+				        token.direction = random(360);
+				        enemy_shake = 8;
+				    }));
+
+				    call_later(1 * delay, time_source_units_seconds, method(self, function() {
+				        var token = instance_create_depth(room_width / 2, room_height / 2, 0, obj_token);
+				        token.type = TokenType.NOTE1_TOKEN + (bubble_melody[1] - 1);
+				        token.note = bubble_melody[1];
+				        token.speed = random_range(2, 4);
+				        token.direction = random(360);
+				        enemy_shake = 8;
+						bubble_barrier = true;
+						bubble_failed = false;
+				    }));
+				break;
+				case 1:
+					call_later(0 * delay, time_source_units_seconds, method(self, function() {
+				        var token = instance_create_depth(room_width / 2, room_height / 2, 0, obj_token);
+				        token.type = TokenType.NOTE1_TOKEN + (bubble_melody[0] - 1);
+				        token.note = bubble_melody[0];
+				        token.speed = random_range(2, 4);
+				        token.direction = random(360);
+				        enemy_shake = 8;
+						bubble_barrier = true;
+						bubble_failed = false;
+				    }));
+				break;
+				
+				default:
+				
+				break;
 			}
 		}
 	}
@@ -492,7 +575,7 @@ function start_event(state_type) {
                             EnemyType.NIGHTMARE,
 							EnemyType.FISH,
                         ]
-                    } else if (inst.game_rounds > 30 && inst.game_rounds <= 50) {
+                    } else if (inst.game_rounds > 35 && inst.game_rounds <= 50) {
                         global.enemy_attacks[EnemyType.BABY].hp = 6
                         global.enemy_attacks[EnemyType.BABY].attacks = [3, 3]
                         global.enemy_attacks[EnemyType.GIANT].attacks = [1, 2, 3, 4, 5]
@@ -515,7 +598,7 @@ function start_event(state_type) {
                             EnemyType.LEECH,
                             EnemyType.THORNS,
                         ]
-                    } else if (inst.game_rounds > 50) {
+                    } else if (inst.game_rounds > 50 && inst.game_rounds <= 65) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 24
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
@@ -532,6 +615,22 @@ function start_event(state_type) {
                             EnemyType.THORNS,
                             EnemyType.SPLIT_SCREEN,
 							EnemyType.TRIDENT,
+                        ]
+                    } else if (inst.game_rounds > 65 && inst.game_rounds <= 200) {
+                        global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
+                        global.enemy_attacks[EnemyType.GIANT].hp = 24
+						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+						global.enemy_attacks[EnemyType.FISH].bubbles = 3
+                        global.enemy_pool = [
+							EnemyType.FISH,
+                            EnemyType.FIRELORD,
+                            EnemyType.CLOUD_MONKEY,
+                            EnemyType.NIGHTMARE,
+                            EnemyType.THORNS,
+                            EnemyType.SPLIT_SCREEN,
+							EnemyType.TRIDENT,
+							EnemyType.TRIDENT,
+							EnemyType.LUTE,
                         ]
                     } else if (inst.game_rounds > 200) {
                         // TODO: post game

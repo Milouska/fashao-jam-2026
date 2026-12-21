@@ -161,3 +161,16 @@ if (enemy_shake > 0) {
 	shake_x = 0;
 	shake_y = 0;
 }
+
+if (bubble_barrier) {
+	bubble_alpha = approach(bubble_alpha, 1, 0.05);
+	bubble_scale = lerp(bubble_scale, 1, 0.2);
+	bubble_a += 0.1;
+	bubble_xscale = 1 - sin(bubble_a) * 0.05 * ((bubble_shake + 4)/4);
+	bubble_yscale = 1 - cos(bubble_a) * 0.05 * ((bubble_shake + 4)/4);
+} else {
+	bubble_scale = lerp(bubble_scale, 0, 0.2);
+	bubble_alpha = approach(bubble_alpha, 1, 0.1);
+}
+
+bubble_shake = approach(bubble_shake, 0, 0.6);

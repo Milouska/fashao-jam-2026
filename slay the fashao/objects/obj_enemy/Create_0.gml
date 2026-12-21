@@ -11,6 +11,7 @@ enum EnemyType {
 	LEECH,
 	FISH,
 	TRIDENT,
+	LUTE
 } 
 
 death_callback = undefined
@@ -66,10 +67,10 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 50 && obj_control.
 }
 
 // THIRD BOSSFIGHT - queued + after round 60
-if (obj_control.queue_bossfight && obj_control.game_rounds >= 60 && obj_control.game_rounds < 100) {
-    type = EnemyType.GIANT;
-    enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
-    enemy_hp = 40
+if (obj_control.queue_bossfight && obj_control.game_rounds >= 65 && obj_control.game_rounds < 100) {
+    type = EnemyType.LUTE;
+    enemy_attacks = [2,3]
+    enemy_hp = 12
     obj_control.queue_bossfight = false
 }
 
@@ -89,6 +90,19 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 200) {
     enemy_hp = 300
     obj_control.queue_bossfight = false
 }
+
+//bubble barrier for lute guy
+bubble_barrier = false;
+bubble_ang = random(360);
+bubble_shake = 0;
+bubble_scale = 0;
+bubble_alpha = 0;
+bubble_a = 0;
+bubble_xscale = 0;
+bubble_yscale = 0;
+bubble_melody = [];
+bubble_failed = false;
+
 
 max_enemy_hp = enemy_hp;
 

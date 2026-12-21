@@ -59,6 +59,11 @@ global.enemy_attacks = [
     hp: 15,
 	tridents: 6, //how many tridents to throw
   },
+  // Lute
+  {
+	attacks: [2, 3],
+    hp: 12,
+  },
 ]
 
 // Base enemy pool
