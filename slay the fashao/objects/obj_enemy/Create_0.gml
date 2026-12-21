@@ -50,6 +50,10 @@ var attacks_data = global.enemy_attacks[type]
 enemy_attacks = attacks_data.attacks
 enemy_hp = attacks_data.hp
 leech = struct_get(attacks_data, "leech") ?? 0
+tokens_spawn = struct_get(attacks_data, "tokens") ?? 0
+clouds = struct_get(attacks_data, "clouds") ?? 0
+bubbles_spawn = struct_get(attacks_data, "bubbles") ?? 0
+tridents_spawn = struct_get(attacks_data, "tridents") ?? 0
 thorned = false;
 
 // SECOND BOSSFIGHT - queued + after round 60
@@ -76,11 +80,6 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 100) {
     enemy_hp = 60
     obj_control.queue_bossfight = false
 }
-
-tokens_spawn = struct_get(attacks_data, "tokens") ?? 0
-clouds = struct_get(attacks_data, "clouds") ?? 0
-bubbles_spawn = struct_get(attacks_data, "bubbles") ?? 0
-tridents_spawn = struct_get(attacks_data, "tridents") ?? 0
 
 max_enemy_hp = enemy_hp;
 
