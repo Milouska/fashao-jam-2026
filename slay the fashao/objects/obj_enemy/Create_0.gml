@@ -53,7 +53,7 @@ leech = struct_get(attacks_data, "leech") ?? 0
 thorned = false;
 
 // SECOND BOSSFIGHT - queued + after round 60
-if (obj_control.queue_bossfight && obj_control.game_rounds > 60 && obj_control.game_rounds < 100) {
+if (obj_control.queue_bossfight && obj_control.game_rounds >= 50 && obj_control.game_rounds < 60) {
     type = EnemyType.TRIDENT;
     enemy_attacks = [3, 0]
     enemy_hp = 12
@@ -62,7 +62,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds > 60 && obj_control.g
 }
 
 // THIRD BOSSFIGHT - queued + after round 60
-if (obj_control.queue_bossfight && obj_control.game_rounds > 60 && obj_control.game_rounds < 100) {
+if (obj_control.queue_bossfight && obj_control.game_rounds >= 60 && obj_control.game_rounds < 100) {
     type = EnemyType.GIANT;
     enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
     enemy_hp = 40
