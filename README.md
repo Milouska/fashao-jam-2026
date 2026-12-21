@@ -33,14 +33,20 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 ---
 
 #### TODO
-add 4th boss fight
-
-audio
 
 audio: split impact sound and call start of it where it is now, call end of it obj_control > create > :352
 
-isntead of upgrading / levelling up everything, maybe do two random ones (for -2 show all)
+add perk event (or items?). Add minigame to slice tokens in a specific order to open a chest
 
-add an event
+  2 to 2
+  - Gain 2 max hp and heal 2 hp after every fight
+  - Your defense tokens are capped at 2
 
-make events sliiightly more rare
+add 3rd bossfight (replace giant)
+
+final bossfight
+  - unfair
+  - enemies are randomized afterwards, but very unfair (both HP and attacks are random, even the amount of attacks)
+  - background zooms in and game is white
+  - new crazy music (angelic voice, heavenly, but unsettling)
+  - add new stat, taht you beat final boss

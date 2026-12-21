@@ -17,6 +17,7 @@ global.en = {
     "event.over.intelligence.mid": "curious...",
     "event.over.intelligence.low": "dumbass",
     "event.over.time": "Time",
+    "event.over.combo": "Token combo",
 
     "ui.stats": "STATS",
     "ui.strength": "Strength",
@@ -49,6 +50,7 @@ global.zh = {
     "event.over.intelligence.mid": "好奇……",
     "event.over.intelligence.low": "蠢货",
     "event.over.time": "时间",
+    "event.over.combo": "代币组合",
 
     "ui.stats": "属性",
     "ui.strength": "力量",
