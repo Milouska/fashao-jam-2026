@@ -40,7 +40,7 @@ if (obj_control.stats.enemies_killed == 0) {
 }
 
 // FIRST BOSSFIGHT - queued + before round 60
-if (obj_control.queue_bossfight && obj_control.game_rounds < 60) {
+if (obj_control.queue_bossfight && obj_control.game_rounds < 50) {
     type = EnemyType.SPLIT_SCREEN;
     obj_control.queue_bossfight = false
 }
