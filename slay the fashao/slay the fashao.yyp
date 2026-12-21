@@ -74,6 +74,7 @@
     {"id":{"name":"sfx_enemy_nightmare_rand","path":"sounds/sfx_enemy_nightmare_rand/sfx_enemy_nightmare_rand.yy",},},
     {"id":{"name":"sfx_enemy_split_screen","path":"sounds/sfx_enemy_split_screen/sfx_enemy_split_screen.yy",},},
     {"id":{"name":"sfx_enemy_thorns","path":"sounds/sfx_enemy_thorns/sfx_enemy_thorns.yy",},},
+    {"id":{"name":"sfx_enemy_trident","path":"sounds/sfx_enemy_trident/sfx_enemy_trident.yy",},},
     {"id":{"name":"sfx_fire","path":"sounds/sfx_fire/sfx_fire.yy",},},
     {"id":{"name":"sfx_fireball","path":"sounds/sfx_fireball/sfx_fireball.yy",},},
     {"id":{"name":"sfx_knocking","path":"sounds/sfx_knocking/sfx_knocking.yy",},},
