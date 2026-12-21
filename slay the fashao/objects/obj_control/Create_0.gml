@@ -144,12 +144,13 @@ function start_player_turn() {
 			}
 		}
 		if (type == EnemyType.TRIDENT) {
-			if (obj_control.player_hp > 0) audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
+			//if (obj_control.player_hp > 0) audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
 			var delay = 0.2;
 			repeat(tridents_spawn) {
 				call_later(delay, time_source_units_seconds, method(self, function() {
+					audio_play_sound(sfx_enemy_trident, 4, false, 1, 0, random_range(0.8, 1.2));
 			        var spear = instance_create_depth(room_width / 2, room_height / 2 - 128, -5, obj_trident);
-					spear.target = instance_nearest(random_range(-1000, 1000), random_range(-1000, 1000), obj_token);
+					spear.target = instance_nearest(random_range(room_width/2-1000, room_height/2+1000), random_range(room_width/2-1000, room_height/2+1000), obj_token);
 					
 					with(obj_camera) {
 						vshake = 16;
