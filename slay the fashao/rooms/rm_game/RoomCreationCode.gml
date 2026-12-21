@@ -55,8 +55,8 @@ global.enemy_attacks = [
   },
   // Trident
   {
-	attacks: [3, 1],
-    hp: 12,
+	attacks: [3, 3, 0],
+    hp: 15,
 	tridents: 4, //how many tridents to throw
   },
 ]
