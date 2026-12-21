@@ -15,6 +15,8 @@ stats = {
     damage_taken: 0,
     damage_given: 0,
     tokens_sliced: 0,
+    tokens_max_combo: 0,
+    beat_final_boss: false,
 }
 
 swipe_started = false;
@@ -251,6 +253,13 @@ function end_player_turn() {
 		}
 		instance_destroy();
 	}
+    
+    // Collect combo before clearing
+    var combo = array_length(collided_tokens)
+    if (combo > stats.tokens_max_combo) {
+        stats.tokens_max_combo = combo
+    }
+    
     collided_tokens = []
         
     // For events, we do not want to run code related to combat etc, 
@@ -457,7 +466,7 @@ function start_event(state_type) {
     game_rounds++
     
     // First fight after these specific rounds will be a bossfight
-    if (game_rounds == 35 || game_rounds == 50 || game_rounds == 65 || game_rounds == 80) {
+    if (game_rounds == 35 || game_rounds == 50 || game_rounds == 65 || game_rounds == 80 || game_rounds > 200) {
         queue_bossfight = true
     }
     
@@ -523,6 +532,9 @@ function start_event(state_type) {
                             EnemyType.SPLIT_SCREEN,
 							EnemyType.TRIDENT,
                         ]
+                    } else if (inst.game_rounds > 200) {
+                        // TODO: post game
+                        
                     }
                 }))
             })
