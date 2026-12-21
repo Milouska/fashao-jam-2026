@@ -36,7 +36,7 @@ if (obj_control.queue_bossfight) {
 
 // Always fight this tall ass head baby in first combat
 if (obj_control.stats.enemies_killed == 0) {
-    type = EnemyType.TRIDENT;
+    type = EnemyType.BABY;
 }
 
 // FIRST BOSSFIGHT - queued + before round 60
@@ -54,13 +54,22 @@ thorned = false;
 
 // SECOND BOSSFIGHT - queued + after round 60
 if (obj_control.queue_bossfight && obj_control.game_rounds > 60 && obj_control.game_rounds < 100) {
+    type = EnemyType.TRIDENT;
+    enemy_attacks = [3, 0]
+    enemy_hp = 12
+	tridents_spawn = 4
+    obj_control.queue_bossfight = false
+}
+
+// THIRD BOSSFIGHT - queued + after round 60
+if (obj_control.queue_bossfight && obj_control.game_rounds > 60 && obj_control.game_rounds < 100) {
     type = EnemyType.GIANT;
     enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
     enemy_hp = 40
     obj_control.queue_bossfight = false
 }
 
-// THIRD BOSSFIGHT - queued + after round 99
+// FORTH BOSSFIGHT - queued + after round 99
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 100) {
     type = EnemyType.BABY;
     enemy_attacks = [0, 0, 0, 12, 0]

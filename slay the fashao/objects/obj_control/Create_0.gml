@@ -455,7 +455,7 @@ function start_event(state_type) {
     game_rounds++
     
     // First fight after these specific rounds will be a bossfight
-    if (game_rounds == 35 || game_rounds == 65 || game_rounds == 100) {
+    if (game_rounds == 35 || game_rounds == 50 || game_rounds == 65 || game_rounds == 80) {
         queue_bossfight = true
     }
     
@@ -519,6 +519,7 @@ function start_event(state_type) {
                             EnemyType.LEECH,
                             EnemyType.THORNS,
                             EnemyType.SPLIT_SCREEN,
+							EnemyType.TRIDENT,
                         ]
                     }
                 }))
