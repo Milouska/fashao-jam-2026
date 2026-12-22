@@ -21,7 +21,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"slay the fashao",
   "resources":[
@@ -37,6 +37,7 @@
     {"id":{"name":"obj_fireball","path":"objects/obj_fireball/obj_fireball.yy",},},
     {"id":{"name":"obj_levelup_bg","path":"objects/obj_levelup_bg/obj_levelup_bg.yy",},},
     {"id":{"name":"obj_line","path":"objects/obj_line/obj_line.yy",},},
+    {"id":{"name":"obj_perks","path":"objects/obj_perks/obj_perks.yy",},},
     {"id":{"name":"obj_screen_slash","path":"objects/obj_screen_slash/obj_screen_slash.yy",},},
     {"id":{"name":"obj_shield","path":"objects/obj_shield/obj_shield.yy",},},
     {"id":{"name":"obj_slash","path":"objects/obj_slash/obj_slash.yy",},},
@@ -50,6 +51,7 @@
     {"id":{"name":"rm_game","path":"rooms/rm_game/rm_game.yy",},},
     {"id":{"name":"attacks","path":"scripts/attacks/attacks.yy",},},
     {"id":{"name":"event_utils","path":"scripts/event_utils/event_utils.yy",},},
+    {"id":{"name":"perks","path":"scripts/perks/perks.yy",},},
     {"id":{"name":"translation","path":"scripts/translation/translation.yy",},},
     {"id":{"name":"utils","path":"scripts/utils/utils.yy",},},
     {"id":{"name":"sh_effects","path":"shaders/sh_effects/sh_effects.yy",},},

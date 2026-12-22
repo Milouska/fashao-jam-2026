@@ -117,7 +117,9 @@ enum TokenType {
     BASIC_QUIT,
     BASIC_RESTART,
     BASIC_SCREENSHOT,
-}
+    
+    EVENT_PERK,
+}   
 ////////////// DO NOT REORDER THESE ^^^^^^
 
 // Handle player turn & token collisions
@@ -225,7 +227,7 @@ function start_player_turn() {
 						bubble_barrier = true;
 						bubble_failed = false;
 				    }));
-				break;
+				    break;
 				case 1:
 					call_later(0 * delay, time_source_units_seconds, method(self, function() {
 				        var token = instance_create_depth(room_width / 2, room_height / 2, 0, obj_token);
@@ -237,7 +239,7 @@ function start_player_turn() {
 						bubble_barrier = true;
 						bubble_failed = false;
 				    }));
-				break;
+				    break;
 				
 				default:
 				
@@ -537,6 +539,8 @@ enum GameState {
     FORK,
     // Game over screen
     OVER,
+    // Choose between 3 random perks
+    PERK
 }
 
 balance_turn = 0
@@ -561,7 +565,6 @@ function start_event(state_type) {
             // Spawn
             enemy = instance_create_depth(x + window_get_width() / 2, y + window_get_height() / 2, 0, obj_enemy)
             enemy.death_callback = method({ inst: id }, function () {
-                // FOR TESTING: we only start a new combat, but we SHOULD walk first
                 call_later(1, time_source_units_seconds, method({ inst }, function() {
                     inst.start_event(GameState.WALK)
                     inst.stats.enemies_killed += 1
@@ -699,6 +702,13 @@ function start_event(state_type) {
 			//heal(1)
 			var bg = instance_create_depth(room_width / 2, room_height / 2, 100, obj_event_bg);
 			bg.image_index = 2;
+            
+            break
+        
+        case GameState.PERK:
+            log("=== PERK SELECTIOn ===")
+            turn_finished = false
+            // TODO:
             
             break
         

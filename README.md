@@ -90,7 +90,7 @@ perk name & desc is drawn at the bottom of the screen, icons on the right
 
 #16
 - at the end of every combat, you can now choose between level up (classic) or heal
-- all attacks deal +2 damage
+- all enemy attacks deal +2 damage
 
 #17
 - perk which prevents death once, leaves you with 1hp

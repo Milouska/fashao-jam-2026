@@ -8,12 +8,20 @@ function get_random_weighted_event() {
         GameState.COMBAT,
         GameState.COMBAT,
         GameState.COMBAT,
+        GameState.COMBAT,
+        GameState.COMBAT,
+        GameState.COMBAT,
         GameState.FORK,
         GameState.FORK,
         GameState.FORK,
+        GameState.FORK,
+        GameState.FORK,
+        GameState.BALANCE,
         GameState.BALANCE,
         GameState.BALANCE,
         GameState.FOUNTAIN,
+        GameState.FOUNTAIN,
+        GameState.PERK
     )
 }
 
@@ -26,8 +34,8 @@ function get_event_token(event) {
             return TokenType.EVENT_WALK
         case GameState.BALANCE: 
             return TokenType.EVENT_BALANCE    
-        //case GameState.CHEST: 
-            //return TokenType.EVENT_CHEST
+        case GameState.PERK: 
+            return TokenType.EVENT_PERK
         case GameState.FOUNTAIN: 
             return TokenType.EVENT_FOUNTAIN
         case GameState.FORK: 
@@ -47,8 +55,8 @@ function get_token_event(token) {
             return GameState.WALK;
         case TokenType.EVENT_BALANCE:
             return GameState.BALANCE;
-        //case TokenType.EVENT_CHEST:
-            //return GameState.CHEST;
+        case TokenType.EVENT_PERK:
+            return GameState.PERK;
         case TokenType.EVENT_FOUNTAIN:
             return GameState.FOUNTAIN;
         case TokenType.EVENT_FORK:
@@ -71,6 +79,8 @@ function get_event_description(event) {
             return global.t("event.fork.text") 
         case GameState.OVER: 
             return global.t("event.over.text") 
+        case GameState.PERK:
+            return t("event.perk.text")    
         default:
             log("WE GOT UNKNOWN TOKEN FOR EVENT")
             log(event)    
