@@ -101,9 +101,4 @@ final bossfight
   - new crazy music (angelic voice, heavenly, but unsettling)
   - add new stat, how much HP you took from final boss will add "killed" if you killed him
   - enemies will have inverted sprites
-
-music enemy
-- 3 noty (drží loutnu tak asi něco strunného?)
-- Nějaký ambient
-- Zvuk, když jsi to zahrál ve špatném pořadí
-- zahral spravne zvuk (znicena bariera)
+  - killing any enemy or final boss gives you a random relic

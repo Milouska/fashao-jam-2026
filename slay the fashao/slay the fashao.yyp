@@ -21,7 +21,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"slay the fashao",
   "resources":[
@@ -76,6 +76,9 @@
     {"id":{"name":"sfx_enemy_firelord","path":"sounds/sfx_enemy_firelord/sfx_enemy_firelord.yy",},},
     {"id":{"name":"sfx_enemy_giant","path":"sounds/sfx_enemy_giant/sfx_enemy_giant.yy",},},
     {"id":{"name":"sfx_enemy_leech_rand","path":"sounds/sfx_enemy_leech_rand/sfx_enemy_leech_rand.yy",},},
+    {"id":{"name":"sfx_enemy_lute_1","path":"sounds/sfx_enemy_lute_1/sfx_enemy_lute_1.yy",},},
+    {"id":{"name":"sfx_enemy_lute_2","path":"sounds/sfx_enemy_lute_2/sfx_enemy_lute_2.yy",},},
+    {"id":{"name":"sfx_enemy_lute_3","path":"sounds/sfx_enemy_lute_3/sfx_enemy_lute_3.yy",},},
     {"id":{"name":"sfx_enemy_manticore_rand","path":"sounds/sfx_enemy_manticore_rand/sfx_enemy_manticore_rand.yy",},},
     {"id":{"name":"sfx_enemy_nightmare_rand","path":"sounds/sfx_enemy_nightmare_rand/sfx_enemy_nightmare_rand.yy",},},
     {"id":{"name":"sfx_enemy_split_screen","path":"sounds/sfx_enemy_split_screen/sfx_enemy_split_screen.yy",},},
