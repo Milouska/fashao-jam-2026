@@ -2,7 +2,7 @@ depth = -1
 randomize()
 
 defaults = {
-    HP: 6,
+    HP: 6, //6
     STRENGHT: 1,
     ENDURANCE: 1,
     STAMINA: 5,
