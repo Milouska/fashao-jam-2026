@@ -67,6 +67,7 @@
     {"id":{"name":"sfx_draw_end","path":"sounds/sfx_draw_end/sfx_draw_end.yy",},},
     {"id":{"name":"sfx_draw_start","path":"sounds/sfx_draw_start/sfx_draw_start.yy",},},
     {"id":{"name":"sfx_draw_sustain","path":"sounds/sfx_draw_sustain/sfx_draw_sustain.yy",},},
+    {"id":{"name":"sfx_enemy_attack_end","path":"sounds/sfx_enemy_attack_end/sfx_enemy_attack_end.yy",},},
     {"id":{"name":"sfx_enemy_attack","path":"sounds/sfx_enemy_attack/sfx_enemy_attack.yy",},},
     {"id":{"name":"sfx_enemy_child_rand","path":"sounds/sfx_enemy_child_rand/sfx_enemy_child_rand.yy",},},
     {"id":{"name":"sfx_enemy_cloudmonkey","path":"sounds/sfx_enemy_cloudmonkey/sfx_enemy_cloudmonkey.yy",},},
