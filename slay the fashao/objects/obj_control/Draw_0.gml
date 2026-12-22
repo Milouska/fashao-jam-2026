@@ -55,6 +55,11 @@ if (game_state == GameState.BALANCE) {
     desc = get_event_description(game_state)    
 }
 
+// Hovering token overrides all desc texts
+if (!is_undefined(global.hovered_perk)) {
+    desc = string("{0}\n{1}", global.t(global.hovered_perk.name), global.t(global.hovered_perk.description))
+}
+
 var desc_width = string_width(desc)
 draw_text(x + room_width / 2 - desc_width / 2, y + room_height - 24, desc)
 

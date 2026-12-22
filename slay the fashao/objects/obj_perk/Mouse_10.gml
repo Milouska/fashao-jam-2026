@@ -1,0 +1,1 @@
+global.hovered_perk = get_perk_info(perk.id)
