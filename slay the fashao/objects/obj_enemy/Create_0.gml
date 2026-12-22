@@ -11,7 +11,8 @@ enum EnemyType {
 	LEECH,
 	FISH,
 	TRIDENT,
-	LUTE
+	LUTE,
+	THRONE
 } 
 
 death_callback = undefined
@@ -85,7 +86,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 100 && obj_control
 // FIFTH BOSSFIHGT - queued + after round 200
 // The idea is that player is not meant to beat this
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 200) {
-    type = EnemyType.GIANT;
+    type = EnemyType.THRONE;
     enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
     enemy_hp = 300
     obj_control.queue_bossfight = false
