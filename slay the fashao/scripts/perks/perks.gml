@@ -17,3 +17,31 @@ global.perk_list = [
   { "id": "crossroads", "name": "perks.crossroads.name", "description": "perks.crossroads.description" },
   { "id": "secondChance", "name": "perks.secondChance.name", "description": "perks.secondChance.description" }
 ]
+
+global.active_perks = []
+global.hovered_perk = undefined
+
+function add_perk(perk_id) {
+    array_push(global.active_perks, perk_id)
+}
+
+function is_perk_active(perk_id) {
+    return array_get_index(global.active_perks, perk_id) > -1
+}
+
+function get_perk_info(perk_id) {
+    var index = array_get_index(global.active_perks, perk_id)
+    if (index > -1) {
+        return global.perk_list[index]
+    }
+}
+
+function get_random_perk() {
+    var perk_id = array_choose(global.perk_list).id
+    return {
+        id: perk_id,
+        index: array_find_index(global.perk_list, method({ perk_id }, function(item) {
+            return item.id == perk_id
+        }))
+    }
+}
