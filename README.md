@@ -38,15 +38,74 @@ audio: split impact sound and call start of it where it is now, call end of it o
 
 add perk event (or items?). Add minigame to slice tokens in a specific order to open a chest
 
-  2 to 2
+perk name & desc is drawn at the bottom of the screen, icons on the right
+
+#1 2 to 2
   - Gain 2 max hp and heal 2 hp after every fight
   - Your defense tokens are capped at 2
 
-add 3rd bossfight (replace giant)
+#2 tipping the scales
+  - scales add 3 instead of 2
+
+#3 crazy frog
+  - randomize
+
+#4 last stand
+  - whenever you have below 3 HP, deal double damage
+
+#5 bruh
+  - every 5 turns, enemy deals max 1 dmg
+
+#6 shuffle the deck
+  - start your combat with 3 random tokens
+
+#7 casino
+  - every fight, randomize your intelligence between 0 and your current max
+  - can be picked up more times
+
+#8 circle 2
+  - circling fireball twice, spawns two of them
+
+#9 life steal
+  - heal 1 hp after every combat
+
+#10 viagra
+  - Endurance has 50% chance to give you another shield
+
+#11 Will you need that sword?
+  - attacks can miss
+  - fireball deals double damage
+ 
+#12 <>
+  - every 4 strength gives you one shield
+
+#13 <>
+  - every 3 endurance, deals 1 damage
+
+#14 adrenaline
+  - at the start of the combat deal 2 damage
+
+#15 Potion of health
+  - Gain 4 max hp
+
+#16
+- at the end of every combat, you can now choose between level up (classic) or heal
+- all attacks deal +2 damage
+
+#17
+- perk which prevents death once, leaves you with 1hp
+- can be picked up more times
 
 final bossfight
   - unfair
   - enemies are randomized afterwards, but very unfair (both HP and attacks are random, even the amount of attacks)
   - background zooms in and game is white
   - new crazy music (angelic voice, heavenly, but unsettling)
-  - add new stat, taht you beat final boss
+  - add new stat, how much HP you took from final boss will add "killed" if you killed him
+  - enemies will have inverted sprites
+
+music enemy
+- 3 noty (drží loutnu tak asi něco strunného?)
+- Nějaký ambient
+- Zvuk, když jsi to zahrál ve špatném pořadí
+- zahral spravne zvuk (znicena bariera)
