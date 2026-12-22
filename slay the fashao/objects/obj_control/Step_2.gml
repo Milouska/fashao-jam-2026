@@ -119,9 +119,13 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 				with(obj_token) {
 					if (type = TokenType.NOTE1_TOKEN or type = TokenType.NOTE2_TOKEN or type = TokenType.NOTE3_TOKEN) number_notes ++;
 				}
+                
+                // By default pitch is correct. 
+                // If it is played wrong (line 137) it will choose a random pitch off-key
+                var note_pitch = 1
 				
 				if (obj_enemy.bubble_failed = false) and (collidee.note = obj_enemy.bubble_melody[obj_enemy.enemy_attacks[obj_enemy.turn_count] - number_notes]) {
-					if (number_notes = 1) {
+                    if (number_notes = 1) {
 						with(obj_enemy) {
 							bubble_barrier = false;
 							bubble_scale = 2;
@@ -131,7 +135,25 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 					}
 				} else {
 					obj_enemy.bubble_failed = true;
+                    note_pitch = choose(0.35, 0.45, 1.33, 1.7)
 				}
+                    
+                // Play note
+                switch(collidee.type) {
+                    case TokenType.NOTE1_TOKEN:
+                        audio_play_sound(sfx_enemy_lute_1, 1, false, 1, 0, note_pitch)
+                        break;
+                    
+                    case TokenType.NOTE2_TOKEN:
+                        audio_play_sound(sfx_enemy_lute_2, 1, false, 1, 0, note_pitch)
+                        break;  
+                    
+                    case TokenType.NOTE3_TOKEN:
+                        audio_play_sound(sfx_enemy_lute_3, 1, false, 1, 0, note_pitch)
+                        break;    
+                }
+                
+                
 				with(collidee) instance_destroy();
 			}
 			
