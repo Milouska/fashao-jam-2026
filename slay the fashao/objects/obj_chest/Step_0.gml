@@ -29,5 +29,9 @@ if (opened) {
 			perk.target_x = x - 96 + i * 96;
 			perk.target_y = y - 128;
 		}
+		
+		repeat(150) {
+			instance_create_depth(x, y-12, -1, obj_dust);
+		}
 	}
 }
