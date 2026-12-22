@@ -80,7 +80,7 @@ function get_event_description(event) {
         case GameState.OVER: 
             return global.t("event.over.text") 
         case GameState.PERK:
-            return t("event.perk.text")    
+            return global.t("event.perk.text")    
         default:
             log("WE GOT UNKNOWN TOKEN FOR EVENT")
             log(event)    

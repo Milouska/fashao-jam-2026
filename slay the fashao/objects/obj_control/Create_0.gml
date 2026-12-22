@@ -102,7 +102,8 @@ enum TokenType {
     EVENT_FOUNTAIN,
     EVENT_BALANCE,
     EVENT_FORK,
-    //EVENT_CHEST,
+    EVENT_CHEST,
+	EVENT_KEY,
     EVENT_WALK,
     EVENT_HEAL,
     EVENT_COMBAT,
@@ -316,6 +317,14 @@ function end_player_turn() {
                 heal(3)
                 token_event_type = get_random_weighted_event()
                 break
+			//Open chest in chest event
+			case TokenType.EVENT_KEY:
+				with(obj_chest) opened = true;
+				with(obj_token) instance_destroy();
+				turn_finished = false
+				swipe_started = false
+				return;
+				break;
             // All non-value tokens aka EVENT tokens can just be saved
             default:
                 token_event_type = get_token_event(token.type)
@@ -706,10 +715,12 @@ function start_event(state_type) {
             break
         
         case GameState.PERK:
-            log("=== PERK SELECTIOn ===")
+            log("=== PERK SELECTION ===")
             turn_finished = false
             // TODO:
-            
+            instance_create_depth(room_width / 2, room_height / 2, 100, obj_chest);
+			spawn_token(TokenType.EVENT_KEY, random(360), 0, random_range(2,4), random(360));
+			
             break
         
          case GameState.OVER:
@@ -750,4 +761,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.WALK)
+start_event(GameState.PERK)
