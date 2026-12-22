@@ -36,8 +36,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 audio: split impact sound and call start of it where it is now, call end of it obj_control > create > :352
 
-add perk event (or items?). Add minigame to slice tokens in a specific order to open a chest
-
 perk name & desc is drawn at the bottom of the screen, icons on the right
 
 #1 2 to 2
