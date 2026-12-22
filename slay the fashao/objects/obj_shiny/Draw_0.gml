@@ -1,0 +1,1 @@
+draw_sprite_ext(spr_shiny, 0, x + lengthdir_x(len, ang),y + lengthdir_y(len, ang), image_xscale, image_yscale, ang, c_white, 0.3);

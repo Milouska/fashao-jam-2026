@@ -43,6 +43,7 @@
     {"id":{"name":"obj_perks","path":"objects/obj_perks/obj_perks.yy",},},
     {"id":{"name":"obj_screen_slash","path":"objects/obj_screen_slash/obj_screen_slash.yy",},},
     {"id":{"name":"obj_shield","path":"objects/obj_shield/obj_shield.yy",},},
+    {"id":{"name":"obj_shiny","path":"objects/obj_shiny/obj_shiny.yy",},},
     {"id":{"name":"obj_slash","path":"objects/obj_slash/obj_slash.yy",},},
     {"id":{"name":"obj_stat","path":"objects/obj_stat/obj_stat.yy",},},
     {"id":{"name":"obj_token_flash","path":"objects/obj_token_flash/obj_token_flash.yy",},},

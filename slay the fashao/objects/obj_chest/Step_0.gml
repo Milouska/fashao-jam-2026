@@ -26,7 +26,7 @@ if (opened) {
 		droped = true;
 		for (var i = 0; i < 3; i ++) {
 			var perk = instance_create_depth(x, y - 24, 0, obj_perk);
-			perk.target_x = x - 72 + i * 72;
+			perk.target_x = x - 96 + i * 96;
 			perk.target_y = y - 128;
 		}
 	}
