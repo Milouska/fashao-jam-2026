@@ -59,13 +59,12 @@ function is_perk_active(perk_id) {
 }
 
 function get_random_perk() {
-    var perk_id = array_choose(global.perk_list)
-    var index = array_get_index(global.active_perks, perk_id)
-
-    while (index > -1) {
-        perk_id = array_choose(global.perk_list)
-        index = array_get_index(global.active_perks, perk_id)
-    }
+    var available = array_filter(global.perk_list, function(perk_id) {
+        return !array_contains(global.active_perks, perk_id)
+    })
+    
+    var perk_id = array_choose(available)
+    var index = array_get_index(global.perk_list, perk_id)
     
     return {
         id: perk_id,

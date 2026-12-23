@@ -782,11 +782,11 @@ function spawn_barier(radius = 144) {
     	barier.image_angle = i * offset;
         barier.radius = radius
 		
-		if (i%30 = 0) {
+		if (i % 30 = 0) {
 			barier.can_thorn = true;
 		}
     }
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.WALK)
+start_event(GameState.PERK)
