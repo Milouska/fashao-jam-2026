@@ -98,9 +98,4 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 - add final perk once you have all perks
 
-final bossfight
-  - new crazy music (angelic voice, heavenly, but unsettling)
-
-- EXPERIMENT: add some shader on top of the game
-
 - finalize translations everywhere

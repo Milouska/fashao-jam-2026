@@ -23,6 +23,11 @@ swipe_started = false;
 
 is_endgame = false
 
+// Global shader setup
+surf_fx = -1;
+u_time  = shader_get_uniform(sh_grit, "u_time");
+u_res   = shader_get_uniform(sh_grit, "u_resolution");
+
 //////////////////////////////////////////
 /// Audio
 //////////////////////////////////////////

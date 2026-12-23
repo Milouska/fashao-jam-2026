@@ -58,6 +58,7 @@
     {"id":{"name":"utils","path":"scripts/utils/utils.yy",},},
     {"id":{"name":"sh_effects","path":"shaders/sh_effects/sh_effects.yy",},},
     {"id":{"name":"sh_grayscale","path":"shaders/sh_grayscale/sh_grayscale.yy",},},
+    {"id":{"name":"sh_grit","path":"shaders/sh_grit/sh_grit.yy",},},
     {"id":{"name":"sh_invert","path":"shaders/sh_invert/sh_invert.yy",},},
     {"id":{"name":"sfx_attack_1","path":"sounds/sfx_attack_1/sfx_attack_1.yy",},},
     {"id":{"name":"sfx_attack_2","path":"sounds/sfx_attack_2/sfx_attack_2.yy",},},
