@@ -38,7 +38,6 @@ if (game_state == GameState.OVER) {
 t_x = 88
 t_y = 24
 
-
 var g_col = make_color_rgb(120,120,120);
 
 // Turn
@@ -59,7 +58,7 @@ if (game_state == GameState.BALANCE) {
 
 // Hovering token overrides all desc texts
 if (!is_undefined(global.hovered_perk)) {
-    desc = string("{0} — {1}", global.t(global.hovered_perk.name), global.t(global.hovered_perk.description))
+    desc = global.t(string("perks.{0}.name", global.hovered_perk))
 }
 
 draw_set_valign(fa_bottom);

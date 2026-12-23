@@ -9,7 +9,7 @@ var inside = point_in_rectangle(mouse_x, mouse_y, start_x, start_y, start_x + sp
 
 if (inside && !is_hovered && is_undefined(global.hovered_perk)) {
 	is_hovered = true;
-	global.hovered_perk = get_perk_info(perk.id);
+	global.hovered_perk = perk.id
 } else if (!inside && is_hovered) {
 	is_hovered = false;
 	global.hovered_perk = undefined;
