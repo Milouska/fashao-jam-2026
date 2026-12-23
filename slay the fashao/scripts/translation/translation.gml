@@ -1,7 +1,7 @@
 global.en = {
     "event.combat.text": "Fight to the death",
     "event.walk.text": "Improve one stat by a point",
-    "event.balance.increase.text": "Choose stat to increase by 2",
+    "event.balance.increase.text": "Choose stat to increase by {0}",
     "event.balance.decrease.text": "Choose stat to decrease by 2",
     "event.fountain.text": "Max hp +1 and 3hp heal or stat +1?",
     "event.fork.text": "It appears the tube splits into two.",
@@ -72,7 +72,7 @@ global.en = {
 global.zh = {
     "event.combat.text": "战斗至死",
     "event.walk.text": "任意属性提升1点",
-    "event.balance.increase.text": "选择一项属性提升2点",
+    "event.balance.increase.text": "选择一项属性提升{0}点",
     "event.balance.decrease.text": "选择一项属性降低2点",
     "event.fountain.text": "最大生命值+1并恢复3点生命，还是属性+1？",
     "event.fork.text": "前方的道路似乎分成了两条。",

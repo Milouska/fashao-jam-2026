@@ -50,7 +50,7 @@ draw_text(t_x - 48, t_y, global.t("ui.stats"));
 var desc = ""
 
 if (game_state == GameState.BALANCE) {
-    desc = balance_turn == 1 ? global.t("event.balance.increase.text") : global.t("event.balance.decrease.text")
+    desc = balance_turn == 1 ? string(global.t("event.balance.increase.text"), is_perk_active("tippingTheScales") ? 3 : 2) : global.t("event.balance.decrease.text")
 } else {
     desc = get_event_description(game_state)    
 }
