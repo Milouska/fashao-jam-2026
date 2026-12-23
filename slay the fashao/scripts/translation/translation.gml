@@ -44,7 +44,7 @@ global.en = {
     "perks.supplements.name": "Supplements - Endurance has a 50% chance to give you an extra shield.",
     "perks.wizardHat.name": "Wizard hat - Fireballs deal double damage, but attacks can miss.",
     "perks.ironMuscles.name": "Iron Muscles - Gain 1 shield for every 4 strength.",
-    "perks.shieldBash.name": "Shield bash - Deal 1 damage for every 3 endurance.",
+    "perks.shieldBash.name": "Shield bash - Deal 1 damage for every 3 shields.",
     "perks.longBow.name": "Long bow - Deal 2 damage at the start of each combat.",
     "perks.potionOfHealth.name": "Potion of Health - Gain 4 max HP.",
     "perks.crossroads.name": "Crossroads - All enemies deal +2 damage, but after each combat you can level up or heal.",
