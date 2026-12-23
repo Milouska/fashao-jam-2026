@@ -63,7 +63,7 @@ global.en = {
     "perks.potionOfHealth.name": "Potion of Health",
     "perks.potionOfHealth.description": "Gain 4 max HP.",
     "perks.crossroads.name": "Crossroads",
-    "perks.crossroads.description": "All attacks deal +2 damage, and after each combat you can choose to level up or heal.",
+    "perks.crossroads.description": "All enemies deal +2 damage, but after each combat you can level up or heal.",
     "perks.secondChance.name": "Second Chance",
     "perks.secondChance.description": "Survive death once with 1 HP (stackable).",
     "perks.choices.name": "Choices",

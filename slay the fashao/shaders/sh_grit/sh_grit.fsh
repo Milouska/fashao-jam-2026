@@ -13,8 +13,8 @@ const float BURST_EVERY   = 6.0;   // seconds per burst window
 const float BURST_CHANCE  = 0.6;   // chance a window actually fires
 const float TEAR          = 1.0;   // px of row jitter inside a burst (0 = off)
 const float GRAIN         = 0.002;
-const float VIGNETTE      = 0.5;
-const float DESATURATE    = 0.1;
+const float VIGNETTE      = 0.2;
+const float DESATURATE    = 0.0;
 const float CONTRAST      = 0.3;
 const float FLICKER       = 0.0002;
 
