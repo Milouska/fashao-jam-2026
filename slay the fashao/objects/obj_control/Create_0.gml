@@ -143,6 +143,10 @@ function start_player_turn() {
     turn_endurance = 0
     turn_finished = false
     
+    if (is_perk_active("pray")) {
+        global.perk_state.pray.count += 1
+    }
+    
     repeat(strength) { spawn_token(TokenType.STRENGTH) }
     repeat(endurance) { spawn_token(TokenType.ENDUREANCE) }
     repeat(wisdom) { spawn_token(TokenType.WISDOM) }

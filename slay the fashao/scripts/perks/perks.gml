@@ -4,7 +4,7 @@ global.perk_list = [
     "tippingTheScales", // ✅
     "crazyToad",
     "sacDagger", // ✅
-    "pray",
+    "pray", // ✅
     "pandorasBox", // ✅
     "tarotDeck", // ✅
     "twoRings",
@@ -31,6 +31,7 @@ function default_perk_state() {
         "secondChance": { used_up: false },
     	"pandorasBox": { first_combat: true },
     	"tarotDeck": { max_int: 0 },
+        "pray": { count: 0 }
     }
 }
 

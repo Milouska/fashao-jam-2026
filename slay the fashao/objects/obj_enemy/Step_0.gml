@@ -51,6 +51,11 @@ switch (enemy_state) {
 			//attack player
 			if (enemy_attack_a > 0) and (attacked = false) {
 				var damage = enemy_attacks[turn_count];
+                
+                if (is_perk_active("pray") && global.perk_state.pray.count == 4) {
+                    damage = 1
+                    global.perk_state.pray.count = 0
+                }
 				
 				with(obj_shield) {
 					if (damage > 0) {
