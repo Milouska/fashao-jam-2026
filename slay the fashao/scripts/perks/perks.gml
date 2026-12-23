@@ -11,7 +11,7 @@ global.perk_list = [
     "vampirism", // ✅
     "supplements", // ✅
     "wizardHat",
-    "ironMuscles",
+    "ironMuscles", // ✅
     "shieldBash",
     "longBow", // ✅
     "potionOfHealth", // ✅

@@ -43,7 +43,7 @@ global.en = {
     "perks.vampirism.name": "Vampirism - Heal 1 HP after every combat.",
     "perks.supplements.name": "Supplements - Endurance has a 50% chance to give you an extra shield.",
     "perks.wizardHat.name": "Wizard hat - Fireballs deal double damage, but attacks can miss.",
-    "perks.ironMuscles.name": "Iron Muscles - Gain 1 shield for every 4 strength.",
+    "perks.ironMuscles.name": "Iron Muscles - Gain 1 shield for every 4 sliced strength.",
     "perks.shieldBash.name": "Shield bash - Deal 1 damage for every 3 endurance.",
     "perks.longBow.name": "Long bow - Deal 2 damage at the start of each combat.",
     "perks.potionOfHealth.name": "Potion of Health - Gain 4 max HP.",
