@@ -44,7 +44,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 #3 crazy frog
   - randomize
 
-#4 last stand
+#4 last stand ✅
   - whenever you have below 3 HP, deal double damage
 
 #5 bruh
@@ -60,7 +60,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 #8 circle 2
   - circling fireball twice, spawns two of them
 
-#9 life steal
+#9 life steal ✅
   - heal 1 hp after every combat
 
 #10 viagra
@@ -79,7 +79,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 #14 adrenaline
   - at the start of the combat deal 2 damage
 
-#15 Potion of health
+#15 Potion of health ✅
   - Gain 4 max hp
 
 #16

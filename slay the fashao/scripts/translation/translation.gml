@@ -39,7 +39,7 @@ global.en = {
     "perks.crazyFrog.name": "Crazy Frog",
     "perks.crazyFrog.description": "Randomize.",
     "perks.lastStand.name": "Last Stand",
-    "perks.lastStand.description": "Deal double damage while below 3 HP.",
+    "perks.lastStand.description": "Deal double damage while at or below 3 HP.",
     "perks.bruh.name": "Bruh",
     "perks.bruh.description": "Every 5 turns, the enemy deals at most 1 damage.",
     "perks.shuffleTheDeck.name": "Shuffle the Deck",
@@ -65,7 +65,11 @@ global.en = {
     "perks.crossroads.name": "Crossroads",
     "perks.crossroads.description": "All attacks deal +2 damage, and after each combat you can choose to level up or heal.",
     "perks.secondChance.name": "Second Chance",
-    "perks.secondChance.description": "Survive death once with 1 HP (stackable)."
+    "perks.secondChance.description": "Survive death once with 1 HP (stackable).",
+    "perks.choices.name": "Choices",
+    "perks.choices.description": "Chests now drop 4 perks to choose from",
+    "perks.twoItems.name": "The More the Merrier",
+    "perks.twoItems.description": "You can pick up 2 perks from a single chest",    
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
@@ -137,7 +141,11 @@ global.zh = {
     "perks.crossroads.name": "十字路口",
     "perks.crossroads.description": "所有攻击伤害+2，每场战斗后可选择升级或治疗。",
     "perks.secondChance.name": "第二次机会",
-    "perks.secondChance.description": "免死一次，保留1点生命值（可叠加）。"
+    "perks.secondChance.description": "免死一次，保留1点生命值（可叠加）。",
+    "perks.choices.name": "",
+    "perks.choices.description": "",
+    "perks.twoItems.name": "",
+    "perks.twoItems.description": "",  
 }
 
 global.BABYMODE = false

@@ -1,25 +1,33 @@
+var dmg = pending_slash > 0 
+    ? dmg_strength
+    : dmg_fireball
+
+if (is_perk_active("lastStand") && obj_control.player_hp <= 3) {
+    dmg *= 2
+}
+
 if (pending_slash > 0) {
 	var ang = random(360);
 	var len = random_range(0,48);
 	var slash = instance_create_depth(x + lengthdir_x(len, ang), y + lengthdir_y(len, ang), -5, obj_slash);
 	slash.image_xscale = choose(-1,1);
 	call_later(10, time_source_units_frames, method(self, function() {
-					if (!bubble_barrier) {
-						enemy_hp --;
-						obj_control.stats.damage_given += 1
-                        if (is_final_bossfight) {
-                            obj_control.stats.damage_final_boss =+ 1
-                            obj_control.increase_heaven_volume(4 / max_enemy_hp)
-                        }
-					}else {
-						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
-						bubble_shake = 20;
-					}
-                    if (enemy_hp <= 0) {
-						enemy_state = EnemyState.DEATH;
-					}
-					enemy_shake = 24;
-                }))
+        if (!bubble_barrier) {
+            enemy_hp -= dmg;
+            obj_control.stats.damage_given += dmg
+            if (is_final_bossfight) {
+                obj_control.stats.damage_final_boss =+ dmg
+                obj_control.increase_heaven_volume(dmg / max_enemy_hp)
+            }
+        }else {
+            audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
+            bubble_shake = 20;
+        }
+        if (enemy_hp <= 0) {
+            enemy_state = EnemyState.DEATH;
+        }
+        enemy_shake = 24;
+    }))
 	pending_slash = approach(pending_slash, 0, 1);
     alarm[0] = 15;
 } else if (pending_fireball > 0) {
@@ -29,38 +37,38 @@ if (pending_slash > 0) {
 	var fireball = instance_create_depth(x + lengthdir_x(len, ang), y + lengthdir_y(len, ang), -5, obj_fireball);
 	fireball.spd = spd;
 	call_later(len / spd, time_source_units_frames, method(self, function() {
-                    if (!bubble_barrier) {
-						enemy_hp -= 4;
-						obj_control.stats.damage_given += 4
-						enemy_shake = 24;
-                        
-                        if (is_final_bossfight) {
-                            obj_control.stats.damage_final_boss =+ 1
-                            obj_control.increase_heaven_volume(1 / max_enemy_hp)
-                        }
-					}else {
-						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
-						bubble_shake = 40;
-					}
-					if (type = EnemyType.FIRELORD) {
-						call_later(1, time_source_units_seconds, method(self, function() {
-					        audio_play_sound(sfx_enemy_firelord_laugh, 10, false, 0, 0, random_range(0.8, 1.2));
-					    }))
-						enemy_hp += 4;
-						obj_control.stats.damage_given -= 4;
-					}
-                    if (enemy_hp <= 0) {
-						enemy_state = EnemyState.DEATH;
-					}
-					with(obj_camera) {
-						vshake = 64;
-						hshake = 64;
-					}
+        if (!bubble_barrier) {
+            enemy_hp -= dmg;
+            obj_control.stats.damage_given += dmg
+            enemy_shake = 24;
             
-                    obj_control.impact_timer = 8;
-        
-					enemy_shake = 32;
-                }))
+            if (is_final_bossfight) {
+                obj_control.stats.damage_final_boss =+ dmg
+                obj_control.increase_heaven_volume(dmg / max_enemy_hp)
+            }
+        }else {
+            audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
+            bubble_shake = 40;
+        }
+        if (type = EnemyType.FIRELORD) {
+            call_later(1, time_source_units_seconds, method(self, function() {
+                audio_play_sound(sfx_enemy_firelord_laugh, 10, false, 0, 0, random_range(0.8, 1.2));
+            }))
+            enemy_hp += dmg;
+            obj_control.stats.damage_given -= dmg;
+        }
+        if (enemy_hp <= 0) {
+            enemy_state = EnemyState.DEATH;
+        }
+        with(obj_camera) {
+            vshake = 64;
+            hshake = 64;
+        }
+
+        obj_control.impact_timer = 8;
+
+        enemy_shake = 32;
+    }))
 	pending_fireball = approach(pending_fireball, 0, 1);
     alarm[0] = 30;
 } else {

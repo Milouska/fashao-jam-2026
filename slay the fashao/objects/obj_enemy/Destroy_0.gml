@@ -16,6 +16,10 @@ if (type = EnemyType.SPLIT_SCREEN) {
 	}
 }
 
+if (is_perk_active("lifeSteal")) {
+    obj_control.heal(1)
+}
+
 if (is_final_bossfight) {
     obj_control.is_endgame = true
 }

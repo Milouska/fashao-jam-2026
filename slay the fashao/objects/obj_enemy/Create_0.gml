@@ -24,6 +24,10 @@ enum EnemyState {
 	DEATH
 }
 
+// Player damage
+dmg_strength  = 1
+dmg_fireball = 4
+
 // Collection of enemy damage per turn. Damage is displayed by an amount of icons corresponding to the dmg
 enemy_turn_index = 0
 
