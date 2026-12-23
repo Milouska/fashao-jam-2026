@@ -1,2 +1,2 @@
 disappear = false;
-depth = -2
+depth = -2;

@@ -1,6 +1,10 @@
 //drawing
 
 if (mouse_check_button_pressed(mb_left) && !turn_finished) {
+	draw_id = irandom(1000);
+	draw_surf = instance_create_depth(0, 0, -999, obj_line_surface);
+	draw_surf.draw_id = draw_id;
+	
     swipe_started = true;
     
     //audio_play_sound(sfx_draw_start, 1, false)
@@ -78,7 +82,28 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	var line = instance_create_depth(mouse_x, mouse_y, -1, obj_line);
 	line.image_angle = point_direction(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious);
 	line.image_xscale = dist
-	line.image_yscale = 3;
+	line.image_yscale = 2;
+	line.draw_id = draw_id;
+	
+	//spawn draw line vfx
+	var limit = 120;
+	var vfx_step = 4;
+	var xx = mouse_xprevious;
+	var yy = mouse_yprevious;
+	var vfx_dist = point_distance(xx, yy, mouse_x, mouse_y);
+	var vfx_dir = point_direction(xx, yy, mouse_x, mouse_y);
+	while (vfx_dist > vfx_step+1 and limit > 0) {
+		repeat(2) {
+			var vfx = instance_create_depth(xx, yy, -9999, obj_line_vfx);
+		}
+		xx += lengthdir_x(vfx_step, vfx_dir);
+		yy += lengthdir_y(vfx_step, vfx_dir);
+		vfx_dist = point_distance(xx, yy, mouse_x, mouse_y);
+		limit --;
+	}
+	repeat(10) {
+		var vfx = instance_create_depth(xx, yy, -9999, obj_line_vfx);
+	}
 
     var collidee = collision_line(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious, obj_token, true, true)
     

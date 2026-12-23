@@ -21,7 +21,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"slay the fashao",
   "resources":[
@@ -38,6 +38,8 @@
     {"id":{"name":"obj_fire","path":"objects/obj_fire/obj_fire.yy",},},
     {"id":{"name":"obj_fireball","path":"objects/obj_fireball/obj_fireball.yy",},},
     {"id":{"name":"obj_levelup_bg","path":"objects/obj_levelup_bg/obj_levelup_bg.yy",},},
+    {"id":{"name":"obj_line_surface","path":"objects/obj_line_surface/obj_line_surface.yy",},},
+    {"id":{"name":"obj_line_vfx","path":"objects/obj_line_vfx/obj_line_vfx.yy",},},
     {"id":{"name":"obj_line","path":"objects/obj_line/obj_line.yy",},},
     {"id":{"name":"obj_perk","path":"objects/obj_perk/obj_perk.yy",},},
     {"id":{"name":"obj_screen_slash","path":"objects/obj_screen_slash/obj_screen_slash.yy",},},
@@ -105,6 +107,7 @@
     {"id":{"name":"sfx_token_5","path":"sounds/sfx_token_5/sfx_token_5.yy",},},
     {"id":{"name":"sfx_token_hit","path":"sounds/sfx_token_hit/sfx_token_hit.yy",},},
     {"id":{"name":"sfx_wisdom_click","path":"sounds/sfx_wisdom_click/sfx_wisdom_click.yy",},},
+    {"id":{"name":"spr_bg_white","path":"sprites/spr_bg_white/spr_bg_white.yy",},},
     {"id":{"name":"spr_bg","path":"sprites/spr_bg/spr_bg.yy",},},
     {"id":{"name":"spr_bubble","path":"sprites/spr_bubble/spr_bubble.yy",},},
     {"id":{"name":"spr_chest","path":"sprites/spr_chest/spr_chest.yy",},},

@@ -10,3 +10,5 @@ fork_x_max = 54;
 alpha = 0.3;
 scale = 1;
 scale_to = 1;
+
+white_alpha = 0;

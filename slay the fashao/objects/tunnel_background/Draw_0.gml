@@ -9,8 +9,10 @@ if (obj_control.is_endgame or (en != noone and en.type = EnemyType.THRONE)) {
 	if (obj_control.is_endgame) {
 		scale_to = 30;
 		alpha = 1;
+		white_alpha = lerp(white_alpha, 1, 0.2);
 	}
 	draw_sprite_ext(spr_bg, 0, room_width / 2, room_height / 2, scale, scale, 0, c_white, alpha);
+	draw_sprite_ext(spr_bg_white, 0, room_width / 2, room_height / 2, scale, scale, 0, c_white, white_alpha);
 } else {
 	draw_set_alpha(alpha);
 	//left half

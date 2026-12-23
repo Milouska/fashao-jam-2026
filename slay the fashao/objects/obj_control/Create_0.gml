@@ -81,6 +81,10 @@ stamina_cd = 0;
 stamina_inc = 9;
 stamina_y = 0;
 
+//draw surface
+draw_surf = noone;
+draw_id = irandom(1000);
+
 int_shake = 0;
 
 thorned = false; //for checking thorn interaction
