@@ -32,7 +32,6 @@
     {"$GMSpriteFrame":"v1","%Name":"eef66046-47a9-44a6-92a7-e4afdff6e857","name":"eef66046-47a9-44a6-92a7-e4afdff6e857","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"a1f7a145-68d7-48bf-bb6d-99fd43fef0c1","name":"a1f7a145-68d7-48bf-bb6d-99fd43fef0c1","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"1c357806-f6f1-440c-b2bb-3919e806a882","name":"1c357806-f6f1-440c-b2bb-3919e806a882","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"ec57814f-b034-49e7-bab4-e6d2cadac3b5","name":"ec57814f-b034-49e7-bab4-e6d2cadac3b5","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"3cc57d19-f90c-41df-a5d0-17f9631814b2","name":"3cc57d19-f90c-41df-a5d0-17f9631814b2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
@@ -70,7 +69,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":22.0,
+    "length":21.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -150,11 +149,8 @@
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1c357806-f6f1-440c-b2bb-3919e806a882","path":"sprites/spr_perk/spr_perk.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"2e01dc58-3b1e-400a-816c-c0581c0d612b","IsCreationKey":false,"Key":19.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"ec57814f-b034-49e7-bab4-e6d2cadac3b5","path":"sprites/spr_perk/spr_perk.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"7fc4731c-0dd0-4d4c-8496-e99f020ba001","IsCreationKey":false,"Key":20.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"3cc57d19-f90c-41df-a5d0-17f9631814b2","path":"sprites/spr_perk/spr_perk.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"a2521f9f-dcd0-47b6-a579-4f82c032b18c","IsCreationKey":false,"Key":21.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"a2521f9f-dcd0-47b6-a579-4f82c032b18c","IsCreationKey":false,"Key":20.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

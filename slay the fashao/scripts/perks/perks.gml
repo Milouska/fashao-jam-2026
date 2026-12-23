@@ -3,13 +3,13 @@ global.perk_list = [
     "twoToTwo", // ✅
     "tippingTheScales", // ✅
     "crazyToad",
-    "lastStand", // ✅
-    "bruh",
+    "sacDagger", // ✅
+    "pray",
     "pandorasBox",
     "tarotDeck",
     "twoRings",
     "vampirism", // ✅
-    "steroids",
+    "supplements",
     "wizardHat",
     "ironMuscles",
     "shieldBash",

@@ -2,7 +2,7 @@ var dmg = pending_slash > 0
     ? dmg_strength
     : dmg_fireball
 
-if (is_perk_active("lastStand") && obj_control.player_hp <= 3) {
+if (is_perk_active("sacDagger") && obj_control.player_hp <= 3) {
     dmg *= 2
 }
 
