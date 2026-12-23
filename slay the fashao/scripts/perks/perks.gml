@@ -17,8 +17,9 @@ global.perk_list = [
     { "id": "potionOfHealth", "name": "perks.potionOfHealth.name", "description": "perks.potionOfHealth.description" },
     { "id": "crossroads", "name": "perks.crossroads.name", "description": "perks.crossroads.description" },
     { "id": "secondChance", "name": "perks.secondChance.name", "description": "perks.secondChance.description" },
-    { "id": "choices", "name": "perks.choices.name", description: "perks.choices.description" },
-    { "id": "twoItems", "name": "perks.twoItems.name", description: "perks.twoItems.description" },
+    { "id": "choices", "name": "perks.choices.name", "description": "perks.choices.description" },
+    { "id": "twoItems", "name": "perks.twoItems.name", "description": "perks.twoItems.description" },
+    { "id": "lamp", "name": "perks.lamp.name", "description": "perks.lamp.description" }
 ]
 
 global.active_perks = []
@@ -43,12 +44,12 @@ function add_perk(perk_id) {
     // One time code for when perk becomes active
     switch(perk_id) {
         case "twoToTwo":
-            inst.player_max_hp += 2
+            obj_control.player_max_hp += 2
             obj_control.endurance = min(2, obj_control.endurance)
             break
         
         case "potionOfHealth":
-            inst.player_max_hp += 5
+            obj_control.player_max_hp += 5
             break;
     }
 }

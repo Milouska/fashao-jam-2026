@@ -24,7 +24,19 @@ if (opened) {
 	image_index = 1;
 	if (droped = false) {
 		droped = true;
-		for (var i = 0; i < 3; i ++) {
+        
+        var item_count = 3
+        
+        if (is_perk_active("twoItems")) {
+            item_count = 2
+        }
+        
+        // Overrides `twoItems` perk
+        if (is_perk_active("choices")) {
+            item_count = 4
+        }
+        
+		for (var i = 0; i < item_count; i ++) {
 			var perk = instance_create_depth(x, y - 24, 0, obj_perk);
 			perk.target_x = x - 96 + i * 96;
 			perk.target_y = y - 128;

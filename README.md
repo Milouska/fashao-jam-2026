@@ -90,11 +90,15 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - perk which prevents death once, leaves you with 1hp
 - can be picked up more times
 
-#18 
-  - chests drop 4 perks
+#18 ✅
+  - chests drop 4 perks 
+  - overrides #19 drawback
 
 #19
-  - you may choose 2 perks per chest
+  - chests only drop 2 perks, but you can pick up both perks
+
+#20 
+  - spawns lamp token token 
 
 - add final perk once you have all perks
 

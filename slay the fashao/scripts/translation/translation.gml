@@ -68,8 +68,10 @@ global.en = {
     "perks.secondChance.description": "Survive death once with 1 HP (stackable).",
     "perks.choices.name": "Choices",
     "perks.choices.description": "Chests now drop 4 perks to choose from",
-    "perks.twoItems.name": "The More the Merrier",
-    "perks.twoItems.description": "You can pick up 2 perks from a single chest",    
+    "perks.twoItems.name": "Less is More",
+    "perks.twoItems.description": "Chests only drop two perks, but you can pick up both",
+    "perks.lamp.name": "Lamplighter",
+    "perks.lamp.description": "Spawn a lamp, around which time passes very slowly"
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
@@ -146,6 +148,8 @@ global.zh = {
     "perks.choices.description": "",
     "perks.twoItems.name": "",
     "perks.twoItems.description": "",  
+    "perks.lamp.name": "",
+    "perks.lamp.description": ""
 }
 
 global.BABYMODE = false

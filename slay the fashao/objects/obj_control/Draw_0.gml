@@ -59,7 +59,7 @@ if (game_state == GameState.BALANCE) {
 
 // Hovering token overrides all desc texts
 if (!is_undefined(global.hovered_perk)) {
-    desc = string("{0} - {1}", global.t(global.hovered_perk.name), global.t(global.hovered_perk.description))
+    desc = string("{0} — {1}", global.t(global.hovered_perk.name), global.t(global.hovered_perk.description))
 }
 
 draw_set_valign(fa_bottom);
