@@ -13,7 +13,7 @@ global.perk_list = [
     "wizardHat",
     "ironMuscles",
     "shieldBash",
-    "longBow",
+    "longBow", // ✅
     "potionOfHealth", // ✅
     "crossroads",
     "secondChance", // ✅
