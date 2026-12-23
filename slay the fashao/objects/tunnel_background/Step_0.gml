@@ -5,3 +5,5 @@ if (fork) {
 } else {
 	fork_x = lerp(fork_x, 0, 0.2);
 }
+
+scale = lerp(scale, scale_to, 0.2);

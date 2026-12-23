@@ -6,3 +6,7 @@ image_alpha = 0.3;
 fork = false;
 fork_x = 0;
 fork_x_max = 54;
+
+alpha = 0.3;
+scale = 1;
+scale_to = 1;
