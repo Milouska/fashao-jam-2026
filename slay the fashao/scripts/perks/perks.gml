@@ -28,9 +28,7 @@ global.hovered_perk = undefined
 // if perk needs a state, place it here
 // TODO: when these are done, move it to room reaction code instead
 global.perk_state = {
-    // Example
-    //"twoToTwo": { used_times: 0 }
-    // global.perk_state.twoToTwo.usedTimes += 1
+    "secondChance": { used_up: false }
 }
 
 function add_perk(perk_id) {
