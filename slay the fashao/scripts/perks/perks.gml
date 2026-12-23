@@ -19,6 +19,9 @@ global.perk_list = [
   { "id": "secondChance", "name": "perks.secondChance.name", "description": "perks.secondChance.description" }
 ]
 
+global.active_perks = []
+global.hovered_perk = undefined
+
 // if perk needs a state, place it here
 // TODO: when these are done, move it to room reaction code instead
 global.perk_state = {

@@ -79,4 +79,3 @@ global.enemy_pool = [
 ]
 
 global.active_perks = []
-global.hovered_perk = undefined
