@@ -318,7 +318,12 @@ function end_player_turn() {
                 break
 			//Open chest in chest event
 			case TokenType.EVENT_KEY:
-				with(obj_chest) opened = true;
+				with(obj_chest) {
+                    opened = true;
+                    call_later(20, time_source_units_frames, function() {
+                        audio_play_sound(sfx_chest, 1, false)
+                    })
+                }
 				with(obj_token) instance_destroy();
 				turn_finished = false
 				swipe_started = false
