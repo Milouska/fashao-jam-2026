@@ -97,7 +97,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
   - you may choose 2 perks per chest
 
 final bossfight
-  - enemies are randomized afterwards, but very unfair (both HP and attacks are random, even the amount of attacks)
   - background zooms in and game is white
   - new crazy music (angelic voice, heavenly, but unsettling)
   - enemies will have inverted sprites

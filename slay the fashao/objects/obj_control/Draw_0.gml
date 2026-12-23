@@ -18,6 +18,7 @@ if (game_state == GameState.OVER) {
     draw_text_colour(room_width / 2 - 120, t_y + 120, global.t("event.over.taken"), c_gray, c_gray, c_gray, c_gray, 1)
     draw_text_colour(room_width / 2 - 120, t_y + 140, global.t("event.over.intelligence"), c_gray, c_gray, c_gray, c_gray, 1)
 	draw_text_colour(room_width / 2 - 120, t_y + 160, global.t("event.over.time"), c_gray, c_gray, c_gray, c_gray, 1)
+    draw_text_colour(room_width / 2 - 120, t_y + 180, global.t("event.over.final_boss"), c_gray, c_gray, c_gray, c_gray, 1)
     
     draw_set_halign(fa_left);
 
@@ -28,8 +29,9 @@ if (game_state == GameState.OVER) {
     draw_text_colour(room_width / 2 + 150, t_y + 100, stats.damage_given, c_white, c_white, c_white, c_white, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 120, stats.damage_taken, c_white, c_white, c_white, c_white, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 140, inteligence, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 160, string("{0}s", game_length_seconds), c_white, c_white, c_white, c_white, 1)
-	
+    draw_text_colour(room_width / 2 + 150, t_y + 160, string("{0}s", game_length_seconds), c_white, c_white, c_white, c_white, 1) 
+    draw_text_colour(room_width / 2 + 150, t_y + 180, stats.damage_final_boss, c_white, c_white, c_white, c_white, 1)
+    
     return
 }
 
@@ -57,11 +59,8 @@ if (game_state == GameState.BALANCE) {
 
 // Hovering token overrides all desc texts
 if (!is_undefined(global.hovered_perk)) {
-    // TODO: draw string on 2 lines
     desc = string("{0} - {1}", global.t(global.hovered_perk.name), global.t(global.hovered_perk.description))
 }
-
-// FIXME (just pos)
 
 draw_set_valign(fa_bottom);
 draw_set_halign(fa_center);
