@@ -413,11 +413,13 @@ function end_player_turn() {
         
         return
     } else if (game_state == GameState.BALANCE) {
-        strength = balance_turn == 1 ? strength + (turn_strength * 2) : strength - (turn_strength * 2) 
-        wisdom = balance_turn == 1 ? wisdom + (turn_fireball * 2) : wisdom - (turn_fireball * 2) 
-        endurance = balance_turn == 1 ? endurance + (turn_endurance * 2) : endurance - (turn_endurance * 2) 
-        stamina = balance_turn == 1 ? stamina + (turn_stamina * 2) : stamina - (turn_stamina * 2) 
-        inteligence = balance_turn == 1 ? inteligence + (turn_intelligence * 2) : inteligence - (turn_intelligence * 2)
+        var multi_add = is_perk_active("tippingTheScales") ? 3 : 2
+        
+        strength = balance_turn == 1 ? strength + (turn_strength * multi_add) : strength - (turn_strength * 2) 
+        wisdom = balance_turn == 1 ? wisdom + (turn_fireball * multi_add) : wisdom - (turn_fireball * 2) 
+        endurance = balance_turn == 1 ? endurance + (turn_endurance * multi_add) : endurance - (turn_endurance * 2) 
+        stamina = balance_turn == 1 ? stamina + (turn_stamina * multi_add) : stamina - (turn_stamina * 2) 
+        inteligence = balance_turn == 1 ? inteligence + (turn_intelligence * multi_add) : inteligence - (turn_intelligence * 2)
 		
 		if (turn_strength) {
 			var stat = instance_create_depth(32, 55, -4, obj_stat);

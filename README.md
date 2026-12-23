@@ -38,11 +38,11 @@ audio: split impact sound and call start of it where it is now, call end of it o
 
 perk name & desc is drawn at the bottom of the screen, icons on the right
 
-#1 2 to 2
+#1 2 to 2 ✅
   - Gain 2 max hp and heal 2 hp after every fight
   - Your defense tokens are capped at 2
 
-#2 tipping the scales
+#2 tipping the scales ✅
   - scales add 3 instead of 2
 
 #3 crazy frog
