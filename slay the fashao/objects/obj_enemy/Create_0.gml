@@ -90,7 +90,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 100 && obj_control
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 200) {
     type = EnemyType.THRONE;
     enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
-    enemy_hp = 300
+    enemy_hp = 10 //300
     obj_control.queue_bossfight = false
     is_final_bossfight = true
 }

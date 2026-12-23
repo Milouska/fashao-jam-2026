@@ -86,7 +86,7 @@ function heal(by = 1) {
 }
 
 game_state = GameState.WALK
-game_rounds = 0
+game_rounds = 200 //0
 
 enemy = noone
 
@@ -781,4 +781,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.PERK)
+start_event(GameState.WALK)
