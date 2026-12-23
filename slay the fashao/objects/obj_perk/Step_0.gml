@@ -38,6 +38,9 @@ if (selected) {
 	if (inside and mouse_check_button(mb_left)) {
 		selected = true;
 		add_perk(perk.id);
+		if (perk.id = "tarotDeck") {
+			global.perk_state.tarotDeck.max_int = obj_control.inteligence;
+		}
 		audio_play_sound(sfx_perk_slice, 10, false);
 		target_x = 640 - 48;
 		target_y = 72 + (instance_number(obj_perk) - 3) * 32;

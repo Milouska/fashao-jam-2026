@@ -601,6 +601,8 @@ function start_event(state_type) {
     switch(game_state) {
         case GameState.COMBAT:
             log("=== COMBAT ===")
+			
+			if (is_perk_active("tarotDeck")) obj_control.inteligence = irandom(global.perk_state.tarotDeck.max_int);
             
             // Spawn
             enemy = instance_create_depth(x + window_get_width() / 2, y + window_get_height() / 2, 0, obj_enemy)

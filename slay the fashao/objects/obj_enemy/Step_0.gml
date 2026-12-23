@@ -17,7 +17,7 @@ switch (enemy_state) {
                 enemy_shake = 24;
                 enemy_hp -= 2
             }
-            
+
 			if (type = EnemyType.CLOUD_MONKEY) {
 				var target_ang = random(360);
 				var target_len = obj_barier.radius * 0.6;
