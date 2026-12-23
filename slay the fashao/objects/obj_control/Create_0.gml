@@ -782,4 +782,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.PERK)
+start_event(GameState.WALK)

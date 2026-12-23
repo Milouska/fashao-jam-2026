@@ -86,6 +86,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
     if (collidee && !array_contains(collided_tokens, collidee.id) && collidee.type != TokenType.WISDOM) and (collidee.deactivated = false) {
 		if (collidee.type = TokenType.NIGHTMARE_TOKEN) {
 			take_damage(1);
+			audio_play_sound(sfx_enemy_attack_end, 10, false, 0, 0, random_range(0.8, 1.2));
 			with(obj_camera) {
 				hshake = 10;
 				vshake = 10;
