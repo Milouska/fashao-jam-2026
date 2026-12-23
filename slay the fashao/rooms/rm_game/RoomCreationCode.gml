@@ -79,3 +79,5 @@ global.enemy_pool = [
 ]
 
 global.active_perks = []
+
+global.perk_state = default_perk_state()

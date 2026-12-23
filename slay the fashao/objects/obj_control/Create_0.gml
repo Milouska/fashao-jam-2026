@@ -502,6 +502,10 @@ function end_player_turn() {
 	}
 	
 	if (!instance_exists(enemy)) return;
+        
+    if (is_perk_active("shieldBash")) {
+        turn_strength += floor(turn_endurance / 3)
+    }
 
     enemy.pending_slash = turn_strength;
     enemy.pending_fireball = turn_fireball;

@@ -12,7 +12,7 @@ global.perk_list = [
     "supplements", // ✅
     "wizardHat",
     "ironMuscles", // ✅
-    "shieldBash",
+    "shieldBash", // ✅
     "longBow", // ✅
     "potionOfHealth", // ✅
     "crossroads",
@@ -26,12 +26,15 @@ global.active_perks = []
 global.hovered_perk = undefined
 
 // if perk needs a state, place it here
-// TODO: when these are done, move it to room reaction code instead
-global.perk_state = {
-    "secondChance": { used_up: false },
-	"pandorasBox": { first_combat: true },
-	"tarotDeck": { max_int: 0 },
+function default_perk_state() {
+    return {
+        "secondChance": { used_up: false },
+    	"pandorasBox": { first_combat: true },
+    	"tarotDeck": { max_int: 0 },
+    }
 }
+
+global.perk_state = default_perk_state()
 
 function add_perk(perk_id) {
     if (array_get_index(global.active_perks, perk_id) > -1) {
