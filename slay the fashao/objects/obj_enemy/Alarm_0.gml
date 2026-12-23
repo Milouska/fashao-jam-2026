@@ -9,6 +9,7 @@ if (pending_slash > 0) {
 						obj_control.stats.damage_given += 1
                         if (is_final_bossfight) {
                             obj_control.stats.damage_final_boss =+ 1
+                            obj_control.increase_heaven_volume(4 / max_enemy_hp)
                         }
 					}else {
 						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
@@ -35,6 +36,7 @@ if (pending_slash > 0) {
                         
                         if (is_final_bossfight) {
                             obj_control.stats.damage_final_boss =+ 1
+                            obj_control.increase_heaven_volume(1 / max_enemy_hp)
                         }
 					}else {
 						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));

@@ -87,7 +87,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 100 && obj_control
 
 // FIFTH BOSSFIHGT - queued + after round 200
 // The idea is that player is not meant to beat this
-if (obj_control.queue_bossfight && obj_control.game_rounds >= 200) {
+if (obj_control.queue_bossfight && obj_control.game_rounds >= 200 && !obj_control.is_endgame) {
     type = EnemyType.THRONE;
     enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
     enemy_hp = 10 //300
@@ -110,12 +110,18 @@ bubble_failed = false;
 // ENDGAME CODE!!!!!!!!!!!!!!!!!!!!!!!
 // Anything beyond this until its stopped is meant to randomize the game
 if (obj_control.is_endgame) {
-    enemy_attacks = []
+    
     enemy_hp = irandom_range(0, 200)
     var ran_turns = irandom_range(0, 40)
+        
+    // Lute stays normal, we dont have more notes & sprites. 
+    // But amount of turns and HP varies
+    if (type != EnemyType.LUTE) {
+        enemy_attacks = []
     
-    repeat(ran_turns) {
-        array_push(enemy_attacks, irandom_range(0, 30))
+        repeat(ran_turns) {
+            array_push(enemy_attacks, irandom_range(0, 30))
+        }  
     }
 }
 // ENGAME CODE END

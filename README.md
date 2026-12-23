@@ -96,9 +96,11 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 #19
   - you may choose 2 perks per chest
 
+- add final perk once you have all perks
+
 final bossfight
-  - background zooms in and game is white
   - new crazy music (angelic voice, heavenly, but unsettling)
-  - enemies will have inverted sprites
 
 - EXPERIMENT: add some shader on top of the game
+
+- finalize translations everywhere
