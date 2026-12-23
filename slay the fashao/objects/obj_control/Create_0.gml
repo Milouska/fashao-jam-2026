@@ -322,8 +322,9 @@ function end_player_turn() {
 				with(obj_token) instance_destroy();
 				turn_finished = false
 				swipe_started = false
+                
+                // Cancel end of turn function early here
 				return;
-				break;
             // All non-value tokens aka EVENT tokens can just be saved
             default:
                 token_event_type = get_token_event(token.type)
@@ -572,8 +573,15 @@ function start_event(state_type) {
             
             // Spawn
             enemy = instance_create_depth(x + window_get_width() / 2, y + window_get_height() / 2, 0, obj_enemy)
+            
+            // Code that runs at the end of the combat
             enemy.death_callback = method({ inst: id }, function () {
                 call_later(1, time_source_units_seconds, method({ inst }, function() {
+                    if (is_perk_active("twoToTwo")) {
+                        inst.player_max_hp += 2
+                        inst.heal(2) 
+                    }
+                    
                     inst.start_event(GameState.WALK)
                     inst.stats.enemies_killed += 1
                     
@@ -663,7 +671,9 @@ function start_event(state_type) {
             spawn_token(TokenType.STRENGTH, 90, 24, 2, 90)
             spawn_token(TokenType.STAMINA, 18, 24, 2, 18)
             spawn_token(TokenType.WISDOM, 234, 24, 2, 234)
-            spawn_token(TokenType.ENDUREANCE, 162, 24, 2, 162)
+            if (!is_perk_active("twoToTwo") || (is_perk_active("twoForTwo") && endurance <= 1)) {
+                spawn_token(TokenType.ENDUREANCE, 162, 24, 2, 162)
+            }
             spawn_token(TokenType.INTELIGENCE, 306, 24, 2, 306)
             
             break
@@ -690,7 +700,12 @@ function start_event(state_type) {
             balance_turn++
 
             if(balance_turn == 1 || balance_turn == 2 && strength >= 2) spawn_token(TokenType.STRENGTH, 0, 100, 3, 90 + (balance_turn - 1) * 180)
-            if(balance_turn == 1 || balance_turn == 2 && endurance >= 2) spawn_token(TokenType.ENDUREANCE, 0, 50, 3, 90 + (balance_turn - 1) * 180)
+            
+            var capped = is_perk_active("twoToTwo");
+            if((balance_turn == 1 && (!capped || endurance == 2)) || (balance_turn == 2 && (capped ? endurance == 0 : endurance >= 2))) {
+                spawn_token(TokenType.ENDUREANCE, 0, 50, 3, 90 + (balance_turn - 1) * 180)
+            }
+                
             if(balance_turn == 1 || balance_turn == 2 && wisdom >= 2) spawn_token(TokenType.WISDOM, 0, 0, 4.5, 90 + (balance_turn - 1) * 180)
             if(balance_turn == 1 || balance_turn == 2 && stamina >= 2) spawn_token(TokenType.STAMINA, 180, 50, 3, 90 + (balance_turn - 1) * 180)
             if(balance_turn == 1 || balance_turn == 2 && inteligence >= 2) spawn_token(TokenType.INTELIGENCE, 180, 100, 3, 90 + (balance_turn - 1) * 180)
@@ -716,7 +731,6 @@ function start_event(state_type) {
         case GameState.PERK:
             log("=== PERK SELECTION ===")
             turn_finished = false
-            // TODO:
             instance_create_depth(room_width / 2, room_height / 2, 100, obj_chest);
 			spawn_token(TokenType.EVENT_KEY, random(360), 0, random_range(2,4), random(360));
 			

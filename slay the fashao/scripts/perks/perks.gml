@@ -23,7 +23,19 @@ global.active_perks = []
 global.hovered_perk = undefined
 
 function add_perk(perk_id) {
+    if (array_get_index(global.active_perks, perk_id) > -1) {
+        log("PERK IS ALREADY IN USE")
+        return
+    }
+    
     array_push(global.active_perks, perk_id)
+    
+    // One time code for when perk becomes active
+    switch(perk_id) {
+        case "twoToTwo":
+            obj_control.endurance = 2
+            break
+    }
 }
 
 function is_perk_active(perk_id) {
