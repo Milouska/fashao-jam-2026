@@ -4,3 +4,5 @@ target_x = 0;
 target_y = 0;
 
 perk = get_random_perk()
+
+is_hovered = false

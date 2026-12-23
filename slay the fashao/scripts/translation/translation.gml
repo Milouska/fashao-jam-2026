@@ -67,6 +67,8 @@ global.en = {
     "perks.secondChance.description": "Survive death once with 1 HP (stackable)."
 }
 
+// NOTE: Whenever new translations are added, we must extract all unique 
+// characters and add them to the font settings otherwise they won't render
 global.zh = {
     "event.combat.text": "战斗至死",
     "event.walk.text": "任意属性提升1点",

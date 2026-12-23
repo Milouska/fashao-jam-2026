@@ -1,3 +1,4 @@
+// Perks have the same order as their sprites!!!
 global.perk_list = [
   { "id": "twoToTwo", "name": "perks.twoToTwo.name", "description": "perks.twoToTwo.description" },
   { "id": "tippingTheScales", "name": "perks.tippingTheScales.name", "description": "perks.tippingTheScales.description" },
@@ -30,18 +31,25 @@ function is_perk_active(perk_id) {
 }
 
 function get_perk_info(perk_id) {
-    var index = array_get_index(global.active_perks, perk_id)
+    var index = _get_perk_index_by_id(perk_id)
     if (index > -1) {
         return global.perk_list[index]
     }
+    
+    return undefined
 }
 
 function get_random_perk() {
     var perk_id = array_choose(global.perk_list).id
     return {
         id: perk_id,
-        index: array_find_index(global.perk_list, method({ perk_id }, function(item) {
-            return item.id == perk_id
-        }))
+        index: _get_perk_index_by_id(perk_id)
     }
+}
+
+// Local helper
+function _get_perk_index_by_id(perk_id) {
+    return array_find_index(global.perk_list, method({ perk_id }, function(item) {
+        return item.id == perk_id
+    }))
 }

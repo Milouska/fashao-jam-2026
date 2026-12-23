@@ -102,7 +102,6 @@ enum TokenType {
     EVENT_FOUNTAIN,
     EVENT_BALANCE,
     EVENT_FORK,
-    EVENT_CHEST,
 	EVENT_KEY,
     EVENT_WALK,
     EVENT_HEAL,

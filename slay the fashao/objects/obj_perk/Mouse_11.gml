@@ -1,1 +1,0 @@
-global.hovered_perk = undefined

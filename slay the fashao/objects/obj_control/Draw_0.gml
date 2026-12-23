@@ -57,12 +57,20 @@ if (game_state == GameState.BALANCE) {
 
 // Hovering token overrides all desc texts
 if (!is_undefined(global.hovered_perk)) {
-    desc = string("{0}\n{1}", global.t(global.hovered_perk.name), global.t(global.hovered_perk.description))
+    // TODO: draw string on 2 lines
+    desc = string("{0} - {1}", global.t(global.hovered_perk.name), global.t(global.hovered_perk.description))
 }
 
-var desc_width = string_width(desc)
-draw_text(x + room_width / 2 - desc_width / 2, y + room_height - 24, desc)
+// FIXME (just pos)
 
+draw_set_valign(fa_bottom);
+draw_set_halign(fa_center);
+
+var _max_w = room_width - x - 16;
+var desc_width = string_width(desc)
+draw_text_ext(room_width / 2, room_height - 4, desc, -1, _max_w);
+
+draw_set_valign(fa_top);
 draw_set_halign(fa_right);
 
 draw_text_color(t_x + 16 + (global.BABYMODE ? 0 : 9), t_y + 20, string(strength) + (global.BABYMODE ? " : STR" : (" : " + global.t("ui.strength"))),strength_col,strength_col,strength_col,strength_col,1);
