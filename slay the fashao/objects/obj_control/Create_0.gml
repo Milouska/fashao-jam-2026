@@ -583,7 +583,6 @@ function start_event(state_type) {
             enemy.death_callback = method({ inst: id }, function () {
                 call_later(1, time_source_units_seconds, method({ inst }, function() {
                     if (is_perk_active("twoToTwo")) {
-                        inst.player_max_hp += 2
                         inst.heal(2) 
                     }
                     

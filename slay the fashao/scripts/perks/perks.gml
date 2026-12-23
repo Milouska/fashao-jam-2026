@@ -19,6 +19,13 @@ global.perk_list = [
   { "id": "secondChance", "name": "perks.secondChance.name", "description": "perks.secondChance.description" }
 ]
 
+// if perk needs a state, place it here
+global.perk_state = {
+    // Example
+    //"twoToTwo": { used_times: 0 }
+    // global.perk_state.twoToTwo.usedTimes += 1
+}
+
 global.active_perks = []
 global.hovered_perk = undefined
 
@@ -33,7 +40,8 @@ function add_perk(perk_id) {
     // One time code for when perk becomes active
     switch(perk_id) {
         case "twoToTwo":
-            obj_control.endurance = 2
+            inst.player_max_hp += 2
+            obj_control.endurance = min(2, obj_control.endurance)
             break
     }
 }
