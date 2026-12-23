@@ -9,7 +9,7 @@ global.perk_list = [
     "tarotDeck", // ✅
     "twoRings",
     "vampirism", // ✅
-    "supplements",
+    "supplements", // ✅
     "wizardHat",
     "ironMuscles",
     "shieldBash",

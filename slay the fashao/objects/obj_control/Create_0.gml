@@ -477,6 +477,11 @@ function end_player_turn() {
 	var max_shield_row = 9;
 	var shield_count = 0;
 	var row = 0;
+	if (is_perk_active("supplements")) {
+		repeat(turn_endurance) {
+			if (random(2) < 1) turn_endurance ++;
+		}
+	}
 	repeat(turn_endurance) {
 		var shield = instance_create_depth(room_width / 2 + choose(-1, 1), room_height + 16, - 5, obj_shield);
 		if (shield_count = max_shield_row) {
