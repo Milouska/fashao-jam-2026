@@ -1,23 +1,23 @@
 // ORDER MUST MATCH THE ORDER OF SPRITES IN spr_perk
 global.perk_list = [
-    "twoToTwo",
-    "tippingTheScales",
+    "twoToTwo", // ✅
+    "tippingTheScales", // ✅
     "crazyToad",
-    "lastStand",
+    "lastStand", // ✅
     "bruh",
     "pandorasBox",
     "tarotDeck",
     "twoRings",
-    "vampirism",
+    "vampirism", // ✅
     "viagra",
     "wizardHat",
     "ironMuscles",
     "shieldBash",
     "longBow",
-    "potionOfHealth",
+    "potionOfHealth", // ✅
     "crossroads",
-    "secondChance",
-    "looting",
+    "secondChance", // ✅
+    "looting", // ✅
     "twoItems",
     "lamp"
 ]

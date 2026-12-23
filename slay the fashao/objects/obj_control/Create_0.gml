@@ -540,6 +540,13 @@ function take_damage(dmg) {
 	}
     
     if (player_hp <= 0) {
+        if (is_perk_active("secondChance") && !global.perk_state.secondChance.used_up) {
+            global.perk_state.secondChance.used_up = true
+            audio_play_sound(sfx_perk_slice, 1, false)
+            player_hp = 1
+            return
+        }
+        
         player_dead = true
         game_length_seconds = (current_time - game_start_timestamp) / 1000
         
