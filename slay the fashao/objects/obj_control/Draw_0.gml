@@ -68,7 +68,7 @@ draw_set_halign(fa_center);
 
 var _max_w = room_width - x - 16;
 var desc_width = string_width(desc)
-draw_text_ext(room_width / 2, room_height - 4, desc, -1, _max_w);
+draw_text_ext_colour(room_width / 2, room_height - 4, desc, -1, _max_w, g_col, g_col, g_col, g_col, 1);
 
 draw_set_valign(fa_top);
 draw_set_halign(fa_right);
