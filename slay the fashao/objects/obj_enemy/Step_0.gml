@@ -13,7 +13,7 @@ switch (enemy_state) {
 			enemy_scale = 1;
 			enemy_alpha = 1;
             
-            if (is_perk_active("longBox")) {
+            if (is_perk_active("longBow")) {
                 enemy_shake = 24;
                 enemy_hp -= 2
             }
