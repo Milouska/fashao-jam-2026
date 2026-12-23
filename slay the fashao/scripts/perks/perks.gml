@@ -49,7 +49,8 @@ function add_perk(perk_id) {
             break
         
         case "potionOfHealth":
-            obj_control.player_max_hp += 5
+            obj_control.player_max_hp += 4
+            obj_control.heal(4)
             break;
     }
 }
