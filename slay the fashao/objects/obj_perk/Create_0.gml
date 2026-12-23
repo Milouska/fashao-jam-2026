@@ -6,3 +6,5 @@ target_y = 0;
 perk = get_random_perk()
 
 is_hovered = false
+
+selected = false;

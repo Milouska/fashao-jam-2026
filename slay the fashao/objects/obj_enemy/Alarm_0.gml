@@ -34,6 +34,7 @@ if (pending_slash > 0) {
 						bubble_shake = 40;
 					}
 					if (type = EnemyType.FIRELORD) {
+						audio_play_sound(sfx_enemy_firelord_laugh, 4, false, 0, 0, random_range(0.8, 1.2));
 						enemy_hp += 4;
 						obj_control.stats.damage_given -= 4;
 					}

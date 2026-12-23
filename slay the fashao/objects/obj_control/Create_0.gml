@@ -86,7 +86,7 @@ function heal(by = 1) {
 game_state = GameState.WALK
 game_rounds = 0
 
-var enemy = noone
+enemy = noone
 
 
 ////////////// DO NOT REORDER THESE vvvvvv
@@ -472,6 +472,8 @@ function end_player_turn() {
             audio_play_sound(sfx_shield, 1, false, 1, 0, 0.5)
         })
 	}
+	
+	if (!instance_exists(enemy)) return;
 
     enemy.pending_slash = turn_strength;
     enemy.pending_fireball = turn_fireball;
