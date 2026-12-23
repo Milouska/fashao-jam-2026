@@ -12,6 +12,12 @@ switch (enemy_state) {
 			enemy_state = EnemyState.IDLE;
 			enemy_scale = 1;
 			enemy_alpha = 1;
+            
+            if (is_perk_active("longBox")) {
+                enemy_shake = 24;
+                enemy_hp -= 2
+            }
+            
 			if (type = EnemyType.CLOUD_MONKEY) {
 				var target_ang = random(360);
 				var target_len = obj_barier.radius * 0.6;
