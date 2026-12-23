@@ -5,7 +5,7 @@ global.perk_list = [
     "crazyToad",
     "sacDagger", // ✅
     "pray",
-    "pandorasBox",
+    "pandorasBox", // ✅
     "tarotDeck",
     "twoRings",
     "vampirism", // ✅
@@ -28,7 +28,8 @@ global.hovered_perk = undefined
 // if perk needs a state, place it here
 // TODO: when these are done, move it to room reaction code instead
 global.perk_state = {
-    "secondChance": { used_up: false }
+    "secondChance": { used_up: false },
+	"pandorasBox": { first_combat: true }
 }
 
 function add_perk(perk_id) {

@@ -26,3 +26,7 @@ if (is_final_bossfight) {
 
 if (death_callback)
     death_callback()
+	
+if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = false) {
+	global.perk_state.pandorasBox.first_combat = true;
+}

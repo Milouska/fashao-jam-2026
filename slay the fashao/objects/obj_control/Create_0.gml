@@ -147,6 +147,11 @@ function start_player_turn() {
     repeat(endurance) { spawn_token(TokenType.ENDUREANCE) }
     repeat(wisdom) { spawn_token(TokenType.WISDOM) }
 	
+	if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = true) and (game_state = GameState.COMBAT) {
+		global.perk_state.pandorasBox.first_combat = false;
+		repeat(3) spawn_token(choose(TokenType.STRENGTH, TokenType.ENDUREANCE, TokenType.WISDOM))
+	}
+	
 	with(obj_enemy) {
 		if (type == EnemyType.NIGHTMARE) {
 			repeat(tokens_spawn) {
