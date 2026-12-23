@@ -16,7 +16,7 @@ if (type = EnemyType.SPLIT_SCREEN) {
 	}
 }
 
-if (is_perk_active("lifeSteal")) {
+if (is_perk_active("vampirism")) {
     obj_control.heal(1)
 }
 

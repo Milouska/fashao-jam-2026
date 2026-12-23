@@ -32,7 +32,7 @@ if (opened) {
         }
         
         // Overrides `twoItems` perk
-        if (is_perk_active("choices")) {
+        if (is_perk_active("looting")) {
             item_count = 4
         }
         
