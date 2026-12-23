@@ -20,14 +20,12 @@ global.perk_list = [
 ]
 
 // if perk needs a state, place it here
+// TODO: when these are done, move it to room reaction code instead
 global.perk_state = {
     // Example
     //"twoToTwo": { used_times: 0 }
     // global.perk_state.twoToTwo.usedTimes += 1
 }
-
-global.active_perks = []
-global.hovered_perk = undefined
 
 function add_perk(perk_id) {
     if (array_get_index(global.active_perks, perk_id) > -1) {

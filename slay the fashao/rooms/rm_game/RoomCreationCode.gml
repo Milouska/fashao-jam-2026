@@ -77,3 +77,6 @@ global.enemy_pool = [
 	EnemyType.MANTICORE,
     EnemyType.GIANT,
 ]
+
+global.active_perks = []
+global.hovered_perk = undefined

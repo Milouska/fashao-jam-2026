@@ -27,6 +27,8 @@ enum EnemyState {
 // Collection of enemy damage per turn. Damage is displayed by an amount of icons corresponding to the dmg
 enemy_turn_index = 0
 
+is_final_bossfight = false
+
 enemy_state = EnemyState.APPEAR;
 type = array_choose(global.enemy_pool)
 
@@ -90,6 +92,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 200) {
     enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
     enemy_hp = 300
     obj_control.queue_bossfight = false
+    is_final_bossfight = true
 }
 
 //bubble barrier for lute guy
@@ -103,6 +106,20 @@ bubble_xscale = 0;
 bubble_yscale = 0;
 bubble_melody = [];
 bubble_failed = false;
+
+// ENDGAME CODE!!!!!!!!!!!!!!!!!!!!!!!
+// Anything beyond this until its stopped is meant to randomize the game
+if (obj_control.is_endgame) {
+    enemy_attacks = []
+    enemy_hp = irandom_range(0, 200)
+    var ran_turns = irandom_range(0, 40)
+    
+    repeat(ran_turns) {
+        array_push(enemy_attacks, irandom_range(0, 30))
+    }
+}
+// ENGAME CODE END
+///////////////////
 
 
 max_enemy_hp = enemy_hp;

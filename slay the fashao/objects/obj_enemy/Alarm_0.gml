@@ -7,6 +7,9 @@ if (pending_slash > 0) {
 					if (!bubble_barrier) {
 						enemy_hp --;
 						obj_control.stats.damage_given += 1
+                        if (is_final_bossfight) {
+                            obj_control.stats.damage_final_boss =+ 1
+                        }
 					}else {
 						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
 						bubble_shake = 20;
@@ -29,6 +32,10 @@ if (pending_slash > 0) {
 						enemy_hp -= 4;
 						obj_control.stats.damage_given += 4
 						enemy_shake = 24;
+                        
+                        if (is_final_bossfight) {
+                            obj_control.stats.damage_final_boss =+ 1
+                        }
 					}else {
 						audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
 						bubble_shake = 40;

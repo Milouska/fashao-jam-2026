@@ -34,10 +34,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 #### TODO
 
-audio: split impact sound and call start of it where it is now, call end of it obj_control > create > :352
-
-perk name & desc is drawn at the bottom of the screen, icons on the right
-
 #1 2 to 2 ✅
   - Gain 2 max hp and heal 2 hp after every fight
   - Your defense tokens are capped at 2
@@ -94,11 +90,16 @@ perk name & desc is drawn at the bottom of the screen, icons on the right
 - perk which prevents death once, leaves you with 1hp
 - can be picked up more times
 
+#18 
+  - chests drop 4 perks
+
+#19
+  - you may choose 2 perks per chest
+
 final bossfight
-  - unfair
   - enemies are randomized afterwards, but very unfair (both HP and attacks are random, even the amount of attacks)
   - background zooms in and game is white
   - new crazy music (angelic voice, heavenly, but unsettling)
-  - add new stat, how much HP you took from final boss will add "killed" if you killed him
   - enemies will have inverted sprites
-  - killing any enemy or final boss gives you a random relic
+
+- EXPERIMENT: add some shader on top of the game

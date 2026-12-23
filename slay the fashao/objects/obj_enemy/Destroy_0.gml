@@ -16,5 +16,9 @@ if (type = EnemyType.SPLIT_SCREEN) {
 	}
 }
 
+if (is_final_bossfight) {
+    obj_control.is_endgame = true
+}
+
 if (death_callback)
     death_callback()

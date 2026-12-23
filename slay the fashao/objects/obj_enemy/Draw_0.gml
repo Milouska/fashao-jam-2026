@@ -1,24 +1,8 @@
 var damage_offset = 48;
 
-
-// enemy background
-/*
-shape_size = lerp(shape_size, 150, 0.25)
-
-draw_set_colour(c_blue)
-draw_set_alpha(0.1)
-var sx = room_width / 2 - shape_size / 2
-var sy = room_height / 2 - shape_size / 2
-draw_rectangle(
-    sx,
-    sy,
-    sx + shape_size,
-    sy + shape_size,
-    false
-)
-draw_set_colour(c_white)
-draw_set_alpha(1)
-*/
+if (obj_control.is_endgame) {
+    shader_set(sh_grayscale)
+}
 
 if (enemy_state != EnemyState.APPEAR) {
 	var damage = 0;
@@ -73,6 +57,15 @@ if (enemy_state != EnemyState.APPEAR) {
 
 draw_sprite_ext(sprite_index, type, room_width / 2 + shake_x, room_height / 2 - enemy_y + shake_y, enemy_scale, enemy_scale, enemy_rot, c_white, enemy_alpha);
 
+if (obj_control.is_endgame) {
+    shader_reset()
+    shader_set(sh_invert)
+}
+
 if (bubble_barrier) {
 	draw_sprite_ext(spr_bubble, 0, room_width / 2 + shake_x, room_height / 2 - enemy_y + shake_y, bubble_scale * bubble_xscale * enemy_scale, bubble_scale * bubble_yscale * enemy_scale, bubble_ang + random_range(-bubble_shake * 4, bubble_shake * 4), c_white, bubble_alpha);
+}
+
+if (obj_control.is_endgame) {
+    shader_reset()
 }

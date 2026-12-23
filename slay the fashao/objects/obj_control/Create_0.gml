@@ -16,10 +16,12 @@ stats = {
     damage_given: 0,
     tokens_sliced: 0,
     tokens_max_combo: 0,
-    beat_final_boss: false,
+    damage_final_boss: 0,
 }
 
 swipe_started = false;
+
+is_endgame = false
 
 //////////////////////////////////////////
 /// Audio
@@ -659,9 +661,6 @@ function start_event(state_type) {
 							EnemyType.TRIDENT,
 							EnemyType.LUTE,
                         ]
-                    } else if (inst.game_rounds > 200) {
-                        // TODO: post game
-                        
                     }
                 }))
             })
