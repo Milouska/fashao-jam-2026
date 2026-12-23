@@ -787,7 +787,10 @@ function start_event(state_type) {
          case GameState.OVER:
             log("=== GAME OVER ===")
             with(obj_token) { instance_destroy() }
-            with(obj_enemy) { enemy_attacks = [0,0,0,0,0,0,0] }
+            with(obj_enemy) { 
+                turn_count = 0
+                enemy_attacks = [0] 
+            }
             audio_play_sound(sfx_death, 1, false, 1)
             spawn_token(TokenType.BASIC_RESTART, 0, 20)
             spawn_token(TokenType.BASIC_QUIT, 180, 20)            
