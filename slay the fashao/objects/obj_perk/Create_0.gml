@@ -8,3 +8,5 @@ perk = get_random_perk()
 is_hovered = false
 
 selected = false;
+
+released = false;

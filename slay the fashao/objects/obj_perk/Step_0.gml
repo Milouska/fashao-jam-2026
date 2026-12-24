@@ -26,6 +26,8 @@ if (is_hovered) {
 	//token_flash.parent = id;
 }
 
+if (mouse_check_button_released(mb_left)) released = true;
+
 if (selected) {
 	image_xscale = lerp(image_xscale, 0.5, 0.1);
 	image_yscale = lerp(image_yscale, 0.5, 0.1);
@@ -35,7 +37,7 @@ if (selected) {
 		shiny.target = id;
 	}
 	
-	if (inside and mouse_check_button(mb_left)) {
+	if (inside and released and mouse_check_button(mb_left)) {
 		selected = true;
 		add_perk(perk.id);
 		if (perk.id = "tarotDeck") {
