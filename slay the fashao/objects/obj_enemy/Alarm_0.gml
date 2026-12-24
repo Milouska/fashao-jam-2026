@@ -2,23 +2,38 @@ var dmg = pending_slash > 0
     ? dmg_strength
     : dmg_fireball
 
+var str_mult = 1;
+var wis_mult = 1;
+
 if (is_perk_active("sacDagger") && obj_control.player_hp <= 3) {
-    dmg *= 2
+    str_mult += 1;
 }
+if (is_perk_active("wizardHat")) {
+    wis_mult += 1;
+}
+
 
 if (pending_slash > 0) {
 	var ang = random(360);
 	var len = random_range(0,48);
 	var slash = instance_create_depth(x + lengthdir_x(len, ang), y + lengthdir_y(len, ang), -5, obj_slash);
 	slash.image_xscale = choose(-1, 1);
-	call_later(10, time_source_units_frames, method({ inst: id, dmg }, function() {
+	var missed = false;
+	if (is_perk_active("wizardHat") and random(2) < 1) missed = true;
+	if (missed) slash.missed = true;
+	
+	call_later(10, time_source_units_frames, method({ inst: id, dmg, str_mult, missed }, function() {
         if (!inst.bubble_barrier) {
-            inst.enemy_hp -= dmg;
-            obj_control.stats.damage_given += dmg
-            if (inst.is_final_bossfight) {
-                obj_control.stats.damage_final_boss =+ dmg
-                obj_control.increase_heaven_volume(dmg / inst.max_enemy_hp)
-            }
+			if (missed) {
+				instance_create_depth(room_width / 2 + random_range(-32, 32), room_height / 2 + random_range(-32, 32), -100, obj_miss);
+			} else {
+	            inst.enemy_hp -= dmg * str_mult;
+	            obj_control.stats.damage_given += dmg * str_mult
+	            if (inst.is_final_bossfight) {
+	                obj_control.stats.damage_final_boss += dmg * str_mult
+	                obj_control.increase_heaven_volume(dmg * str_mult / inst.max_enemy_hp)
+	            }
+			}
         }else {
             audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
             inst.bubble_shake = 20;
@@ -36,26 +51,26 @@ if (pending_slash > 0) {
 	var spd = 50;
 	var fireball = instance_create_depth(x + lengthdir_x(len, ang), y + lengthdir_y(len, ang), -5, obj_fireball);
 	fireball.spd = spd;
-	call_later(len / spd, time_source_units_frames, method({ inst: id, dmg }, function() {
+	call_later(len / spd, time_source_units_frames, method({ inst: id, dmg, wis_mult }, function() {
         if (!inst.bubble_barrier) {
-            inst.enemy_hp -= dmg;
-            obj_control.stats.damage_given += dmg
+            inst.enemy_hp -= dmg * wis_mult;
+            obj_control.stats.damage_given += dmg * wis_mult
             inst.enemy_shake = 24;
             
             if (inst.is_final_bossfight) {
-                obj_control.stats.damage_final_boss =+ dmg
-                obj_control.increase_heaven_volume(dmg / inst.max_enemy_hp)
+                obj_control.stats.damage_final_boss += dmg * wis_mult
+                obj_control.increase_heaven_volume(dmg * wis_mult / inst.max_enemy_hp)
             }
         }else {
             audio_play_sound(sfx_bubble_damage, 4, false, 1, 0, random_range(0.8, 1.2));
             inst.bubble_shake = 40;
         }
         if (inst.type = EnemyType.FIRELORD) {
-            call_later(1, time_source_units_seconds, function() {
+            call_later(2, time_source_units_seconds, function() {
                 audio_play_sound(sfx_enemy_firelord_laugh, 10, false, 0, 0, random_range(0.8, 1.2));
             })
-            inst.enemy_hp += dmg;
-            obj_control.stats.damage_given -= dmg;
+            inst.enemy_hp += dmg * wis_mult;
+            obj_control.stats.damage_given -= dmg * wis_mult;
         }
         if (inst.enemy_hp <= 0) {
             inst.enemy_state = EnemyState.DEATH;

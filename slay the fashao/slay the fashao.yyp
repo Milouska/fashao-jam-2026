@@ -21,7 +21,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"slay the fashao",
   "resources":[
@@ -41,6 +41,7 @@
     {"id":{"name":"obj_line_surface","path":"objects/obj_line_surface/obj_line_surface.yy",},},
     {"id":{"name":"obj_line_vfx","path":"objects/obj_line_vfx/obj_line_vfx.yy",},},
     {"id":{"name":"obj_line","path":"objects/obj_line/obj_line.yy",},},
+    {"id":{"name":"obj_miss","path":"objects/obj_miss/obj_miss.yy",},},
     {"id":{"name":"obj_perk","path":"objects/obj_perk/obj_perk.yy",},},
     {"id":{"name":"obj_screen_slash","path":"objects/obj_screen_slash/obj_screen_slash.yy",},},
     {"id":{"name":"obj_shield","path":"objects/obj_shield/obj_shield.yy",},},
@@ -66,6 +67,7 @@
     {"id":{"name":"sfx_attack_2","path":"sounds/sfx_attack_2/sfx_attack_2.yy",},},
     {"id":{"name":"sfx_attack_3","path":"sounds/sfx_attack_3/sfx_attack_3.yy",},},
     {"id":{"name":"sfx_attack_4","path":"sounds/sfx_attack_4/sfx_attack_4.yy",},},
+    {"id":{"name":"sfx_attack_miss","path":"sounds/sfx_attack_miss/sfx_attack_miss.yy",},},
     {"id":{"name":"sfx_bubble_damage","path":"sounds/sfx_bubble_damage/sfx_bubble_damage.yy",},},
     {"id":{"name":"sfx_bubble_pop","path":"sounds/sfx_bubble_pop/sfx_bubble_pop.yy",},},
     {"id":{"name":"sfx_chest","path":"sounds/sfx_chest/sfx_chest.yy",},},
@@ -124,6 +126,7 @@
     {"id":{"name":"spr_levelup","path":"sprites/spr_levelup/spr_levelup.yy",},},
     {"id":{"name":"spr_line_end","path":"sprites/spr_line_end/spr_line_end.yy",},},
     {"id":{"name":"spr_line","path":"sprites/spr_line/spr_line.yy",},},
+    {"id":{"name":"spr_miss","path":"sprites/spr_miss/spr_miss.yy",},},
     {"id":{"name":"spr_notes_damage","path":"sprites/spr_notes_damage/spr_notes_damage.yy",},},
     {"id":{"name":"spr_notes","path":"sprites/spr_notes/spr_notes.yy",},},
     {"id":{"name":"spr_perk","path":"sprites/spr_perk/spr_perk.yy",},},

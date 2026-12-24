@@ -41,8 +41,10 @@ t_y = 24
 var g_col = make_color_rgb(120,120,120);
 
 // Turn
+var t_col = c_white;
+if (is_endgame) t_col = c_black;
 var turn_text = string(global.t("ui.turn"), game_rounds)
-draw_text(room_width - string_width(turn_text) - 24, t_y, turn_text)
+draw_text_colour(room_width - string_width(turn_text) - 24, t_y, turn_text, t_col, t_col, t_col, t_col, 1);
 
 //STATS
 draw_text(t_x - 48, t_y, global.t("ui.stats"));
