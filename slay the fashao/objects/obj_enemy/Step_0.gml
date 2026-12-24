@@ -14,7 +14,7 @@ switch (enemy_state) {
 			enemy_alpha = 1;
             
             if (is_perk_active("longBow")) {
-                enemy_shake = 24;
+                enemy_shake = 32;
                 enemy_hp -= 2
             }
 

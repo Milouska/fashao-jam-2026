@@ -1,4 +1,4 @@
-if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_finished == false) and (instance_exists(obj_line)){
+if (type == TokenType.WISDOM) and (selected == false or (is_perk_active("twoRings") and value = 1)) and (obj_control.turn_finished == false) and (instance_exists(obj_line)){
 	var dir = point_direction(x, y, mouse_x, mouse_y);
 	wisdom_dir_total += angle_difference(wisdom_prev_dir, dir);
 	wisdom_prev_dir = dir;
@@ -8,7 +8,7 @@ if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_fini
 		with(obj_control){
 			if (game_state == GameState.COMBAT) {
 				if (inteligence > 0) and (!other.deactivated){
-					array_push(collided_tokens, other.id);
+					if (!array_contains(collided_tokens, other.id)) array_push(collided_tokens, other.id);
 					inteligence = approach(inteligence, 0, 1);
 					//create int effect
 					var stat = instance_create_depth(32, 135, -4, obj_stat);
@@ -32,8 +32,18 @@ if (type == TokenType.WISDOM) and (selected == false) and (obj_control.turn_fini
 			}
 		}
 		if (has_int) and (!deactivated) {
-			selected = true;
 			play_token_hit();
+			if (is_perk_active("twoRings")) {
+				if (value = 1) and (selected = false) {
+					selected = true;
+					wisdom_prev_dir = dir;
+					wisdom_dir_total = 0;
+				} else {
+					value = 2;
+				}
+			} else {
+				selected = true;
+			}
 		} else {
 			obj_control.int_shake = 10;
 			wisdom_prev_dir = dir;

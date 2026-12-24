@@ -6,12 +6,14 @@ image_angle += spin * speed;
 
 if (selected) and (!deactivated) {
 	if (type < 5) {
-		var token_flash = instance_create_depth(x,y,-100,obj_token_select);
-		token_flash.image_index = type;
-		token_flash.image_speed = 0;
-		token_flash.sprite_index = sprite_index;
-		token_flash.image_angle = image_angle;
-		token_flash.parent = id;
+		repeat(value) {
+			var token_flash = instance_create_depth(x,y,-100,obj_token_select);
+			token_flash.image_index = type;
+			token_flash.image_speed = 0;
+			token_flash.sprite_index = sprite_index;
+			token_flash.image_angle = image_angle;
+			token_flash.parent = id;
+		}
 	}
     
 	if (selected_once = false) {
@@ -26,13 +28,15 @@ if (selected) and (!deactivated) {
 	}
 }
 if (type < 5) and (!deactivated) {
-	var token_flash = instance_create_depth(x,y,-100,obj_token_select);
-	token_flash.image_index = type;
-	token_flash.image_speed = 0;
-	token_flash.sprite_index = sprite_index;
-	token_flash.image_angle = image_angle;
-	token_flash.image_alpha = 0.02;
-	token_flash.parent = id;
+	repeat(value) {
+		var token_flash = instance_create_depth(x,y,-100,obj_token_select);
+		token_flash.image_index = type;
+		token_flash.image_speed = 0;
+		token_flash.sprite_index = sprite_index;
+		token_flash.image_angle = image_angle;
+		token_flash.image_alpha = 0.02;
+		token_flash.parent = id;
+	}
 }
 
 var token_width = 16;
