@@ -10,7 +10,7 @@ global.perk_list = [
     "twoRings",
     "vampirism", // ✅
     "supplements", // ✅
-    "wizardHat",
+    "wizardHat", // ✅
     "ironMuscles", // ✅
     "shieldBash", // ✅
     "longBow", // ✅
