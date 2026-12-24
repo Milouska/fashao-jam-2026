@@ -102,4 +102,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 - add final perk once you have all perks
 
+- refactor weighted events
+- test fork having two completely random events, even two fights
+
 - finalize translations everywhere

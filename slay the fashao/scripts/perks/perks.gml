@@ -2,12 +2,12 @@
 global.perk_list = [
     "twoToTwo", // ✅
     "tippingTheScales", // ✅
-    "crazyToad",
+    "crazyToad", // ✅
     "sacDagger", // ✅
     "pray", // ✅
     "pandorasBox", // ✅
     "tarotDeck", // ✅
-    "twoRings",
+    "twoRings", // ✅
     "vampirism", // ✅
     "supplements", // ✅
     "wizardHat", // ✅

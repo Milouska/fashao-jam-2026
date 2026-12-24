@@ -8,7 +8,7 @@ select_cd = 20;
 image_speed = 0;
 depth = -2;
 
-spin = random_range(-4,4);
+spin = random_range(-4, 4);
 
 bubble_xscale = 1;
 bubble_yscale = 1;
