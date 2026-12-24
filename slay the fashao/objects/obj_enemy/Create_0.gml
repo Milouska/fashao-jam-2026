@@ -76,7 +76,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 50 && obj_control.
 // THIRD BOSSFIGHT - queued + after round 60
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 65 && obj_control.game_rounds < 100) {
     type = EnemyType.LUTE;
-    enemy_attacks = [2,3]
+    enemy_attacks = [2, 3]
     enemy_hp = 12
     obj_control.queue_bossfight = false
 }

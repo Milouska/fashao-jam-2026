@@ -146,6 +146,44 @@ function start_player_turn() {
     if (is_perk_active("pray")) {
         global.perk_state.pray.count += 1
     }
+        
+    if (is_perk_active("crazyToad")) {
+        var total_token_amount = irandom_range(0, game_rounds)
+        
+        var token_pool = array_shuffle([
+            TokenType.STRENGTH,
+            TokenType.ENDUREANCE,
+            TokenType.STAMINA,
+            TokenType.WISDOM,
+            TokenType.INTELIGENCE
+        ])
+        
+        for (var i = 0; i < array_length(token_pool); i++) {
+            var token_type = token_pool[i]
+            var amount = irandom_range(0, total_token_amount)
+            
+            total_token_amount = max(0, amount)
+            
+            switch(token_type) {
+                case TokenType.STRENGTH: 
+                    strength = amount
+                    break;
+                case TokenType.ENDUREANCE: 
+                    endurance = amount
+                    break;
+                case TokenType.STAMINA: 
+                    stamina = amount
+                    break;
+                case TokenType.WISDOM: 
+                    wisdom = amount
+                    break;
+                case TokenType.INTELIGENCE: 
+                    inteligence = amount
+                    break;
+            }
+            
+        }
+    }
     
     repeat(strength) { spawn_token(TokenType.STRENGTH) }
     repeat(endurance) { spawn_token(TokenType.ENDUREANCE) }
@@ -491,25 +529,30 @@ function end_player_turn() {
     if (is_perk_active("ironMuscles")) {
         turn_endurance += floor(turn_strength / 4)
     }
-    
-	repeat(turn_endurance) {
-		var shield = instance_create_depth(room_width / 2 + choose(-1, 1), room_height + 16, - 5, obj_shield);
-		if (shield_count = max_shield_row) {
-			row ++;
-			shield_count = 0;
-		}
-		shield.row = row;
-		shield_count ++;
-        call_later(8 * shield_count, time_source_units_frames, function() {
-            audio_play_sound(sfx_shield, 1, false, 1, 0, 0.5)
-        })
-	}
 	
-	if (!instance_exists(enemy)) return;
         
     if (is_perk_active("shieldBash")) {
         turn_strength += floor(turn_endurance / 3)
     }
+
+    if (!instance_exists(enemy)) {
+        return;
+    }
+    
+    // Apply tokens for player's turns
+    repeat(turn_endurance) {
+		var shield = instance_create_depth(room_width / 2 + choose(-1, 1), room_height + 16, - 5, obj_shield);
+		if (shield_count == max_shield_row) {
+			row ++;
+			shield_count = 0;
+		}
+		shield.row = row;
+		shield_count++;
+        
+        call_later(8 * shield_count, time_source_units_frames, function() {
+            audio_play_sound(sfx_shield, 1, false, 1, 0, 0.5)
+        })
+	}
 
     enemy.pending_slash = turn_strength;
     enemy.pending_fireball = turn_fireball;
