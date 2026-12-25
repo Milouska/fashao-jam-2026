@@ -3,8 +3,10 @@ if (instance_exists(obj_enemy)) en = obj_enemy;
 if (obj_control.is_endgame or (en != noone and en.type = EnemyType.THRONE)) {
 	alpha = 1;
 	if (en != noone and en.type = EnemyType.THRONE) {
-		scale_to = ((10 - en.enemy_hp) / 10) * 5;
-		alpha = 0.3 + 0.7 * ((10 - en.enemy_hp) / 10);
+		var e_hp = en.enemy_hp;
+		e_hp = clamp(e_hp, 0, 10000);
+		scale_to = ((en.max_enemy_hp - e_hp) / en.max_enemy_hp) * 5;
+		alpha = 0.3 + 0.7 * ((en.max_enemy_hp - e_hp) / en.max_enemy_hp);
 	}
 	if (obj_control.is_endgame) {
 		scale_to = 30;
