@@ -51,7 +51,8 @@ global.en = {
     "perks.secondChance.name": "Second Chance - Survive death once with 1 HP.",
     "perks.looting.name": "Looting - Chests drop one more perk",
     "perks.twoItems.name": "Less is More - You can pick two perks, chests drop one perk less",
-    "perks.lamp.name": "Lamplighter - Spawn a lamp, around which time passes very slowly"
+    "perks.lamp.name": "Lamplighter - Spawn a lamp, around which time passes very slowly",
+    "perks.odurawaz.name": "Oduraw Az - Gives you a token that can stop time once per combat"
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
@@ -109,7 +110,8 @@ global.zh = {
     "perks.secondChance.name": "",
     "perks.looting.name": "",
     "perks.twoItems.name": "",
-    "perks.lamp.name": ""
+    "perks.lamp.name": "",
+    "perks.odurawaz.name": ""
 }
 
 global.BABYMODE = false

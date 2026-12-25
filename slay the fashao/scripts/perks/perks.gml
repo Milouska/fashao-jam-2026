@@ -1,27 +1,31 @@
 // ORDER MUST MATCH THE ORDER OF SPRITES IN spr_perk
-global.perk_list = [
-    "twoToTwo", // ✅
-    "tippingTheScales", // ✅
-    "crazyToad", // ✅
-    "sacDagger", // ✅
-    "pray", // ✅
-    "pandorasBox", // ✅
-    "tarotDeck", // ✅
-    "twoRings", // ✅
-    "vampirism", // ✅
-    "supplements", // ✅
-    "wizardHat", // ✅
-    "ironMuscles", // ✅
-    "shieldBash", // ✅
-    "longBow", // ✅
-    "potionOfHealth", // ✅
-    "crossroads",
-    "secondChance", // ✅
-    "looting", // ✅
-    "twoItems",
-    "lamp" // ✅
-]
+function default_perk_list() {
+    return [
+        "twoToTwo", // ✅
+        "tippingTheScales", // ✅
+        "crazyToad", // ✅
+        "sacDagger", // ✅
+        "pray", // ✅
+        "pandorasBox", // ✅
+        "tarotDeck", // ✅
+        "twoRings", // ✅
+        "vampirism", // ✅
+        "supplements", // ✅
+        "wizardHat", // ✅
+        "ironMuscles", // ✅
+        "shieldBash", // ✅
+        "longBow", // ✅
+        "potionOfHealth", // ✅
+        "crossroads",
+        "secondChance", // ✅
+        "looting", // ✅
+        "twoItems",
+        "lamp", // ✅
+        "odurawaz"
+    ]
+}
 
+global.perk_list = default_perk_list()
 global.active_perks = []
 global.hovered_perk = undefined
 
@@ -44,6 +48,7 @@ function add_perk(perk_id) {
     }
     
     array_push(global.active_perks, perk_id)
+    array_delete(global.perk_list, array_get_index(global.perk_list, perk_id), 1)
     
     // One time code for when perk becomes active
     switch(perk_id) {
@@ -64,9 +69,21 @@ function is_perk_active(perk_id) {
 }
 
 function get_random_perk() {
-    var available = array_filter(global.perk_list, function(perk_id) {
-        return !array_contains(global.active_perks, perk_id)
-    })
+    // Collect all existing already spawned perk ids making sure we don't spanw duplicates
+    var existing_perk_ids = []
+    with(obj_perk) {
+        if (instance_count > 1 && struct_exists(self, "perk")) {
+            array_push(existing_perk_ids, perk.id)
+        }
+    }
+
+    var available = array_filter(global.perk_list, method({ existing_perk_ids }, function(perk_id) {
+        return !array_contains(global.active_perks, perk_id) && !array_contains(existing_perk_ids, perk_id)
+    }))
+
+    if (array_length(available) == 0) {
+        return undefined
+    }
     
     var perk_id = array_choose(available)
     var index = array_get_index(global.perk_list, perk_id)

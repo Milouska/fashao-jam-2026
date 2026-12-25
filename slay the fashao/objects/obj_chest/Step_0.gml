@@ -22,6 +22,7 @@ depth = 50;
 
 if (opened) {
 	image_index = 1;
+
 	if (droped = false) {
 		droped = true;
         
@@ -35,12 +36,24 @@ if (opened) {
         if (is_perk_active("looting")) {
             item_count += 1
         }
-        
-		for (var i = 0; i < item_count; i ++) {
-			var perk = instance_create_depth(x, y - 24, 0, obj_perk);
-			perk.target_x = x - 96 + i * 96;
-			perk.target_y = y - 128;
+
+		// Overrides any perks: if we have less available tokens than item_count, we must reduce the count
+		var remaining = array_length(global.perk_list)
+		if (remaining < item_count) {
+			item_count = remaining
 		}
+        
+        // Space out evenly no matter the count
+		var spacing = 96;
+        var start_x = x - (item_count - 1) * spacing / 2;
+        
+        for (var i = 0; i < item_count; i++) {
+            var perk = instance_create_depth(x, y - 24, 0, obj_perk);
+            perk.target_x = start_x + i * spacing;
+            perk.target_y = y - 128;
+        }
+
+		// TODO: spawn skip token
 		
 		repeat(150) {
 			instance_create_depth(x, y-12, -1, obj_dust);

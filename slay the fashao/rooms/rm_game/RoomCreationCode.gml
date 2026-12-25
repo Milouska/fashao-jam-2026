@@ -78,6 +78,7 @@ global.enemy_pool = [
     EnemyType.GIANT,
 ]
 
+global.perk_list = default_perk_list()
 global.active_perks = []
 global.hovered_perk = undefined
 global.perk_state = default_perk_state()
