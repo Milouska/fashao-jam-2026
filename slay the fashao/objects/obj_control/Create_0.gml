@@ -99,7 +99,7 @@ function heal(by = 1) {
 }
 
 game_state = GameState.WALK
-game_rounds = 200 //0
+game_rounds = 0
 
 enemy = noone
 
@@ -734,9 +734,10 @@ function start_event(state_type) {
                         ]
                     } else if (inst.game_rounds > 65 && inst.game_rounds <= 200) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
-                        global.enemy_attacks[EnemyType.GIANT].hp = 24
+                        global.enemy_attacks[EnemyType.GIANT].hp = 32
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
-						global.enemy_attacks[EnemyType.FISH].bubbles = 3
+						global.enemy_attacks[EnemyType.FISH].bubbles = 4
+						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 9
                         global.enemy_pool = [
 							EnemyType.FISH,
                             EnemyType.FIRELORD,
@@ -745,7 +746,7 @@ function start_event(state_type) {
                             EnemyType.THORNS,
                             EnemyType.SPLIT_SCREEN,
 							EnemyType.TRIDENT,
-							EnemyType.TRIDENT,
+							EnemyType.GIANT,
 							EnemyType.LUTE,
                         ]
                     }
@@ -776,15 +777,10 @@ function start_event(state_type) {
             log("=== FORK ===")
             turn_finished = false
 			with(tunnel_background) fork = true;
-            var first = get_random_weighted_event();
-            var second = get_random_weighted_event()
-            
-            while(second == first) {
-                second = get_random_weighted_event()
-            }
+            var options = get_fork_options()
 
-            spawn_token(get_event_token(first), 40, 96, 2, 270)
-            spawn_token(get_event_token(second), 140, 96, 2, 270)
+            spawn_token(get_event_token(options[0]), 40, 96, 2, 270)
+            spawn_token(get_event_token(options[1]), 140, 96, 2, 270)
             
             break
         
@@ -871,4 +867,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.PERK)
+start_event(GameState.WALK)

@@ -40,3 +40,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - test fork having two completely random events, even two fights
 - add skip token to chest event
 - finalize translations everywhere
+- seed
+- fireball perks hsould only activate if cursor is nearby
+- stats at the end don't show numbers in super long runs

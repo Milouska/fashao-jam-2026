@@ -94,7 +94,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 100 && obj_control
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 200 && !obj_control.is_endgame) {
     type = EnemyType.THRONE;
     enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
-    enemy_hp = 10 //300
+    enemy_hp = 300
     obj_control.queue_bossfight = false
     is_final_bossfight = true
 }
@@ -114,9 +114,8 @@ bubble_failed = false;
 // ENDGAME CODE!!!!!!!!!!!!!!!!!!!!!!!
 // Anything beyond this until its stopped is meant to randomize the game
 if (obj_control.is_endgame) {
-    
-    enemy_hp = irandom_range(0, 200)
-    var ran_turns = irandom_range(0, 40)
+    enemy_hp = irandom_range(0, 180)
+    var ran_turns = irandom_range(0, 50)
         
     // Lute stays normal, we dont have more notes & sprites. 
     // But amount of turns and HP varies
@@ -124,8 +123,12 @@ if (obj_control.is_endgame) {
         enemy_attacks = []
     
         repeat(ran_turns) {
-            array_push(enemy_attacks, irandom_range(0, 30))
+            array_push(enemy_attacks, irandom_range(0, 60))
         }  
+    }
+
+    if (type == EnemyType.TRIDENT) {
+        tridents_spawn = irandom_range(5, 30)
     }
 }
 // ENGAME CODE END

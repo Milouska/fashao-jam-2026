@@ -22,6 +22,8 @@ if (is_perk_active("vampirism")) {
 
 if (is_final_bossfight) {
     obj_control.is_endgame = true
+		// TODO: shader ripple
+		// obj_control.
 }
 
 if (death_callback)
