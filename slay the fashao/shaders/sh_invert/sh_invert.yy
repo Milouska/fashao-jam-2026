@@ -3,8 +3,8 @@
   "%Name":"sh_invert",
   "name":"sh_invert",
   "parent":{
-    "name":"slay the fashao",
-    "path":"slay the fashao.yyp",
+    "name":"SHADERS",
+    "path":"folders/SHADERS.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",

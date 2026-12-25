@@ -33,7 +33,7 @@ if (opened) {
         
         // Overrides `twoItems` perk
         if (is_perk_active("looting")) {
-            item_count = 4
+            item_count += 1
         }
         
 		for (var i = 0; i < item_count; i ++) {
