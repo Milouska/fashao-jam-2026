@@ -1,10 +1,10 @@
 {
   "$GMShader":"",
-  "%Name":"sh_grit",
-  "name":"sh_grit",
+  "%Name":"sh_post",
+  "name":"sh_post",
   "parent":{
-    "name":"slay the fashao",
-    "path":"slay the fashao.yyp",
+    "name":"SHADERS",
+    "path":"folders/SHADERS.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",

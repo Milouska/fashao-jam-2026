@@ -24,9 +24,13 @@ swipe_started = false;
 is_endgame = false
 
 // Global shader setup
-surf_fx = -1;
-u_time  = shader_get_uniform(sh_grit, "u_time");
-u_res   = shader_get_uniform(sh_grit, "u_resolution");
+application_surface_draw_enable(false);
+
+u_tint   = shader_get_uniform(sh_post, "u_tint");
+u_amount = shader_get_uniform(sh_post, "u_amount");
+u_impact = shader_get_uniform(sh_post, "u_impact");
+u_time   = shader_get_uniform(sh_post, "u_time");
+u_res    = shader_get_uniform(sh_post, "u_resolution");
 
 //////////////////////////////////////////
 /// Audio
@@ -149,7 +153,7 @@ function start_player_turn() {
     }
         
     if (is_perk_active("crazyToad")) {
-        var total_token_amount = irandom_range(0, game_rounds)
+        var total_token_amount = irandom_range(0, round(game_rounds / 2))
         
         var token_pool = array_shuffle([
             TokenType.STRENGTH,
@@ -586,12 +590,6 @@ mouse_yprevious = mouse_y;
 //////////////////////////////////////////
 /// DEATH
 //////////////////////////////////////////
-
-application_surface_draw_enable(false);
-
-u_tint   = shader_get_uniform(sh_effects, "u_tint");
-u_amount = shader_get_uniform(sh_effects, "u_amount");
-u_impact = shader_get_uniform(sh_effects, "u_impact");
 
 death_amount = 0;   // 0 - 1 tint strength
 death_color  = [0.8, 0.0, 0.1]; // rgb

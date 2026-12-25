@@ -34,7 +34,7 @@ global.en = {
 
     "perks.twoToTwo.name": "2 to 2 - Gain 2 max HP and heal 2 HP after every fight, but your defense tokens are capped at 2.",
     "perks.tippingTheScales.name": "Tipping the Scales - Scales add 3 instead of 2.",
-    "perks.crazyToad.name": "Crazy Toad - Each turn, picks a number between 0 to current turn count, gives you that amount of random tokens.",
+    "perks.crazyToad.name": "Crazy Toad - Every turn, receive 0 to half the turn count in random tokens.",
     "perks.sacDagger.name": "Sacrificial Dagger - Deal double damage while at or below 3 HP.",
     "perks.pray.name": "Pray - Every 5 turns, the enemy deals at most 1 damage.",
     "perks.pandorasBox.name": "Pandora's box - Start each combat with 3 random tokens.",
@@ -47,10 +47,10 @@ global.en = {
     "perks.shieldBash.name": "Shield bash - Deal 1 damage for every 3 shields.",
     "perks.longBow.name": "Long bow - Deal 2 damage at the start of each combat.",
     "perks.potionOfHealth.name": "Potion of Health - Gain 4 max HP.",
-    "perks.crossroads.name": "Crossroads - You can level up or heal after every combat, but enemies have 20% more health.",
+    "perks.crossroads.name": "Crossroads - You can level up or heal after every combat, but enemies have 25% more health.",
     "perks.secondChance.name": "Second Chance - Survive death once with 1 HP.",
-    "perks.looting.name": "Looting - Chests now drop 4 perks to choose from",
-    "perks.twoItems.name": "Less is More - Chests only drop two perks, but you can pick up both",
+    "perks.looting.name": "Looting - Chests drop one more perk",
+    "perks.twoItems.name": "Less is More - You can pick two perks, chests drop one perk less",
     "perks.lamp.name": "Lamplighter - Spawn a lamp, around which time passes very slowly"
 }
 
