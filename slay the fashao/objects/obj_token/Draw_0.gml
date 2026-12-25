@@ -31,3 +31,14 @@ if (type = TokenType.WISDOM) and (!deactivated) {
 if (type = TokenType.BUBBLE_TOKEN) {
 	draw_sprite_ext(spr_bubble, 0, x, y, 0.2 * bubble_xscale, 0.2 * bubble_yscale, image_angle, c_white, bubble_alpha);
 }
+
+if (type = TokenType.LAMP_PERK) {
+	lamp_start = approach(lamp_start, 0, 1);
+	if (lamp_start = 0) {
+		light_radius = lerp(light_radius, 96, 0.2);
+	}
+	draw_sprite_ext(spr_light, 0, x, y, 1 / 320 * light_radius * 2, 1 / 320 * light_radius * 2, random(360), make_colour_rgb(223, 113, 38), 0.5);
+	draw_set_alpha(0.3);
+	draw_circle_colour(x, y, light_radius, make_colour_rgb(223, 113, 38), make_colour_rgb(223, 113, 38), true);
+	draw_set_alpha(1);
+}

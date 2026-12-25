@@ -39,12 +39,32 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	//If we run out of concentration, we stop the movement
 	if (game_state == GameState.COMBAT) {
 		stamina_cd = approach(stamina_cd, 0, 1);
+		if (is_perk_active("lamp") and warm and (stamina_cd > 0)) stamina_cd += 0.75;
 		stamina_y = lerp(stamina_y, 0, 0.2);
 	}
 	if (stamina_cd == 0) {
 		end_player_turn();
 		return
 	}
+	
+	//Warmth from lamp check
+	var warmed = false;
+	if (is_perk_active("lamp")) {
+		var lamp_token = noone;
+		with(obj_token) {
+			if (type = TokenType.LAMP_PERK) {
+				lamp_token = id;
+			}
+		}
+		if (lamp_token != noone) {
+			if (point_distance(mouse_x, mouse_y, lamp_token.x, lamp_token.y) < lamp_token.light_radius) {
+				warmed = true;
+			} else {
+				warmed = false;
+			}
+		}
+	}
+	warm = warmed;
 	
 	//Check if player didnt go through thorns when fighting that enemy
 	if (instance_exists(obj_enemy) and obj_enemy.type = EnemyType.THORNS) and (instance_exists(obj_barier) and point_distance(room_width/2,room_height/2,mouse_x, mouse_y) > obj_barier.radius) {
@@ -84,6 +104,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	line.image_xscale = dist
 	line.image_yscale = 2;
 	line.draw_id = draw_id;
+	if (warm) line.col = make_colour_rgb(223, 156, 111);
 	
 	//spawn draw line vfx
 	var limit = 120;
@@ -95,6 +116,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	while (vfx_dist > vfx_step+1 and limit > 0) {
 		repeat(2) {
 			var vfx = instance_create_depth(xx, yy, -9999, obj_line_vfx);
+			if (warm) vfx.col = make_colour_rgb(223, 156, 111);
 		}
 		xx += lengthdir_x(vfx_step, vfx_dir);
 		yy += lengthdir_y(vfx_step, vfx_dir);
@@ -103,6 +125,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	}
 	repeat(10) {
 		var vfx = instance_create_depth(xx, yy, -9999, obj_line_vfx);
+		if (warm) vfx.col = make_colour_rgb(223, 156, 111);
 	}
 
     var collidee = collision_line(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious, obj_token, true, true)

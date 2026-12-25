@@ -80,6 +80,7 @@ token_fatigue = 24;
 stamina_cd = 0;
 stamina_inc = 9;
 stamina_y = 0;
+warm = false;
 
 //draw surface
 draw_surf = noone;
@@ -129,7 +130,7 @@ enum TokenType {
     BASIC_SCREENSHOT,
     
     EVENT_PERK,
-    
+    LAMP_PERK,
 }
 ////////////// DO NOT REORDER THESE ^^^^^^
 
@@ -192,6 +193,10 @@ function start_player_turn() {
 	if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = true) and (game_state = GameState.COMBAT) {
 		global.perk_state.pandorasBox.first_combat = false;
 		repeat(3) spawn_token(choose(TokenType.STRENGTH, TokenType.ENDUREANCE, TokenType.WISDOM))
+	}
+	
+	if (is_perk_active("lamp")) {
+		spawn_token(TokenType.LAMP_PERK);
 	}
 	
 	with(obj_enemy) {

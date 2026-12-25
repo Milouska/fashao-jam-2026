@@ -19,7 +19,7 @@ global.perk_list = [
     "secondChance", // ✅
     "looting", // ✅
     "twoItems",
-    "lamp"
+    "lamp" // ✅
 ]
 
 global.active_perks = []
