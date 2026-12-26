@@ -52,10 +52,12 @@ switch (enemy_state) {
 			if (enemy_attack_a > 0) and (attacked = false) {
 				var damage = enemy_attacks[turn_count];
                 
-                if (is_perk_active("pray") && global.perk_state.pray.count == 4) {
-                    damage = 1
-                    global.perk_state.pray.count = 0
-                }
+				if (is_perk_active("pray") && global.perk_state.pray.count > 4) {
+						damage = 1
+						// Some bullshit idk but there's no way to do this otherwise
+						global.perk_state.pray.count = -1
+						log(">>>>>>>>>>> RESETTING PRAY")
+				}
 				
 				with(obj_shield) {
 					if (damage > 0) {
@@ -74,7 +76,6 @@ switch (enemy_state) {
 				attacked = true;
 				
 				if (type = EnemyType.LEECH) and (damage > 0) {
-					show_debug_message(leech);
 					repeat(leech) {
 						var stats = [];
 						if (obj_control.strength > 0) array_push(stats, 0);
@@ -136,6 +137,12 @@ switch (enemy_state) {
 			enemy_state = EnemyState.IDLE;
 			enemy_scale = 1;
 			attacked = false;
+			
+			if (is_perk_active("pray")) {
+				log(">>>>>>>>>>>>>>>>> pray increment")
+					global.perk_state.pray.count += 1
+			}	
+
 			if (turn_count < array_length(enemy_attacks) - 1) {
 				turn_count ++;
 			} else {

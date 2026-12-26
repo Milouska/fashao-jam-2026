@@ -1,8 +1,8 @@
 global.enemy_attacks = [
   // Baby
   {
-    attacks: [1, 1],
-    hp: 6,
+    attacks: [0, 0, 0, 5, 5, 5],
+    hp: 1,
   },
   // Giant
   {

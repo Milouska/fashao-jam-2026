@@ -45,7 +45,7 @@ void main()
     vec2  c     = (cell + 0.5) * PIXEL_SIZE * texel - 0.5;          // its position, centre = 0
     float len   = length(c);
 
-    // occasional burst: a short pulse in a random horizontal band ----
+    // occasional burst: a short pulse in a random horizontal band
     float id    = floor(u_time / BURST_EVERY);
     float t     = u_time - id * BURST_EVERY;
     float fires = step(1.0 - BURST_CHANCE, hash(vec2(id, 3.0)));
@@ -60,7 +60,7 @@ void main()
     float row = hash(vec2(floor(cell.y * 0.5), id)) - 0.5;
     uv.x += floor(row * 2.0 * TEAR * burst + 0.5) * PIXEL_SIZE * texel.x;
 
-    // chroma shift: radial fringe from the corners inward, horizontal during a burst ----
+    // chroma shift: radial fringe from the corners inward, horizontal during a burst
     float reach = clamp((len / 0.7071 - (1.0 - CHROMA_REACH)) / max(CHROMA_REACH, 0.001), 0.0, 1.0);
     vec2  shift = c / max(len, 0.0001) * ceil(reach * CHROMA_EDGE);
     shift.x    += burst * CHROMA_BURST;

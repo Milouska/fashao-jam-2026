@@ -34,12 +34,22 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 #### TODO
 
-- finalize all perks. At least 30 in total
-- refactor weighted events
-  - make sure getting 10 non-fight events is impossible. Game should be at leat 65-70% fights
-- test fork having two completely random events, even two fights
-- add skip token to chest event
 - finalize translations everywhere
-- seed
-- fireball perks hsould only activate if cursor is nearby
-- stats at the end don't show numbers in super long runs
+- finalize: start with WALK always
+
+- thorn barrier gets smaller as it attacks
+
+- perk: pick random status, one it divides it by two, second it multiplies by two
+- perk: swap two random statuses 
+- perk FIX: pray: playtest
+- perk FIX: crazy frog, the total pool is way bigger than it should
+- perk: at the start your turn, deal as much damage as the turn number
+
+- experiment
+  - intelligence tokens spawn
+  - slicing int tokens, gives you ammo for fireballs
+  - slicing int tokens also gives you magic armor
+  - using fireballs no longer removes int tokens
+
+  - enemies now have two types of attacks, normal and fireball (magic)
+  - deals 1 dmg to int tokens, 2 damage to shields

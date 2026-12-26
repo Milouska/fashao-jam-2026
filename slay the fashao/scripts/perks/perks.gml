@@ -16,7 +16,7 @@ function default_perk_list() {
         "shieldBash", // ✅
         "longBow", // ✅
         "potionOfHealth", // ✅
-        "crossroads",
+        "crossroads", // ✅
         "secondChance", // ✅
         "looting", // ✅
         "twoItems", // ✅
@@ -86,7 +86,7 @@ function get_random_perk() {
     }
     
     var perk_id = array_choose(available)
-    var index = array_get_index(global.perk_list, perk_id)
+    var index = array_get_index(default_perk_list(), perk_id)
     
     return {
         id: perk_id,

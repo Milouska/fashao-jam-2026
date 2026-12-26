@@ -16,5 +16,5 @@ if (perk.id == "tarotDeck" && selected) {
 
 if (perk.id == "pray" && selected) {
     // Count is indexed, so goes 0 - 4. Add one to make it human readable
-    draw_text_color(x+8, y+8, global.perk_state.pray.count + 1, obj_control.inteligence_col, obj_control.inteligence_col, obj_control.inteligence_col, obj_control.inteligence_col, 1)
+    draw_text_color(x+8, y+8, max(0, global.perk_state.pray.count), obj_control.inteligence_col, obj_control.inteligence_col, obj_control.inteligence_col, obj_control.inteligence_col, 1)
 }

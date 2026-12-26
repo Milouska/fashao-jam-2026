@@ -52,8 +52,6 @@ if (opened) {
             perk.target_x = start_x + i * spacing;
             perk.target_y = y - 128;
         }
-
-		// TODO: spawn skip token
 		
 		repeat(150) {
 			instance_create_depth(x, y-12, -1, obj_dust);

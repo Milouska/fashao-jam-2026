@@ -13,7 +13,7 @@ enum EnemyType {
 	TRIDENT,
 	LUTE,
 	THRONE
-} 
+}
 
 death_callback = undefined
 
@@ -134,6 +134,9 @@ if (obj_control.is_endgame) {
 // ENGAME CODE END
 ///////////////////
 
+if (is_perk_active("crossroads")) {
+    enemy_hp = round(enemy_hp * 1.25)
+}
 
 max_enemy_hp = enemy_hp;
 

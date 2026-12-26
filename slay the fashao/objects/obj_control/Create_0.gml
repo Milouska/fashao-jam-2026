@@ -1,4 +1,5 @@
 depth = -1
+
 randomize()
 
 defaults = {
@@ -150,10 +151,6 @@ turn_finished = false
 function start_player_turn() {
     turn_endurance = 0
     turn_finished = false
-    
-    if (is_perk_active("pray")) {
-        global.perk_state.pray.count += 1
-    }
         
     if (is_perk_active("crazyToad")) {
         var total_token_amount = irandom_range(0, round(game_rounds / 2))
@@ -451,6 +448,11 @@ function end_player_turn() {
                 heal(3)
                 token_event_type = get_random_weighted_event()
                 break
+            // Same with full heal
+            case TokenType.EVENT_FULL_HEAL:
+                heal(player_max_hp)
+                token_event_type = get_random_weighted_event()
+                break
 			//Open chest in chest event
 			case TokenType.EVENT_KEY:
 				with(obj_chest) {
@@ -479,6 +481,7 @@ function end_player_turn() {
 		            start_random_event()
 		        }))
 				return;
+            
             // All non-value tokens aka EVENT tokens can just be saved
             default:
                 token_event_type = get_token_event(token.type)
@@ -619,12 +622,11 @@ function end_player_turn() {
 	}
     
     if (is_perk_active("ironMuscles")) {
-        turn_endurance += floor(turn_strength / 4)
+        turn_endurance += floor(turn_strength / 5)
     }
 	
-        
     if (is_perk_active("shieldBash")) {
-        turn_strength += floor(turn_endurance / 3)
+        turn_strength += floor(turn_endurance / 5)
     }
 
     if (!instance_exists(enemy)) {
@@ -735,7 +737,7 @@ balance_turn = 0
 queue_bossfight = false
 
 // Place code initiating an event HERE, spawning enemy, creating choice, etc
-function start_event(state_type) {
+function start_event(state_type, options = { is_crossroads: false }) {
     spawn_barier( state_type == GameState.COMBAT ? min(144 + game_rounds * 2, 200) : 144)
     
     game_state = state_type
@@ -761,8 +763,15 @@ function start_event(state_type) {
                     if (is_perk_active("twoToTwo")) {
                         inst.heal(2) 
                     }
+
+                    // Crossroads gives player a FORK with WALK or FULL_HEAL
+                    // always after each combat. We just need to queue crossroads
+                    if (is_perk_active("crossroads")) {
+                        inst.start_event(GameState.FORK, { is_crossroads: true })
+                    } else {
+                        inst.start_event(GameState.WALK)
+                    }
                     
-                    inst.start_event(GameState.WALK)
                     inst.stats.enemies_killed += 1
                     
                     // VVVVVVV BALANCE HERE VVVVVVVVV
@@ -860,10 +869,25 @@ function start_event(state_type) {
             log("=== FORK ===")
             turn_finished = false
 			with(tunnel_background) fork = true;
-            var options = get_fork_options()
 
-            spawn_token(get_event_token(options[0]), 40, 96, 2, 270)
-            spawn_token(get_event_token(options[1]), 140, 96, 2, 270)
+            var fork_tokens = undefined
+
+            if (options.is_crossroads) {
+                fork_tokens = [
+                    get_event_token(GameState.WALK),
+                    TokenType.EVENT_FULL_HEAL
+                ]
+            } else {
+                var spawned = get_fork_options()
+                fork_tokens = [
+                    get_event_token(spawned[0]),
+                    get_event_token(spawned[1]),
+                ]
+            }
+
+
+            spawn_token(fork_tokens[0], 40, 96, 2, 270)
+            spawn_token(fork_tokens[1], 140, 96, 2, 270)
             
             break
         
