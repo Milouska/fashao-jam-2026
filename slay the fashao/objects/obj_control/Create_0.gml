@@ -251,6 +251,17 @@ function start_player_turn() {
 				        token.note = bubble_melody[0];
 				        token.speed = random_range(2, 4);
 				        token.direction = random(360);
+						switch (bubble_melody[0]) {
+							case 1:
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+							break;
+							case 2:
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+							break;
+							case 3:
+								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
+							break;
+						}
 				        enemy_shake = 8;
 				    }));
 
@@ -260,6 +271,17 @@ function start_player_turn() {
 				        token.note = bubble_melody[1];
 				        token.speed = random_range(2, 4);
 				        token.direction = random(360);
+						switch (bubble_melody[1]) {
+							case 1:
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+							break;
+							case 2:
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+							break;
+							case 3:
+								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
+							break;
+						}
 				        enemy_shake = 8;
 				    }));
 
@@ -269,6 +291,17 @@ function start_player_turn() {
 				        token.note = bubble_melody[2];
 				        token.speed = random_range(2, 4);
 				        token.direction = random(360);
+						switch (bubble_melody[2]) {
+							case 1:
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+							break;
+							case 2:
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+							break;
+							case 3:
+								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
+							break;
+						}
 				        enemy_shake = 8;
 						bubble_barrier = true;
 						bubble_failed = false;
@@ -281,6 +314,17 @@ function start_player_turn() {
 				        token.note = bubble_melody[0];
 				        token.speed = random_range(2, 4);
 				        token.direction = random(360);
+						switch (bubble_melody[0]) {
+							case 1:
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+							break;
+							case 2:
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+							break;
+							case 3:
+								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
+							break;
+						}
 				        enemy_shake = 8;
 				    }));
 
@@ -290,6 +334,17 @@ function start_player_turn() {
 				        token.note = bubble_melody[1];
 				        token.speed = random_range(2, 4);
 				        token.direction = random(360);
+						switch (bubble_melody[1]) {
+							case 1:
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+							break;
+							case 2:
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+							break;
+							case 3:
+								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
+							break;
+						}
 				        enemy_shake = 8;
 						bubble_barrier = true;
 						bubble_failed = false;
@@ -302,6 +357,17 @@ function start_player_turn() {
 				        token.note = bubble_melody[0];
 				        token.speed = random_range(2, 4);
 				        token.direction = random(360);
+						switch (bubble_melody[0]) {
+							case 1:
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+							break;
+							case 2:
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+							break;
+							case 3:
+								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
+							break;
+						}
 				        enemy_shake = 8;
 						bubble_barrier = true;
 						bubble_failed = false;

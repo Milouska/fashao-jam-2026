@@ -15,12 +15,21 @@ if (enemy_state != EnemyState.APPEAR) {
 	if (damage > 0) {
 		for (var i = 0; i < damage; i++) {
 			if (type = EnemyType.LUTE) and (bubble_failed = false) {
-				draw_sprite_ext(spr_notes_damage, bubble_melody[i] - 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);
+				draw_sprite_ext(spr_notes_damage, bubble_melody[i] - 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+				if (i = 0) {
+					draw_sprite_ext(spr_notes_damage, bubble_melody[i] - 1 + 3, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+				}
+				if (i = damage - 1) {
+					draw_sprite_ext(spr_notes_damage, bubble_melody[i] - 1 + 6, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+				}
 			} else {
-				draw_sprite_ext(spr_damage, 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, -45, c_white, intention_alpha);
-			}
-			if (i > 0) {
-				draw_sprite_ext(spr_damage_border, obj_control.is_endgame, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset, room_height / 2 - 128, 0.172, 0.172, 0, c_white, 1);
+				draw_sprite_ext(spr_damage, 1, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+				if (i = 0) {
+					draw_sprite_ext(spr_damage, 2, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+				}
+				if (i = damage - 1) {
+					draw_sprite_ext(spr_damage, 3, room_width / 2 - (damage / 2) * damage_offset + i * damage_offset + damage_offset / 2, room_height / 2 - 128, 0.2, 0.2, 0, c_white, intention_alpha);
+				}
 			}
 		}
 		for (var i = 0; i < damage; i++) {
