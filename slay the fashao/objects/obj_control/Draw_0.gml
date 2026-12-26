@@ -4,6 +4,10 @@ font_add_enable_aa(false)
 var t_x = 88
 var t_y = 100
 
+//turn text black when in endgame
+var t_col = c_white;
+if (is_endgame) t_col = c_black;
+
 if (game_state == GameState.OVER) {
     var over_text = global.t("event.over.text")
     draw_text(room_width / 2 -  string_width(over_text) / 2, y + 32, over_text)
@@ -22,15 +26,15 @@ if (game_state == GameState.OVER) {
     
     draw_set_halign(fa_left);
 
-    draw_text_colour(room_width / 2 + 150, t_y + 20, stats.enemies_killed, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 40, stats.tokens_sliced, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 60, stats.tokens_max_combo, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 80, game_rounds - 1, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 100, stats.damage_given, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 120, stats.damage_taken, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 140, inteligence, c_white, c_white, c_white, c_white, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 160, string("{0}s", game_length_seconds), c_white, c_white, c_white, c_white, 1) 
-    draw_text_colour(room_width / 2 + 150, t_y + 180, stats.damage_final_boss, c_white, c_white, c_white, c_white, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 20, stats.enemies_killed, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 40, stats.tokens_sliced, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 60, stats.tokens_max_combo, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 80, game_rounds - 1, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 100, stats.damage_given, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 120, stats.damage_taken, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 140, inteligence, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 160, string("{0}s", game_length_seconds), t_col, t_col, t_col, t_col, 1) 
+    draw_text_colour(room_width / 2 + 150, t_y + 180, stats.damage_final_boss, t_col, t_col, t_col, t_col, 1)
     
     return
 }
@@ -41,13 +45,11 @@ t_y = 24
 var g_col = make_color_rgb(120,120,120);
 
 // Turn
-var t_col = c_white;
-if (is_endgame) t_col = c_black;
 var turn_text = string(global.t("ui.turn"), game_rounds)
 draw_text_colour(room_width - string_width(turn_text) - 24, t_y, turn_text, t_col, t_col, t_col, t_col, 1);
 
 //STATS
-draw_text(t_x - 48, t_y, global.t("ui.stats"));
+draw_text_color(t_x - 48, t_y, global.t("ui.stats"), t_col, t_col, t_col, t_col, 1);
 
 // Draw text at the bottom of the screen saying what is happening
 var desc = ""

@@ -21,7 +21,7 @@ stats = {
 
 swipe_started = false;
 
-is_endgame = false
+is_endgame = false;
 
 // Global shader setup
 application_surface_draw_enable(false);
