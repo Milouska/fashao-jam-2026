@@ -38,6 +38,8 @@ if (selected) {
 	}
 	
 	if (inside and released and mouse_check_button(mb_left)) {
+		with(obj_perk) max_perk_pick = approach(max_perk_pick, 0, 1);
+		
 		selected = true;
 		add_perk(perk.id);
 		if (perk.id = "tarotDeck") {
@@ -46,17 +48,20 @@ if (selected) {
 		audio_play_sound(sfx_perk_slice, 10, false);
 		target_x = 640 - 48;
 		target_y = 72 + (array_length(global.active_perks) - 1) * 32;
-		with(obj_perk) {
-			if (selected = false) instance_destroy();
-		}
-		with(obj_chest) state = 1;
 		
-		call_later(20, time_source_units_frames, method(self, function() {
-	        with(obj_control) {
-				collided_tokens = [];
-				end_player_turn();
-				start_random_event();
+		if (max_perk_pick = 0) {
+			with(obj_perk) {
+				if (selected = false) instance_destroy();
 			}
-	    }))
+			with(obj_chest) state = 1;
+		
+			call_later(20, time_source_units_frames, method(self, function() {
+		        with(obj_control) {
+					collided_tokens = [];
+					end_player_turn();
+					start_random_event();
+				}
+		    }))
+		}
 	}
 }

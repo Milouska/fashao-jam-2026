@@ -19,7 +19,7 @@ function default_perk_list() {
         "crossroads",
         "secondChance", // ✅
         "looting", // ✅
-        "twoItems",
+        "twoItems", // ✅
         "lamp", // ✅
         "odurawaz"
     ]
