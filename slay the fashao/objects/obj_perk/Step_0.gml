@@ -45,7 +45,7 @@ if (selected) {
 		}
 		audio_play_sound(sfx_perk_slice, 10, false);
 		target_x = 640 - 48;
-		target_y = 72 + (instance_number(obj_perk) - 3) * 32;
+		target_y = 72 + (array_length(global.active_perks) - 1) * 32;
 		with(obj_perk) {
 			if (selected = false) instance_destroy();
 		}
