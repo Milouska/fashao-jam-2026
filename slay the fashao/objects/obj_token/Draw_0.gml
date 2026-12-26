@@ -1,7 +1,7 @@
 var thickness = 4;
 
 if (type > 4) thickness = 6;
-if (type = TokenType.NOTE1_TOKEN or type = TokenType.NOTE2_TOKEN or type = TokenType.NOTE3_TOKEN) thickness = 4;
+if (type = TokenType.NOTE1_TOKEN or type = TokenType.NOTE2_TOKEN or type = TokenType.NOTE3_TOKEN) thickness = 5;
 
 var bcol = make_color_rgb(100,100,100);
 
@@ -42,3 +42,5 @@ if (type = TokenType.LAMP_PERK) {
 	draw_circle_colour(x, y, light_radius, make_colour_rgb(223, 113, 38), make_colour_rgb(223, 113, 38), true);
 	draw_set_alpha(1);
 }
+
+//draw_text(x,y+ 24, type);

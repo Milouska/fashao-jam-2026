@@ -135,6 +135,7 @@ enum TokenType {
     
     EVENT_PERK,
     LAMP_PERK,
+	EVENT_SKIP,
 }
 ////////////// DO NOT REORDER THESE ^^^^^^
 
@@ -457,10 +458,21 @@ function end_player_turn() {
                     })
                 }
 				with(obj_token) instance_destroy();
+				spawn_token(TokenType.EVENT_SKIP, 270, 24, 2, 270);
 				turn_finished = false
 				swipe_started = false
                 
                 // Cancel end of turn function early here
+				return;
+			case TokenType.EVENT_SKIP:
+				with(obj_perk) {
+					if (selected = false) instance_destroy();
+				}
+				with(obj_chest) state = 1;
+		
+			    call_later(20, time_source_units_frames, method(self, function() {
+		            start_random_event()
+		        }))
 				return;
             // All non-value tokens aka EVENT tokens can just be saved
             default:
@@ -933,4 +945,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.WALK)
+start_event(GameState.PERK)
