@@ -461,6 +461,7 @@ function end_player_turn() {
 				spawn_token(TokenType.EVENT_SKIP, 270, 24, 2, 270);
 				turn_finished = false
 				swipe_started = false
+				collided_tokens = []
                 
                 // Cancel end of turn function early here
 				return;
@@ -469,6 +470,8 @@ function end_player_turn() {
 					if (selected = false) instance_destroy();
 				}
 				with(obj_chest) state = 1;
+				with(obj_token) instance_destroy();
+				collided_tokens = []
 		
 			    call_later(20, time_source_units_frames, method(self, function() {
 		            start_random_event()

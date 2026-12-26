@@ -1,5 +1,5 @@
 dir = 270;
-len = -60;
+len = -20;
 
 x = room_width / 2 + lengthdir_x(len, dir);
 y = room_height / 2 + lengthdir_y(len, dir);
