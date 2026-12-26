@@ -137,6 +137,7 @@ enum TokenType {
     LAMP_PERK,
 	EVENT_SKIP,
 	EVENT_FULL_HEAL,
+	TIME_STOP_PERK,
 }
 ////////////// DO NOT REORDER THESE ^^^^^^
 
