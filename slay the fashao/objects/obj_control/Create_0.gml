@@ -620,20 +620,24 @@ function end_player_turn() {
 	var row = 0;
     
 	if (is_perk_active("supplements")) {
-        show_activated_perk("supplements")
+		var activate = false;
 		repeat(turn_endurance) {
-			if (random(2) < 1) turn_endurance ++;
+			if (random(2) < 1) {
+				turn_endurance ++;
+				activate = true;
+			}
 		}
+		if (activate) show_activated_perk("supplements")
 	}
     
     if (is_perk_active("ironMuscles")) {
-        show_activated_perk("ironMuscles")
         turn_endurance += floor(turn_strength / 5)
+		if (floor(turn_strength / 5) > 0) show_activated_perk("ironMuscles");
     }
 	
     if (is_perk_active("shieldBash")) {
-        show_activated_perk("shieldBash")
         turn_strength += floor(turn_endurance / 5)
+		if (floor(turn_endurance / 5) > 0) show_activated_perk("shieldBash");
     }
 
     if (!instance_exists(enemy)) {
@@ -866,14 +870,17 @@ function start_event(state_type, options = { is_crossroads: false }) {
             turn_finished = false
 			
 			instance_create_depth(room_width / 2, room_height / 2, 100, obj_levelup_bg);
+			
+			var tdist = 24;
+			if (is_perk_active("twoToTwo")) tdist = 48;
             
-            spawn_token(TokenType.STRENGTH, 90, 24, 2, 90)
-            spawn_token(TokenType.STAMINA, 18, 24, 2, 18)
-            spawn_token(TokenType.WISDOM, 234, 24, 2, 234)
-            if (!is_perk_active("twoToTwo") || (is_perk_active("twoForTwo") && endurance <= 1)) {
-                spawn_token(TokenType.ENDUREANCE, 162, 24, 2, 162)
+            spawn_token(TokenType.STRENGTH, 90, tdist, 4, 90)
+            spawn_token(TokenType.STAMINA, 18, tdist, 4, 18)
+            spawn_token(TokenType.WISDOM, 234, tdist, 4, 234)
+            if (!is_perk_active("twoToTwo") || (is_perk_active("twoForTwo") && endurance < 2)) {
+                spawn_token(TokenType.ENDUREANCE, 162, tdist, 4, 162)
             }
-            spawn_token(TokenType.INTELIGENCE, 306, 24, 2, 306)
+            spawn_token(TokenType.INTELIGENCE, 306, tdist, 4, 306)
             
             break
         
