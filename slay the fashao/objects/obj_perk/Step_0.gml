@@ -46,8 +46,8 @@ if (selected) {
 			global.perk_state.tarotDeck.max_int = obj_control.inteligence;
 		}
 		audio_play_sound(sfx_perk_slice, 10, false);
-		target_x = 640 - 48;
-		target_y = 72 + (array_length(global.active_perks) - 1) * 32;
+		target_x = 640 - 48 - 48 * floor((array_length(global.active_perks) - 1) / 9);
+		target_y = 72 + (array_length(global.active_perks) - 1) * 32 - 32*9*floor((array_length(global.active_perks) - 1) / 9);
 		
 		if (max_perk_pick = 0) {
 			with(obj_perk) {

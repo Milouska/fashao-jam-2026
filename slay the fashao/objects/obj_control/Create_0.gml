@@ -697,6 +697,10 @@ game_length_seconds = 0
 function take_damage(dmg) {
     player_hp -= dmg
 	
+	if (is_perk_active("sacDagger")) and player_hp = 1) {
+		show_activated_perk("sacDagger")
+	}
+	
 	var iteration = dmg;
 	repeat(dmg) {
 		var stat = instance_create_depth(44 + (player_hp+iteration - 1)%8 * 11, room_height / 2 - 10 + floor((player_hp+iteration - 1)/8) * 20, -4, obj_stat);

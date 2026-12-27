@@ -35,7 +35,7 @@ global.en = {
     "perks.twoToTwo.name": "2 to 2 - Gain 2 max HP, heal 2 HP after every fight, but your defense tokens are capped at 2.",
     "perks.tippingTheScales.name": "Tipping the Scales - Scales add 3 instead of 2.",
     "perks.crazyToad.name": "Crazy Toad - Every turn, receive 0 to half the turn count (max 100) in random tokens.",
-    "perks.sacDagger.name": "Sacrificial Dagger - Deal double damage while at or below 3 HP.",
+    "perks.sacDagger.name": "Sacrificial Dagger - Deal double damage while at 1 HP.",
     "perks.pray.name": "Pray - Every 5 turns, the enemy deals at most 1 damage.",
     "perks.pandorasBox.name": "Pandora's box - Start each combat with 3 random tokens.",
     "perks.tarotDeck.name": "Tarot deck - Every fight, your intelligence is randomized between 0 and your current max.",
