@@ -4,11 +4,11 @@ randomize()
 
 defaults = {
     HP: 6, 
-    STRENGHT: 1,
-    ENDURANCE: 1,
-    STAMINA: 5,
-    WISDOM: 0,
-    INTELLIGENCE: 4,
+    STRENGHT: 1, //1
+    ENDURANCE: 1, //1
+    STAMINA: 5, //5
+    WISDOM: 0, //0
+    INTELLIGENCE: 4, //4
 }
 
 stats = {

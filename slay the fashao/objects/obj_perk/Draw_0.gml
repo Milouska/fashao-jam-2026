@@ -4,20 +4,21 @@ if (activate_cd > 0) shake = 4;
 var a = image_alpha;
 
 if (selected) {
-	var bow_active = true;
+	var bow_active = false;
 	with(obj_enemy) {
-		if (enemy_hp = max_enemy_hp) bow_active = false;
-		show_debug_message(bow_active)
+		if (enemy_hp < max_enemy_hp) bow_active = true;
 	}
 
+	if (perk.id = "sacDagger" and obj_control.player_hp != 1) a = 0.5;
+	if (perk.id = "pray" and global.perk_state.pray.count != 4) a = 0.5;
+	
 	if (perk.id = "secondChance" and global.perk_state.secondChance.used_up)
-	or (perk.id = "pandorasBox" and global.perk_state.pandorasBox.first_combat) 
+	or (perk.id = "pandorasBox" and global.perk_state.pandorasBox.first_combat = false) 
 	or (perk.id = "longBow" and bow_active) {
 	    a = 0.5;
 	}
-
-	if (perk.id = "sacDagger" and obj_control.player_hp != 1) a = 0.5; else a = 1;
-	if (perk.id = "pray" and global.perk_state.pray.count != 4) a = 0.5; else a = 1;
+	
+	if (activate_cd > 0) a = 1;
 }
 
 
