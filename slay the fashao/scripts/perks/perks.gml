@@ -116,19 +116,20 @@ function add_perk(perk_id) {
 
             var list = variable_clone(global.perk_list)
 
-            // FIXME: midas overlays the first perk after its taken
+            log(list)
+
             for (var i = 0; i < array_length(list); i++) {
                 call_later(4 * i, time_source_units_frames, method({ i, list, x, y }, function() {
                     var inst = instance_create_depth(x, y, 0, obj_perk)
+                    var perk_id = list[i]
                     inst.selected = true
                     inst.perk = {
-                        id: list[i],
-                        index: i
+                        id: perk_id,
+                        index: array_get_index(default_perk_list(), perk_id)
                     }
 
-                    // FIXME: the first one is where midas is, somehow the i == 0 is a "2nd" token
-                    inst.target_x = get_perk_target_x()
-                    inst.target_y = get_perk_target_y()
+                    inst.target_x = get_perk_target_x(0)
+                    inst.target_y = get_perk_target_y(0)
                     
                     add_perk(list[i])
                 }))
@@ -180,10 +181,10 @@ function show_activated_perk(perk_id) {
     }
 }
 
-function get_perk_target_x() {
-    return 640 - 48 - 32 * floor((array_length(global.active_perks) - 1) / 9);
+function get_perk_target_x(by = -1) {
+    return 640 - 48 - 32 * floor((array_length(global.active_perks) + by) / 9);
 }
 
-function get_perk_target_y() {
-    return 72 + (array_length(global.active_perks) - 1) * 32 - 32 * 9 * floor((array_length(global.active_perks) - 1) / 9);
+function get_perk_target_y(by = -1) {
+    return 72 + (array_length(global.active_perks) + by) * 32 - 32 * 9 * floor((array_length(global.active_perks) + by) / 9);
 }

@@ -40,6 +40,10 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - thorn barrier gets smaller as it attacks
 
 - perk: (if we have 45+ perks we add this): you may rerroll perks once per chest
+- perk: iron plate: Start your turn with 1 shield
+- perk: If a perk activates during your turn, deal 1 damage
+- perk: picking up a perk heals you
+- perk: after taking damage this combat, the next attack deals max 1 damage (once per combat)
 
 - remove "intelligence" from death screen
   - show all 5 tokens with a number below them, centered at the bottom of the death screen
