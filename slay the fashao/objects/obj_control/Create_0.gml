@@ -100,7 +100,7 @@ function heal(by = 1) {
 }
 
 game_state = GameState.WALK
-game_rounds = 80 //0
+game_rounds = 0
 
 enemy = noone
 

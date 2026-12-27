@@ -40,7 +40,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - thorn barrier gets smaller as it attacks
 
 - perk: at the start your turn, deal as much damage as the turn number
-- perk: obtain all perks, lose all your tokens
 
 - perk: (if we have 45+ perks we add this): you may rerroll perks once per chest
 
