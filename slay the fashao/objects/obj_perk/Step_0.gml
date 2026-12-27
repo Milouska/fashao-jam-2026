@@ -65,3 +65,17 @@ if (selected) {
 		}
 	}
 }
+
+//activated animation
+if (activated) {
+	activated = false;
+	audio_play_sound(sfx_perk_activated, 10, false, 1, 0, 1 + 0.05 * array_get_index(global.active_perks, perk.id));
+	
+	activate_x = -16;
+	activate_cd = activate_cd_max;
+}
+
+activate_cd = approach(activate_cd, 0, 1);
+if (activate_cd = 0) {
+	activate_x = lerp(activate_x, 0, 0.2);
+}

@@ -114,7 +114,7 @@ function show_activated_perk(perk_id) {
 
     with(obj_perk) {
         if (perk_id == perk.id) {
-            activated = true
+            activated = true;
         }
     }
 
