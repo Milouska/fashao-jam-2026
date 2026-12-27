@@ -4,11 +4,11 @@ randomize()
 
 defaults = {
     HP: 6, 
-    STRENGHT: 11, //1
-    ENDURANCE: 15, //1
-    STAMINA: 0, //5
-    WISDOM: 23, //0
-    INTELLIGENCE: 5, //4
+    STRENGHT: 1,
+    ENDURANCE: 1,
+    STAMINA: 5,
+    WISDOM: 0,
+    INTELLIGENCE: 4,
 }
 
 stats = {
@@ -100,7 +100,7 @@ function heal(by = 1) {
 }
 
 game_state = GameState.WALK
-game_rounds = 80 //0
+game_rounds = 0
 
 enemy = noone
 
