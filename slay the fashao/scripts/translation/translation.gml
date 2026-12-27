@@ -32,7 +32,7 @@ global.en = {
     "ui.turn": "Turn {0}",
 	"ui.fatigue": "Token fatigue {0}",
 
-    "perks.twoToTwo.name": "2 to 2 - Gain 2 max HP and heal 2 HP after every fight, but your defense tokens are capped at 2.",
+    "perks.twoToTwo.name": "2 to 2 - Gain 2 max HP, heal 2 HP after every fight, but your defense tokens are capped at 2.",
     "perks.tippingTheScales.name": "Tipping the Scales - Scales add 3 instead of 2.",
     "perks.crazyToad.name": "Crazy Toad - Every turn, receive 0 to half the turn count (max 100) in random tokens.",
     "perks.sacDagger.name": "Sacrificial Dagger - Deal double damage while at or below 3 HP.",

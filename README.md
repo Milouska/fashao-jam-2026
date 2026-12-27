@@ -42,6 +42,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - perk: pick random status, one it divides it by two, second it multiplies by two
 - perk: swap two random statuses 
 - perk: at the start your turn, deal as much damage as the turn number
+- sfx heaven: louder default file
 
 - experiment
   - intelligence tokens spawn
