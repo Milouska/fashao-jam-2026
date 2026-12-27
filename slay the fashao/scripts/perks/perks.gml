@@ -81,7 +81,7 @@ function add_perk(perk_id) {
 
             var a_second_key = get_token_name(a_token_pool[1])
             var a_second_val = struct_get(obj_control, a_second_key)
-            struct_set(obj_control, a_second_key, a_second_val / 2)
+            struct_set(obj_control, a_second_key, round(a_second_val / 2))
 
             break
 
@@ -116,6 +116,7 @@ function add_perk(perk_id) {
 
             var list = variable_clone(global.perk_list)
 
+            // FIXME: midas overlays the first perk after its taken
             for (var i = 0; i < array_length(list); i++) {
                 call_later(4 * i, time_source_units_frames, method({ i, list, x, y }, function() {
                     var inst = instance_create_depth(x, y, 0, obj_perk)
@@ -124,6 +125,8 @@ function add_perk(perk_id) {
                         id: list[i],
                         index: i
                     }
+
+                    // FIXME: the first one is where midas is, somehow the i == 0 is a "2nd" token
                     inst.target_x = get_perk_target_x()
                     inst.target_y = get_perk_target_y()
                     
