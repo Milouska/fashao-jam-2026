@@ -128,3 +128,13 @@ function get_event_description(event) {
             log(event)    
     }
 }
+
+function get_token_name(token) {
+    switch(token) {
+        case TokenType.STRENGTH: return "strength"
+        case TokenType.ENDUREANCE: return "endurance"
+        case TokenType.STAMINA: return "stamina"
+        case TokenType.WISDOM: return "wisdom"
+        case TokenType.INTELIGENCE: return "inteligence"
+    }
+} 

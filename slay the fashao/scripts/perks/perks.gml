@@ -22,7 +22,8 @@ function default_perk_list() {
         "twoItems", // ✅
         "lamp", // ✅
         "odurawaz",
-        "imbalance"
+        "imbalance", // ✅
+        "displace" // ✅
     ]
 }
 
@@ -64,7 +65,7 @@ function add_perk(perk_id) {
             break
 
         case "imbalance":
-            var token_pool = array_shuffle([
+            var a_token_pool = array_shuffle([
                 TokenType.STRENGTH,
                 TokenType.ENDUREANCE,
                 TokenType.STAMINA,
@@ -72,6 +73,33 @@ function add_perk(perk_id) {
                 TokenType.INTELIGENCE
             ])
 
+            var a_first_key = get_token_name(a_token_pool[0])
+            var a_first_val = struct_get(obj_control, a_first_key)
+            struct_set(obj_control, a_first_key, a_first_val * 2)
+
+            var a_second_key = get_token_name(a_token_pool[1])
+            var a_second_val = struct_get(obj_control, a_second_key)
+            struct_set(obj_control, a_second_key, a_second_val / 2)
+
+            break
+
+        case "displace":
+            var b_token_pool = array_shuffle([
+                TokenType.STRENGTH,
+                TokenType.ENDUREANCE,
+                TokenType.STAMINA,
+                TokenType.WISDOM,
+                TokenType.INTELIGENCE
+            ])
+
+            var b_first_key = get_token_name(b_token_pool[0])
+            var b_first_val = struct_get(obj_control, b_first_key)
+
+            var b_second_key = get_token_name(b_token_pool[1])
+            var b_second_val = struct_get(obj_control, b_second_key)
+
+            struct_set(obj_control, b_first_key, b_second_val)
+            struct_set(obj_control, b_second_key, b_first_val)
 
             break
     }

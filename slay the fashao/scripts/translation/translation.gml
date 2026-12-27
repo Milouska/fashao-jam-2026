@@ -51,9 +51,10 @@ global.en = {
     "perks.secondChance.name": "Second Chance - Survive death once with 1 HP.",
     "perks.looting.name": "Looting - Chests drop one more perk",
     "perks.twoItems.name": "Less is More - You can pick two perks, but chests drop one less perk",
-    "perks.lamp.name": "Lamplighter - Spawn a lamp, around which time passes very slowly",
+    "perks.lamp.name": "Lamplighter - Spawns a lamp, around which time passes very slowly",
     "perks.odurawaz.name": "Oduraw Az - Gives you a token that can stop time once per combat",
-    "perks.imbalance.name": "Imbalance - Multiplies and halves a random stat",
+    "perks.imbalance.name": "Imbalance - Multiplies a random stat by 2, halves a random stat",
+    "perks.displace.name": "Displace - Swaps the values of two random stats"
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
