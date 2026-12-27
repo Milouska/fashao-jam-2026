@@ -35,11 +35,13 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 #### TODO
 
 - finalize translations everywhere
-- finalize: start with WALK always
+- finalize: start with WALK always & reset values to default
+
 
 - thorn barrier gets smaller as it attacks
 
-- perk: (if we have 45+ perks we add this): you may rerroll perks once per chest
+- perk: (if we have 45+ perks we add this): you may rerroll perks once per chest, but it costs 1 random stat
+
 - perk: iron plate: Start your turn with 1 shield
 - perk: If a perk activates during your turn, deal 1 damage
 - perk: picking up a perk heals you
