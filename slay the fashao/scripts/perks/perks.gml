@@ -25,6 +25,7 @@ function default_perk_list() {
         "imbalance",            // ✅
         "displace",             // ✅
         "midas",                // ✅
+        "poisonFlask",          // ✅
     ]
 }
 

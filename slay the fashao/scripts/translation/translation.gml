@@ -55,7 +55,8 @@ global.en = {
     "perks.odurawaz.name": "Oduraw Az - Gives you a token that can stop time once per combat",
     "perks.imbalance.name": "Imbalance - Multiplies a random stat by 2, halves a random stat",
     "perks.displace.name": "Displace - Swaps two random stats",
-    "perks.midas.name": "Midas - Obtain all perks, lose all tokens"
+    "perks.midas.name": "Midas - Obtain all perks, lose all tokens",
+    "perks.poisonFlask.name": "Poison Flask - At the start of your turn, deal damage equal to the turn number."
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
@@ -117,7 +118,8 @@ global.zh = {
     "perks.odurawaz.name": "",
     "perks.imbalance.name": "",
     "perks.displace.name": "",
-    "perks.midas.name": ""
+    "perks.midas.name": "",
+    "perks.poisonFlask.name": ""
 }
 
 global.BABYMODE = false
