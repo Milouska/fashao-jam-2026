@@ -146,3 +146,7 @@ var cam_y = camera_get_view_y(cam);
 //draw_sprite_ext(spr_stamina, 0, cam_x + cam_w, cam_y, 1, cam_h * stamina_cd / (stamina * stamina_inc), 0, stamina_col, 0.5);
 if (is_perk_active("lamp") and (warm)) s_col = make_colour_rgb(223, 113, 38);
 draw_sprite_ext(spr_stamina, 1, cam_x + cam_w / 2, cam_y + stamina_y, cam_w / 2 * stamina_cd / (stamina * stamina_inc), 1, 0, t_col, 0.5);
+
+
+
+
