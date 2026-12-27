@@ -18,6 +18,7 @@ if (type = EnemyType.SPLIT_SCREEN) {
 
 if (is_perk_active("vampirism")) {
     obj_control.heal(1)
+		show_activated_perk("vampirism")
 }
 
 if (is_final_bossfight) {

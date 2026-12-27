@@ -21,7 +21,8 @@ function default_perk_list() {
         "looting", // ✅
         "twoItems", // ✅
         "lamp", // ✅
-        "odurawaz"
+        "odurawaz",
+        "imbalance"
     ]
 }
 
@@ -60,7 +61,19 @@ function add_perk(perk_id) {
         case "potionOfHealth":
             obj_control.player_max_hp += 4
             obj_control.heal(4)
-            break;
+            break
+
+        case "imbalance":
+            var token_pool = array_shuffle([
+                TokenType.STRENGTH,
+                TokenType.ENDUREANCE,
+                TokenType.STAMINA,
+                TokenType.WISDOM,
+                TokenType.INTELIGENCE
+            ])
+
+
+            break
     }
 }
 
@@ -92,4 +105,18 @@ function get_random_perk() {
         id: perk_id,
         index,
     }
+}
+
+function show_activated_perk(perk_id) {
+    if (is_undefined(perk_id) || !array_contains(global.active_perks, perk_id)) {
+        log("Attempted to activate invalid perk")
+    }
+
+    with(obj_perk) {
+        if (perk_id == perk.id) {
+            activated = true
+        }
+    }
+
+    // TODO: play a sound when perk activates
 }

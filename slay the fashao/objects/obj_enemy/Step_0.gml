@@ -16,6 +16,7 @@ switch (enemy_state) {
             if (is_perk_active("longBow")) {
                 enemy_shake = 32;
                 enemy_hp -= 2
+								show_activated_perk("longBow")
             }
 
 			if (type = EnemyType.CLOUD_MONKEY) {

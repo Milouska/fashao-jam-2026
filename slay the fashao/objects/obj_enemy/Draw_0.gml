@@ -14,6 +14,7 @@ if (enemy_state != EnemyState.APPEAR) {
 
 	if (is_perk_active("pray") && global.perk_state.pray.count == 4) {
     damage = min(damage, 1)
+		show_activated_perk("pray")
 }
 	
 	if (damage > 0) {
