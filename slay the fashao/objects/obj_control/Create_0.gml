@@ -6,7 +6,7 @@ defaults = {
     HP: 6, 
     STRENGHT: 11, //1
     ENDURANCE: 15, //1
-    STAMINA: 50, //5
+    STAMINA: 0, //5
     WISDOM: 23, //0
     INTELLIGENCE: 5, //4
 }
