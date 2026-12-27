@@ -34,7 +34,7 @@ global.en = {
 
     "perks.twoToTwo.name": "2 to 2 - Gain 2 max HP and heal 2 HP after every fight, but your defense tokens are capped at 2.",
     "perks.tippingTheScales.name": "Tipping the Scales - Scales add 3 instead of 2.",
-    "perks.crazyToad.name": "Crazy Toad - Every turn, receive 0 to half the turn count in random tokens.",
+    "perks.crazyToad.name": "Crazy Toad - Every turn, receive 0 to half the turn count (max 100) in random tokens.",
     "perks.sacDagger.name": "Sacrificial Dagger - Deal double damage while at or below 3 HP.",
     "perks.pray.name": "Pray - Every 5 turns, the enemy deals at most 1 damage.",
     "perks.pandorasBox.name": "Pandora's box - Start each combat with 3 random tokens.",
@@ -50,7 +50,7 @@ global.en = {
     "perks.crossroads.name": "Crossroads - You can level up or heal after every combat, but enemies have 25% more health.",
     "perks.secondChance.name": "Second Chance - Survive death once with 1 HP.",
     "perks.looting.name": "Looting - Chests drop one more perk",
-    "perks.twoItems.name": "Less is More - You can pick two perks, chests drop one perk less",
+    "perks.twoItems.name": "Less is More - You can pick two perks, but chests drop one less perk",
     "perks.lamp.name": "Lamplighter - Spawn a lamp, around which time passes very slowly",
     "perks.odurawaz.name": "Oduraw Az - Gives you a token that can stop time once per combat"
 }
@@ -93,7 +93,7 @@ global.zh = {
 
     "perks.twoToTwo.name": "",
     "perks.tippingTheScales.name": "",
-    "perks.crazyFrog.name": "",
+    "perks.crazyToad.name": "",
     "perks.sacDagger.name": "",
     "perks.pray.name": "",
     "perks.pandorasBox.name": "",

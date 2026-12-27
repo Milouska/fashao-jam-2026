@@ -153,7 +153,7 @@ function start_player_turn() {
     turn_finished = false
         
     if (is_perk_active("crazyToad")) {
-        var total_token_amount = irandom_range(0, round(game_rounds / 2))
+        var total_token_amount = irandom_range(0, min(game_rounds, 100))
         
         var token_pool = array_shuffle([
             TokenType.STRENGTH,
@@ -165,9 +165,9 @@ function start_player_turn() {
         
         for (var i = 0; i < array_length(token_pool); i++) {
             var token_type = token_pool[i]
-            var amount = irandom_range(0, total_token_amount)
+            var amount = irandom_range_log(0, total_token_amount, 2)
             
-            total_token_amount = max(0, amount)
+            total_token_amount -= max(0, amount)
             
             switch(token_type) {
                 case TokenType.STRENGTH: 

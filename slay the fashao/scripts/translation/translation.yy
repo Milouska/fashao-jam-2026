@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"translation",
   "parent":{
-    "name":"slay the fashao",
-    "path":"slay the fashao.yyp",
+    "name":"SCRIPTS",
+    "path":"folders/SCRIPTS.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

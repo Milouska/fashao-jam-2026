@@ -52,11 +52,8 @@ switch (enemy_state) {
 			if (enemy_attack_a > 0) and (attacked = false) {
 				var damage = enemy_attacks[turn_count];
                 
-				if (is_perk_active("pray") && global.perk_state.pray.count > 4) {
+				if (is_perk_active("pray") && global.perk_state.pray.count == 4) {
 						damage = 1
-						// Some bullshit idk but there's no way to do this otherwise
-						global.perk_state.pray.count = -1
-						log(">>>>>>>>>>> RESETTING PRAY")
 				}
 				
 				with(obj_shield) {
@@ -139,8 +136,7 @@ switch (enemy_state) {
 			attacked = false;
 			
 			if (is_perk_active("pray")) {
-				log(">>>>>>>>>>>>>>>>> pray increment")
-					global.perk_state.pray.count += 1
+					global.perk_state.pray.count = (global.perk_state.pray.count + 1) % 5
 			}	
 
 			if (turn_count < array_length(enemy_attacks) - 1) {

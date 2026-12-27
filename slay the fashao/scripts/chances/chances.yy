@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"chances",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"chances",
+  "parent":{
+    "name":"SCRIPTS",
+    "path":"folders/SCRIPTS.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

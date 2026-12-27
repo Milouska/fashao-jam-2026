@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"event_utils",
+  "%Name":"events",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"event_utils",
+  "name":"events",
   "parent":{
-    "name":"slay the fashao",
-    "path":"slay the fashao.yyp",
+    "name":"SCRIPTS",
+    "path":"folders/SCRIPTS.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

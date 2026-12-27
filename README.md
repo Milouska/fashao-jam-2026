@@ -41,8 +41,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 - perk: pick random status, one it divides it by two, second it multiplies by two
 - perk: swap two random statuses 
-- perk FIX: pray: playtest
-- perk FIX: crazy frog, the total pool is way bigger than it should
 - perk: at the start your turn, deal as much damage as the turn number
 
 - experiment
