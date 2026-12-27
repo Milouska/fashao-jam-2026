@@ -4,3 +4,6 @@ if (c_dist < 10) {
 	mouse_xprevious = mouse_x;
 	mouse_yprevious = mouse_y;
 }
+
+mouse_xprevious = mouse_x;
+mouse_yprevious = mouse_y;

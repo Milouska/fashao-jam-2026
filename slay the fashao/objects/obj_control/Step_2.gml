@@ -6,9 +6,17 @@ if (mouse_check_button_pressed(mb_left) && !turn_finished) {
 	draw_surf.draw_id = draw_id;
 	
     swipe_started = true;
+	
+	var line = instance_create_depth(mouse_x, mouse_y, -1, obj_line);
+	line.image_angle = point_direction(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious);
+	line.image_xscale = 1;
+	line.image_yscale = 2;
+	line.draw_id = draw_id;
+	
+	audio_play_sound(sfx_draw_start, 1, false, 1, 0.2, 0.8);
     
     //audio_play_sound(sfx_draw_start, 1, false)
-    call_later(5, time_source_units_frames, function() {
+    call_later(3, time_source_units_frames, function() {
         if(obj_control.swipe_started) {
             audio_play_sound(sfx_draw_sustain, 1, true)
         }

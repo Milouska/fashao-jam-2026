@@ -127,6 +127,7 @@
     {"id":{"name":"spr_explosion","path":"sprites/spr_explosion/spr_explosion.yy",},},
     {"id":{"name":"spr_fire","path":"sprites/spr_fire/spr_fire.yy",},},
     {"id":{"name":"spr_fireball","path":"sprites/spr_fireball/spr_fireball.yy",},},
+    {"id":{"name":"spr_hand_cursor","path":"sprites/spr_hand_cursor/spr_hand_cursor.yy",},},
     {"id":{"name":"spr_levelup","path":"sprites/spr_levelup/spr_levelup.yy",},},
     {"id":{"name":"spr_light","path":"sprites/spr_light/spr_light.yy",},},
     {"id":{"name":"spr_line_end","path":"sprites/spr_line_end/spr_line_end.yy",},},
