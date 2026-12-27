@@ -1,30 +1,30 @@
 // ORDER MUST MATCH THE ORDER OF SPRITES IN spr_perk
 function default_perk_list() {
     return [
-        "twoToTwo", // ✅
-        "tippingTheScales", // ✅
-        "crazyToad", // ✅
-        "sacDagger", // ✅
-        "pray", // ✅
-        "pandorasBox", // ✅
-        "tarotDeck", // ✅
-        "twoRings", // ✅
-        "vampirism", // ✅
-        "supplements", // ✅
-        "wizardHat", // ✅
-        "ironMuscles", // ✅
-        "shieldBash", // ✅
-        "longBow", // ✅
-        "potionOfHealth", // ✅
-        "crossroads", // ✅
-        "secondChance", // ✅
-        "looting", // ✅
-        "twoItems", // ✅
-        "lamp", // ✅
+        "twoToTwo",             // ✅
+        "tippingTheScales",     // ✅
+        "crazyToad",            // ✅
+        "sacDagger",            // ✅
+        "pray",                 // ✅
+        "pandorasBox",          // ✅
+        "tarotDeck",            // ✅
+        "twoRings",             // ✅
+        "vampirism",            // ✅
+        "supplements",          // ✅
+        "wizardHat",            // ✅
+        "ironMuscles",          // ✅
+        "shieldBash",           // ✅
+        "longBow",              // ✅
+        "potionOfHealth",       // ✅
+        "crossroads",           // ✅
+        "secondChance",         // ✅
+        "looting",              // ✅
+        "twoItems",             // ✅
+        "lamp",                 // ✅
         "odurawaz",
-        "imbalance", // ✅
-        "displace", // ✅
-        "midas", // ✅
+        "imbalance",            // ✅
+        "displace",             // ✅
+        "midas",                // ✅
     ]
 }
 
