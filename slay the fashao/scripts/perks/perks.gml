@@ -23,7 +23,8 @@ function default_perk_list() {
         "lamp", // ✅
         "odurawaz",
         "imbalance", // ✅
-        "displace" // ✅
+        "displace", // ✅
+        "midas", // ✅
     ]
 }
 
@@ -102,6 +103,34 @@ function add_perk(perk_id) {
             struct_set(obj_control, b_second_key, b_first_val)
 
             break
+
+        case "midas":
+            with(obj_control) {
+                strength = 0
+                endurance = 0
+                stamina = 0
+                wisdom = 0
+                inteligence = 0
+            }
+
+            var list = variable_clone(global.perk_list)
+
+            for (var i = 0; i < array_length(list); i++) {
+                call_later(4 * i, time_source_units_frames, method({ i, list, x, y }, function() {
+                    var inst = instance_create_depth(x, y, 0, obj_perk)
+                    inst.selected = true
+                    inst.perk = {
+                        id: list[i],
+                        index: i
+                    }
+                    inst.target_x = get_perk_target_x()
+                    inst.target_y = get_perk_target_y()
+                    
+                    add_perk(list[i])
+                }))
+            }
+
+            break;
     }
 }
 
@@ -145,6 +174,12 @@ function show_activated_perk(perk_id) {
             activated = true;
         }
     }
+}
 
-    // TODO: play a sound when perk activates
+function get_perk_target_x() {
+    return 640 - 48 - 32 * floor((array_length(global.active_perks) - 1) / 9);
+}
+
+function get_perk_target_y() {
+    return 72 + (array_length(global.active_perks) - 1) * 32 - 32 * 9 * floor((array_length(global.active_perks) - 1) / 9);
 }

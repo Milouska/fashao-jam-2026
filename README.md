@@ -39,9 +39,13 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 - thorn barrier gets smaller as it attacks
 
-- perk: swap two random statuses 
 - perk: at the start your turn, deal as much damage as the turn number
 - perk: obtain all perks, lose all your tokens
+
+- perk: (if we have 45+ perks we add this): you may rerroll perks once per chest
+
+- remove "intelligence" from death screen
+  - show all 5 tokens with a number below them, centered at the bottom of the death screen
 
 - experiment
   - intelligence tokens spawn

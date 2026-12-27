@@ -11,7 +11,14 @@ released = false;
 activated = false
 
 max_perk_pick = 1;
-if (is_perk_active("twoItems")) max_perk_pick = 2;
+if (is_perk_active("twoItems")) {
+  max_perk_pick = 2;
+}
+
+// Slicing midas ignores twoItems perk, as there won't be any more perks afterwards
+if (perk.id == "midas") {
+  max_perk_pick = 1
+}
 
 
 //activate animation

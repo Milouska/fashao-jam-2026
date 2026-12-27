@@ -54,7 +54,8 @@ global.en = {
     "perks.lamp.name": "Lamplighter - Spawns a lamp, around which time passes very slowly",
     "perks.odurawaz.name": "Oduraw Az - Gives you a token that can stop time once per combat",
     "perks.imbalance.name": "Imbalance - Multiplies a random stat by 2, halves a random stat",
-    "perks.displace.name": "Displace - Swaps the values of two random stats"
+    "perks.displace.name": "Displace - Swaps two random stats",
+    "perks.midas.name": "Midas - Obtain all perks, lose all tokens"
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
@@ -114,7 +115,9 @@ global.zh = {
     "perks.twoItems.name": "",
     "perks.lamp.name": "",
     "perks.odurawaz.name": "",
-    "perks.imbalance.name": ""
+    "perks.imbalance.name": "",
+    "perks.displace.name": "",
+    "perks.midas.name": ""
 }
 
 global.BABYMODE = false

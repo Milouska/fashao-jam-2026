@@ -3,12 +3,12 @@ depth = -1
 randomize()
 
 defaults = {
-    HP: 6, //6
-    STRENGHT: 1,
-    ENDURANCE: 1,
-    STAMINA: 5,
-    WISDOM: 0,
-    INTELLIGENCE: 4,
+    HP: 6, 
+    STRENGHT: 11, //1
+    ENDURANCE: 15, //1
+    STAMINA: 50, //5
+    WISDOM: 23, //0
+    INTELLIGENCE: 5, //4
 }
 
 stats = {
@@ -100,7 +100,7 @@ function heal(by = 1) {
 }
 
 game_state = GameState.WALK
-game_rounds = 0
+game_rounds = 80 //0
 
 enemy = noone
 
@@ -153,7 +153,7 @@ function start_player_turn() {
     turn_finished = false
         
     if (is_perk_active("crazyToad")) {
-        var total_token_amount = irandom_range(0, min(game_rounds, 100))
+        var total_token_amount = irandom_range(1, min(game_rounds, 100))
         
         var token_pool = array_shuffle([
             TokenType.STRENGTH,
@@ -697,7 +697,7 @@ game_length_seconds = 0
 function take_damage(dmg) {
     player_hp -= dmg
 	
-	if (is_perk_active("sacDagger")) and player_hp = 1) {
+	if (is_perk_active("sacDagger")) and (player_hp = 1) {
 		show_activated_perk("sacDagger")
 	}
 	
@@ -907,7 +907,6 @@ function start_event(state_type, options = { is_crossroads: false }) {
                     get_event_token(spawned[1]),
                 ]
             }
-
 
             spawn_token(fork_tokens[0], 40, 96, 2, 270)
             spawn_token(fork_tokens[1], 140, 96, 2, 270)

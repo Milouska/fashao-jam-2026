@@ -13,9 +13,8 @@ if (enemy_state != EnemyState.APPEAR) {
 	if (type = EnemyType.LUTE) damage = array_length(bubble_melody);
 
 	if (is_perk_active("pray") && global.perk_state.pray.count == 4) {
-    damage = min(damage, 1)
-		show_activated_perk("pray")
-}
+    damage = min(damage, 1)	
+	}
 	
 	if (damage > 0) {
 		for (var i = 0; i < damage; i++) {
