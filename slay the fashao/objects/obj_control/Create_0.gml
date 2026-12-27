@@ -77,8 +77,10 @@ wisdom = defaults.WISDOM;
 wisdom_col = make_colour_rgb(254, 72, 222);
 inteligence = defaults.INTELLIGENCE;
 inteligence_col = make_colour_rgb(68, 48, 186);
+
 player_hp = defaults.HP;
 player_max_hp = defaults.HP
+player_turn = 0
 
 token_fatigue = 24;
 
@@ -151,6 +153,14 @@ turn_finished = false
 function start_player_turn() {
     turn_endurance = 0
     turn_finished = false
+
+    if (is_perk_active("poisonFlask") && player_turn > 0 && instance_exists(obj_enemy)) {
+        obj_enemy.enemy_hp -= player_turn
+        obj_enemy.enemy_shake = 32
+        show_activated_perk("poisonFlask")
+    }
+
+    player_turn += 1
         
     if (is_perk_active("crazyToad")) {
         var total_token_amount = irandom_range(1, min(game_rounds, 100))
@@ -757,6 +767,7 @@ function start_event(state_type, options = { is_crossroads: false }) {
     
     game_state = state_type
     game_rounds++
+    player_turn = 0
     
     // First fight after these specific rounds will be a bossfight
     if (game_rounds == 35 || game_rounds == 50 || game_rounds == 65 || game_rounds == 80 || game_rounds > 200) {
