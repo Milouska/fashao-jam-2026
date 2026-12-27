@@ -51,6 +51,11 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 		stamina_y = lerp(stamina_y, 0, 0.2);
 	}
 	
+	if (stamina_cd == 0) and (game_state = GameState.COMBAT) {
+		end_player_turn();
+		return
+	}
+	
 	//Warmth from lamp check
 	var warmed = false;
 	if (is_perk_active("lamp")) {
@@ -222,11 +227,6 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
             end_player_turn()
             return
         }
-		
-		if (stamina_cd == 0) and (game_state = GameState.COMBAT) {
-			end_player_turn();
-			return
-		}
         
         // If we were using strength OR endurance and the other is hit, we stop the movement
         for (var i = 0; i < array_length(collided_tokens); i++) {
