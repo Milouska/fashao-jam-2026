@@ -185,9 +185,10 @@ function start_player_turn() {
                 case TokenType.INTELIGENCE: 
                     inteligence = amount
                     break;
-            }
-            
+            }   
         }
+
+        show_activated_perk("crazyToad")
     }
     
     repeat(strength) { spawn_token(TokenType.STRENGTH) }
@@ -197,10 +198,12 @@ function start_player_turn() {
 	if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = true) and (game_state = GameState.COMBAT) {
 		global.perk_state.pandorasBox.first_combat = false;
 		repeat(3) spawn_token(choose(TokenType.STRENGTH, TokenType.ENDUREANCE, TokenType.WISDOM))
+        show_activated_perk("pandorasBox")
 	}
 	
 	if (is_perk_active("lamp")) {
 		spawn_token(TokenType.LAMP_PERK);
+        show_activated_perk("lamp")
 	}
 	
 	with(obj_enemy) {
@@ -597,6 +600,7 @@ function end_player_turn() {
         if (balance_turn == 1) {
             start_event(GameState.BALANCE)
 			with(obj_event_bg) image_index = 1;
+            show_activated_perk("tippingTheScales")
         } else {
             balance_turn = 0
 			with(obj_event_bg) state = 1;
@@ -616,16 +620,19 @@ function end_player_turn() {
 	var row = 0;
     
 	if (is_perk_active("supplements")) {
+        show_activated_perk("supplements")
 		repeat(turn_endurance) {
 			if (random(2) < 1) turn_endurance ++;
 		}
 	}
     
     if (is_perk_active("ironMuscles")) {
+        show_activated_perk("ironMuscles")
         turn_endurance += floor(turn_strength / 5)
     }
 	
     if (is_perk_active("shieldBash")) {
+        show_activated_perk("shieldBash")
         turn_strength += floor(turn_endurance / 5)
     }
 
@@ -697,7 +704,7 @@ function take_damage(dmg) {
     if (player_hp <= 0) {
         if (is_perk_active("secondChance") && !global.perk_state.secondChance.used_up) {
             global.perk_state.secondChance.used_up = true
-            audio_play_sound(sfx_perk_slice, 1, false)
+            show_activated_perk("secondChance")
             player_hp = 1
             return
         }
@@ -752,7 +759,10 @@ function start_event(state_type, options = { is_crossroads: false }) {
         case GameState.COMBAT:
             log("=== COMBAT ===")
 			
-			if (is_perk_active("tarotDeck")) obj_control.inteligence = irandom(global.perk_state.tarotDeck.max_int);
+			if (is_perk_active("tarotDeck")) {
+                obj_control.inteligence = irandom(global.perk_state.tarotDeck.max_int);
+                show_activated_perk("tarotDeck")
+            }
             
             // Spawn
             enemy = instance_create_depth(x + window_get_width() / 2, y + window_get_height() / 2, 0, obj_enemy)
@@ -762,12 +772,14 @@ function start_event(state_type, options = { is_crossroads: false }) {
                 call_later(1, time_source_units_seconds, method({ inst }, function() {
                     if (is_perk_active("twoToTwo")) {
                         inst.heal(2) 
+                        show_activated_perk("twoToTwo")
                     }
 
                     // Crossroads gives player a FORK with WALK or FULL_HEAL
                     // always after each combat. We just need to queue crossroads
                     if (is_perk_active("crossroads")) {
                         inst.start_event(GameState.FORK, { is_crossroads: true })
+                        show_activated_perk("crossroads")
                     } else {
                         inst.start_event(GameState.WALK)
                     }

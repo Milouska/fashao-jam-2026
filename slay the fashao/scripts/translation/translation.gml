@@ -52,7 +52,8 @@ global.en = {
     "perks.looting.name": "Looting - Chests drop one more perk",
     "perks.twoItems.name": "Less is More - You can pick two perks, but chests drop one less perk",
     "perks.lamp.name": "Lamplighter - Spawn a lamp, around which time passes very slowly",
-    "perks.odurawaz.name": "Oduraw Az - Gives you a token that can stop time once per combat"
+    "perks.odurawaz.name": "Oduraw Az - Gives you a token that can stop time once per combat",
+    "perks.imbalance.name": "Imbalance - Multiplies and halves a random stat",
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
@@ -111,7 +112,8 @@ global.zh = {
     "perks.looting.name": "",
     "perks.twoItems.name": "",
     "perks.lamp.name": "",
-    "perks.odurawaz.name": ""
+    "perks.odurawaz.name": "",
+    "perks.imbalance.name": ""
 }
 
 global.BABYMODE = false

@@ -43,6 +43,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - perk: swap two random statuses 
 - perk: at the start your turn, deal as much damage as the turn number
 - sfx heaven: louder default file
+- perk: obtain all perks, lose all your tokens
 
 - experiment
   - intelligence tokens spawn

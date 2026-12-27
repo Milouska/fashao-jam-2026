@@ -30,11 +30,13 @@ if (opened) {
         
         if (is_perk_active("twoItems")) {
             item_count = 2
+						show_activated_perk("twoItems")
         }
         
         // Overrides `twoItems` perk
         if (is_perk_active("looting")) {
             item_count += 1
+						show_activated_perk("looting")
         }
 
 		// Overrides any perks: if we have less available tokens than item_count, we must reduce the count

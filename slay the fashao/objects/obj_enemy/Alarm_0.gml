@@ -7,9 +7,11 @@ var wis_mult = 1;
 
 if (is_perk_active("sacDagger") && obj_control.player_hp <= 3) {
     str_mult += 1;
+		show_activated_perk("sacDagger")
 }
 if (is_perk_active("wizardHat")) {
     wis_mult += 1;
+		show_activated_perk("wizardHat")
 }
 
 
