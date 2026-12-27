@@ -13,6 +13,7 @@ activated = false
 max_perk_pick = 1;
 if (is_perk_active("twoItems")) max_perk_pick = 2;
 
+
 //activate animation
 activate_x = 0;
 activate_cd = 0;

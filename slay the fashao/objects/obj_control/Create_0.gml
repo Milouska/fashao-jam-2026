@@ -877,7 +877,7 @@ function start_event(state_type, options = { is_crossroads: false }) {
             spawn_token(TokenType.STRENGTH, 90, tdist, 4, 90)
             spawn_token(TokenType.STAMINA, 18, tdist, 4, 18)
             spawn_token(TokenType.WISDOM, 234, tdist, 4, 234)
-            if (!is_perk_active("twoToTwo") || (is_perk_active("twoForTwo") && endurance < 2)) {
+            if (!is_perk_active("twoToTwo")) or (is_perk_active("twoToTwo") and (endurance < 2)) {
                 spawn_token(TokenType.ENDUREANCE, 162, tdist, 4, 162)
             }
             spawn_token(TokenType.INTELIGENCE, 306, tdist, 4, 306)
