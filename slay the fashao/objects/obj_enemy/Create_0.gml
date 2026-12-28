@@ -28,9 +28,6 @@ enum EnemyState {
 dmg_strength  = 1
 dmg_fireball = 4
 
-// Collection of enemy damage per turn. Damage is displayed by an amount of icons corresponding to the dmg
-enemy_turn_index = 0
-
 is_final_bossfight = false
 
 enemy_state = EnemyState.APPEAR;
@@ -53,6 +50,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds < 50) {
     obj_control.queue_bossfight = false
 }
 
+// Collection of enemy damage per turn. Damage is displayed by an amount of icons corresponding to the dmg
 var attacks_data = global.enemy_attacks[type]
 
 enemy_attacks = attacks_data.attacks

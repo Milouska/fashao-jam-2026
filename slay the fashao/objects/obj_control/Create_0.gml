@@ -201,8 +201,14 @@ function start_player_turn() {
         show_activated_perk("crazyToad")
     }
     
+    if (is_perk_active("adaptation") && obj_enemy.enemy_attacks[obj_enemy.turn_count] > 0) or (!is_perk_active("adaptation")) {
+        repeat(endurance) { spawn_token(TokenType.ENDUREANCE) }
+
+        if (is_perk_active("adaptation")) {
+            show_activated_perk("adaptation")
+        }
+    }
     repeat(strength) { spawn_token(TokenType.STRENGTH) }
-    repeat(endurance) { spawn_token(TokenType.ENDUREANCE) }
     repeat(wisdom) { spawn_token(TokenType.WISDOM) }
 	
 	if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = true) and (game_state = GameState.COMBAT) {
@@ -545,6 +551,11 @@ function end_player_turn() {
         endurance += turn_endurance
         stamina += turn_stamina
         inteligence += turn_intelligence
+
+        if (is_perk_active("bigBrain")) {
+            inteligence += 1
+            show_activated_perk("bigBrain")
+        }
 		
 		if (turn_strength) {
 			var stat = instance_create_depth(32, 55, -4, obj_stat);
@@ -650,6 +661,11 @@ function end_player_turn() {
 		if (floor(turn_endurance / 5) > 0) show_activated_perk("shieldBash");
     }
 
+    if (is_perk_active("ironPlate")) {
+        turn_endurance += 1
+        show_activated_perk("ironPlate")
+    }
+
     if (!instance_exists(enemy)) {
         return;
     }
@@ -707,9 +723,21 @@ game_length_seconds = 0
 function take_damage(dmg) {
     player_hp -= dmg
 	
+    // when player enters 1 HP it activates sac dagger
 	if (is_perk_active("sacDagger")) and (player_hp = 1) {
 		show_activated_perk("sacDagger")
 	}
+
+    if (is_perk_active("voodooDoll")) {
+        inteligence += dmg
+        show_activated_perk("voodooDoll")
+    }
+
+    if (is_perk_active("heavyWeight") && global.perk_state.heavyWeight.amount < 10) {
+        var increase = min(10 - global.perk_state.heavyWeight.amount, dmg)
+        player_max_hp += increase 
+        show_activated_perk("heavyWeight")
+    }
 	
 	var iteration = dmg;
 	repeat(dmg) {
@@ -951,7 +979,12 @@ function start_event(state_type, options = { is_crossroads: false }) {
             log("=== FOUNTAIN ===")
             turn_finished = false
             spawn_token(TokenType.EVENT_WALK, 40, 96, 2, 270)
-            spawn_token(TokenType.EVENT_HEAL, 140, 96, 2, 270)
+            if (is_perk_active("rest")) {
+                show_activated_perk("rest")
+                spawn_token(TokenType.EVENT_FULL_HEAL, 140, 96, 2, 270)
+            } else {
+                spawn_token(TokenType.EVENT_HEAL, 140, 96, 2, 270)
+            }
 			//heal(1)
 			var bg = instance_create_depth(room_width / 2, room_height / 2, 100, obj_event_bg);
 			bg.image_index = 2;

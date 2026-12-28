@@ -56,6 +56,10 @@ var desc = ""
 
 if (game_state == GameState.BALANCE) {
     desc = balance_turn == 1 ? string(global.t("event.balance.increase.text"), is_perk_active("tippingTheScales") ? 3 : 2) : global.t("event.balance.decrease.text")
+} else if (game_state == GameState.FOUNTAIN) {
+    desc = is_perk_active("rest") 
+        ? global.t("event.fountainRest.text")
+        : global.t("event.fountain.text") 
 } else {
     desc = get_event_description(game_state)    
 }

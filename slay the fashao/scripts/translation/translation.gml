@@ -4,6 +4,7 @@ global.en = {
     "event.balance.increase.text": "Choose stat to increase by {0}",
     "event.balance.decrease.text": "Choose stat to decrease by 2",
     "event.fountain.text": "Max hp +1 and 3hp heal or stat +1?",
+    "event.fountainRest.text": "Full heal or stat +1?",
     "event.fork.text": "It appears the tube splits into two.",
     "event.over.text": "You died. Again.",
     "event.perk.text": "Choose a perk",
@@ -36,7 +37,7 @@ global.en = {
     "perks.tippingTheScales.name": "Tipping the Scales - Scales add 3 instead of 2.",
     "perks.crazyToad.name": "Crazy Toad - Every turn, receive 0 to half the turn count (max 100) in random tokens.",
     "perks.sacDagger.name": "Sacrificial Dagger - Deal double damage while at 1 HP.",
-    "perks.pray.name": "Pray - Every 5 turns, the enemy deals at most 1 damage.",
+    "perks.pray.name": "Pray - Every 5 turns, the enemy deals at most 1 damage.", 
     "perks.pandorasBox.name": "Pandora's box - Start each combat with 3 random tokens.",
     "perks.tarotDeck.name": "Tarot deck - Every fight, your intelligence is randomized between 0 and your current max.",
     "perks.twoRings.name": "Two rings - Circling a fireball twice spawns two fireballs.",
@@ -81,6 +82,7 @@ global.zh = {
     "event.balance.increase.text": "选择一项属性提升{0}点",
     "event.balance.decrease.text": "选择一项属性降低2点",
     "event.fountain.text": "最大生命值+1并恢复3点生命，还是属性+1？",
+    "event.fountainRest.text": "",
     "event.fork.text": "前方的道路似乎分成了两条。",
     "event.over.text": "你死了。又一次。",
     "event.perk.text": "选择一项福利",
@@ -133,7 +135,21 @@ global.zh = {
     "perks.imbalance.name": "",
     "perks.displace.name": "",
     "perks.midas.name": "",
-    "perks.poisonFlask.name": ""
+    "perks.poisonFlask.name": "",
+    "perks.ironPlate.name": "",
+    "perks.dreamcatcher.name": "",
+    "perks.sushi.name": "",
+    "perks.adaptation.name": "",
+    "perks.thorns.name": "",
+    "perks.perfection.name": "",
+    "perks.voodooDoll.name": "",
+    "perks.target.name": "",
+    "perks.heavyWeight.name": "",
+    "perks.rest.name": "",
+    "perks.baterry.name": "",
+    "perks.reroll.name": "",
+    "perks.electrolytes.name": "",
+    "perks.bigBrain.name": ""
 }
 
 global.BABYMODE = false

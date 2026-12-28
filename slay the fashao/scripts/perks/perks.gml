@@ -26,20 +26,20 @@ function default_perk_list() {
         "displace",             // ✅
         "midas",                // ✅
         "poisonFlask",          // ✅
-        "ironPlate",
-        "dreamcatcher",
+        "ironPlate",            // ✅ untested
+        "dreamcatcher",         // ✅ untested
         "sushi",			    //K
-        "adaptation",
+        "adaptation",           // ✅ untested
         "thorns",			    //K
         "perfection",			//K
-        "voodooDoll",
+        "voodooDoll",           // ✅ untested
         "target",			    //K
-        "heavyWeight",
-        "rest",
+        "heavyWeight",          // ✅ untested
+        "rest",                 // ✅ untested
         "baterry",			    //K
         "reroll",			    //K
         "electrolytes",			//K
-        "bigBrain"
+        "bigBrain"              // ✅ untested
     ]
 }
 
@@ -53,7 +53,8 @@ function default_perk_state() {
         "secondChance": { used_up: false },
     	"pandorasBox": { first_combat: true },
     	"tarotDeck": { max_int: 0 },
-        "pray": { count: 0 }
+        "pray": { count: 0 },
+        "heavyWeight": { amount: 0 },
     }
 }
 
@@ -192,6 +193,12 @@ function show_activated_perk(perk_id) {
         if (perk_id == perk.id) {
             activated = true;
         }
+    }
+
+    if (is_perk_active("dreamcatcher") && obj_control.game_state == GameState.COMBAT) {
+        obj_enemy.enemy_hp -= 1
+        obj_enemy.enemy_shake = 32
+        show_activated_perk("dreamcatcher")
     }
 }
 
