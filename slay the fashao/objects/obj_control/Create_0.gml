@@ -190,14 +190,14 @@ function start_player_turn() {
 			stat.type = token_key;
         }
 
-        show_activated_perk("crazyToad")
+        show_activated_perk("crazyToad", true)
     }
     
     if (is_perk_active("adaptation") && obj_enemy.enemy_attacks[obj_enemy.turn_count] > 0) or (!is_perk_active("adaptation")) {
         repeat(endurance) { spawn_token(TokenType.ENDUREANCE) }
     } else {
 		if (is_perk_active("adaptation")) {
-            show_activated_perk("adaptation")
+            show_activated_perk("adaptation", true)
         }
 	}
     repeat(strength) { spawn_token(TokenType.STRENGTH) }
@@ -800,6 +800,7 @@ queue_bossfight = false
 
 // Place code initiating an event HERE, spawning enemy, creating choice, etc
 function start_event(state_type, options = { is_crossroads: false }) {
+	with(obj_token) instance_destroy();
     spawn_barier( state_type == GameState.COMBAT ? min(144 + game_rounds * 2, 200) : 144)
     
     game_state = state_type
