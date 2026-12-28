@@ -23,8 +23,8 @@ const float GRAIN_FPS     = 3.0;  // how often the noise changes
 const float CHROMA_EDGE   = 1.5;   // permanent fringe at the screen corners, in effect pixels
 const float CHROMA_REACH  = 0.25;   // how far that fringe extends inward: 0 = none, 1 = to the centre
 const float CHROMA_BURST  = 2.0;   // fringe during a burst, in effect pixels
-const float BURST_EVERY   = 6.0;   // seconds per burst window
-const float BURST_CHANCE  = 0.6;   // chance a window actually fires
+const float BURST_EVERY   = 5.0;   // seconds per burst window
+const float BURST_CHANCE  = 0.5;   // chance a window actually fires
 const float TEAR          = 1.0;   // row jitter inside a burst, in effect pixels (0 = off)
 
 float hash(vec2 p)

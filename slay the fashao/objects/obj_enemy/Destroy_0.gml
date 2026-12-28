@@ -33,6 +33,10 @@ if (is_final_bossfight) {
     obj_control.is_endgame = true
 }
 
+if (obj_control.is_endgame) {
+	obj_control.stats.enemies_killed_heaven += 1
+}
+
 if (death_callback)
     death_callback()
 	

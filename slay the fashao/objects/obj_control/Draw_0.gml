@@ -23,6 +23,10 @@ if (game_state == GameState.OVER) {
     draw_text_colour(room_width / 2 - 120, t_y + 120, global.t("event.over.taken"), c_gray, c_gray, c_gray, c_gray, 1)
 	draw_text_colour(room_width / 2 - 120, t_y + 140, global.t("event.over.time"), c_gray, c_gray, c_gray, c_gray, 1)
     draw_text_colour(room_width / 2 - 120, t_y + 160, global.t("event.over.final_boss"), c_gray, c_gray, c_gray, c_gray, 1)
+
+    if (stats.enemies_killed_heaven > 0) {
+        draw_text_colour(room_width / 2 - 120, t_y + 180, global.t("event.over.heaven"), c_gray, c_gray, c_gray, c_gray, 1)
+    }
     
     draw_set_halign(fa_left);
     draw_text_colour(room_width / 2 + 150, t_y + 20, stats.enemies_killed, t_col, t_col, t_col, t_col, 1)
@@ -33,6 +37,10 @@ if (game_state == GameState.OVER) {
     draw_text_colour(room_width / 2 + 150, t_y + 120, stats.damage_taken, t_col, t_col, t_col, t_col, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 140, game_duration, t_col, t_col, t_col, t_col, 1) 
     draw_text_colour(room_width / 2 + 150, t_y + 160, stats.damage_final_boss, t_col, t_col, t_col, t_col, 1)
+
+    if (stats.enemies_killed_heaven > 0) {
+        draw_text_colour(room_width / 2 + 150, t_y + 180, stats.enemies_killed_heaven, t_col, t_col, t_col, t_col, 1)
+    }
     
     draw_set_halign(fa_center);
 

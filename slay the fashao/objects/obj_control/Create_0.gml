@@ -18,6 +18,7 @@ stats = {
     tokens_sliced: 0,
     tokens_max_combo: 0,
     damage_final_boss: 0,
+    enemies_killed_heaven: 5,
 }
 
 swipe_started = false;

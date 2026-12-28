@@ -38,9 +38,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - finalize: start with WALK always & reset values to default
 - finalize: all perks
 
-- perk fix: crazyToad -> rework token randomization TEST
-- TODO: count how many heaven enemies were killed, if any, draw it in end screen
-
 - thorn barrier gets smaller as it attacks
 
 - experiment

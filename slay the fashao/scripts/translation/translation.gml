@@ -21,6 +21,7 @@ global.en = {
     "event.over.time": "Time",
     "event.over.combo": "Token combo",
     "event.over.final_boss": "Final boss damage",
+    "event.over.heaven": "Holy victims",
 
     "ui.stats": "STATS",
     "ui.strength": "Strength",
@@ -99,6 +100,7 @@ global.zh = {
     "event.over.time": "时间",
     "event.over.combo": "代币组合",
     "event.over.final_boss": "最终Boss伤害",
+    "event.over.heaven": "",
 
     "ui.stats": "属性",
     "ui.strength": "力量",
