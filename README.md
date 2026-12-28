@@ -32,15 +32,10 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 ---
 
-#### TODO
+#### Experiments 
 
-- finalize translations everywhere
-- finalize: start with WALK always & reset values to default
-- finalize: all perks
+**Intelligence as a token**
 
-- thorn barrier gets smaller as it attacks
-
-- experiment
   - intelligence tokens spawn
   - slicing int tokens, gives you ammo for fireballs
   - slicing int tokens also gives you magic armor
@@ -48,3 +43,17 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
   - enemies now have two types of attacks, normal and fireball (magic)
   - deals 1 dmg to int tokens, 2 damage to shields
+
+#### TODO
+
+- finalize translations everywhere
+- finalize: start with WALK always & reset values to default
+- finalize: all perks
+- thorn barrier gets smaller as it attacks
+
+
+### Playthrough notes
+
+1. 
+  - first nightmare is easy
+  

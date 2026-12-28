@@ -1,7 +1,7 @@
 function get_random_weighted_event() {
     static bag = [];
 
-    var combats_per_bag = 20;
+    var combats_per_bag = 18;
     var forks_per_bag = 4;
     var balances_per_bag = 4;
     var fountains_per_bag = 2;

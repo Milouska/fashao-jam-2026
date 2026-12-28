@@ -64,14 +64,14 @@ global.en = {
     "perks.sushi.name": "Sushi - Gain 1 max HP whenever you obtain a perk",
     "perks.adaptation.name": "Adaptation - Endurance tokens spawn only if enemy intends to attack",
     "perks.thorns.name": "Thorns - Any unblocked damage is doubled and dealt back to the enemy",
-    "perks.perfection.name": "Perfection - Exactly blocking an enemy attack gives you 2 stamina next round",
+    "perks.perfection.name": "Perfection - Exactly blocking an enemy attack gives you 2 concentration next round",
     "perks.voodooDoll.name": "Voodoo Doll - Converts unblocked damage into intelligence",
     "perks.target.name": "Target - Marks a token, if sliced, deals 1 damage to the enemy",
     "perks.heavyWeight.name": "Heavy Weight - Unblocked damage increases max HP without healing (max +6)",
     "perks.rest.name": "Rest - Fountains now offer full heal",
-    "perks.baterry.name": "Baterry - Unspent stamina is conserved between turns",
+    "perks.baterry.name": "Baterry - Unspent concentration is conserved between turns",
     "perks.reroll.name": "Reroll - Perks can be rerolled, but each reroll costs 1 random token",
-    "perks.electrolytes.name": "Electrolytes - Stamina is 15% more effective",
+    "perks.electrolytes.name": "Electrolytes - Concentration is 15% more effective",
     "perks.bigBrain.name": "Big Brain - Gain one extra intelligence when you level it up"
 }
 
