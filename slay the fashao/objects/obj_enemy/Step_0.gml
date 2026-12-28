@@ -185,9 +185,11 @@ switch (enemy_state) {
 }
 
 if (enemy_hp <= 0) and (enemy_state != EnemyState.DEATH) {
+	/* PREVENTED SPAWNING OUTSIDE OF COMBAT BUT SOMETIMES DELETED TOKENS THAT THE GAME STILL NEEDED IN end_player_turn
 	with(obj_token) {
 		instance_destroy();
 	}
+	*/
 	enemy_state = EnemyState.DEATH;
 	enemy_shake = 24;
 }
