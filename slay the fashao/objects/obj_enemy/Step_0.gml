@@ -68,7 +68,29 @@ switch (enemy_state) {
 					}
 				}
 				
-				if (damage > 0) obj_control.take_damage(damage);
+				if (damage > 0) {
+					obj_control.take_damage(damage);
+					
+					if (is_perk_active("thorns")) {
+						enemy_hp -= damage * 2;
+						if (is_perk_active("dreamcatcher")) {
+							enemy_hp -= 1;
+							show_activated_perk("dreamcatcher");
+						}
+						show_activated_perk("thorns");
+					}
+				}
+				
+				if (damage = 0) and (is_perk_active("perfection")) {
+					if (is_perk_active("dreamcatcher")) {
+						enemy_hp -= 1;
+						show_activated_perk("dreamcatcher");
+					}
+					global.perk_state.perfection.active = true;
+					show_activated_perk("perfection");
+				}
+				
+				damage = max(0, damage);
                 
                 obj_control.stats.damage_taken += damage
 				with(obj_camera) hshake = 20;

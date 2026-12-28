@@ -30,6 +30,21 @@ if (mouse_check_button_pressed(mb_left) && !turn_finished) {
     }
     
     stamina_cd = stamina * stamina_inc;
+	
+	if (is_perk_active("perfection") and global.perk_state.perfection.active = true) {
+		stamina_cd += 2 * stamina_inc;
+		global.perk_state.perfection.active = false;
+	}
+	
+	if (is_perk_active("electrolytes")) {
+		stamina_cd *= 1.15;
+	}
+	
+	if (is_perk_active("baterry")) {
+		stamina_cd += global.perk_state.baterry.conserved_stamina;
+	}
+	
+	stamina_cd_max = stamina_cd;
 }
 
 if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
@@ -234,6 +249,9 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
             
             if (element.type == TokenType.STRENGTH || element.type == TokenType.ENDUREANCE) {
                 if (collided_first_type > -1 && collided_first_type != element.type) {
+					if (is_perk_active("baterry")) {
+						global.perk_state.baterry.conserved_stamina = stamina_cd;
+					}
                     end_player_turn()
                 } else {
                     collided_first_type = element.type
@@ -247,7 +265,10 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 
 if (mouse_check_button_released(mb_left)) {
     if (!turn_finished) {
-        if (swipe_started && game_state == GameState.COMBAT) {     
+        if (swipe_started && game_state == GameState.COMBAT) {
+			if (is_perk_active("baterry")) {
+				global.perk_state.baterry.conserved_stamina = stamina_cd;
+			}
             end_player_turn()
         } else {
             // In other states, we allow free drawing

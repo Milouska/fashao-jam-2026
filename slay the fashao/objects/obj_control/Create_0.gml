@@ -85,6 +85,7 @@ player_turn = 0
 token_fatigue = 24;
 
 stamina_cd = 0;
+stamina_cd_max = 0;
 stamina_inc = 9;
 stamina_y = 0;
 warm = false;
@@ -182,18 +183,28 @@ function start_player_turn() {
             switch(token_type) {
                 case TokenType.STRENGTH: 
                     strength = amount
+					var stat = instance_create_depth(32, 55, -4, obj_stat);
+					stat.type = TokenType.STRENGTH;
                     break;
                 case TokenType.ENDUREANCE: 
                     endurance = amount
+					var stat = instance_create_depth(32, 75, -4, obj_stat);
+					stat.type = TokenType.ENDUREANCE;
                     break;
                 case TokenType.STAMINA: 
                     stamina = amount
+					var stat = instance_create_depth(32, 95, -4, obj_stat);
+					stat.type = TokenType.STAMINA;
                     break;
                 case TokenType.WISDOM: 
                     wisdom = amount
+					var stat = instance_create_depth(32, 115, -4, obj_stat);
+					stat.type = TokenType.WISDOM;
                     break;
                 case TokenType.INTELIGENCE: 
                     inteligence = amount
+					var stat = instance_create_depth(32, 135, -4, obj_stat);
+					stat.type = TokenType.INTELIGENCE;
                     break;
             }   
         }
@@ -214,6 +225,10 @@ function start_player_turn() {
 	if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = true) and (game_state = GameState.COMBAT) {
 		global.perk_state.pandorasBox.first_combat = false;
 		repeat(3) spawn_token(choose(TokenType.STRENGTH, TokenType.ENDUREANCE, TokenType.WISDOM))
+		if (is_perk_active("dreamcatcher")) {
+			with(obj_enemy) enemy_hp -= 1;
+			show_activated_perk("dreamcatcher")
+		}
         show_activated_perk("pandorasBox")
 	}
 	
@@ -725,17 +740,31 @@ function take_damage(dmg) {
 	
     // when player enters 1 HP it activates sac dagger
 	if (is_perk_active("sacDagger")) and (player_hp = 1) {
+		if (is_perk_active("dreamcatcher")) {
+			with(obj_enemy) enemy_hp -= 1;
+			show_activated_perk("dreamcatcher")
+		}
 		show_activated_perk("sacDagger")
 	}
 
     if (is_perk_active("voodooDoll")) {
         inteligence += dmg
+		if (is_perk_active("dreamcatcher")) {
+			with(obj_enemy) enemy_hp -= 1;
+			show_activated_perk("dreamcatcher")
+		}
+		var stat = instance_create_depth(32, 135, -4, obj_stat);
+		stat.type = TokenType.INTELIGENCE;
         show_activated_perk("voodooDoll")
     }
 
-    if (is_perk_active("heavyWeight") && global.perk_state.heavyWeight.amount < 10) {
-        var increase = min(10 - global.perk_state.heavyWeight.amount, dmg)
-        player_max_hp += increase 
+    if (is_perk_active("heavyWeight") && global.perk_state.heavyWeight.amount < 6) {
+		if (is_perk_active("dreamcatcher")) {
+			with(obj_enemy) enemy_hp -= 1;
+			show_activated_perk("dreamcatcher")
+		}
+		global.perk_state.heavyWeight.amount ++;
+        player_max_hp += 1;
         show_activated_perk("heavyWeight")
     }
 	
@@ -808,6 +837,8 @@ function start_event(state_type, options = { is_crossroads: false }) {
 			
 			if (is_perk_active("tarotDeck")) {
                 obj_control.inteligence = irandom(global.perk_state.tarotDeck.max_int);
+				var stat = instance_create_depth(32, 135, -4, obj_stat);
+				stat.type = TokenType.INTELIGENCE;
                 show_activated_perk("tarotDeck")
             }
             
@@ -981,10 +1012,9 @@ function start_event(state_type, options = { is_crossroads: false }) {
             spawn_token(TokenType.EVENT_WALK, 40, 96, 2, 270)
             if (is_perk_active("rest")) {
                 show_activated_perk("rest")
-                spawn_token(TokenType.EVENT_FULL_HEAL, 140, 96, 2, 270)
-            } else {
-                spawn_token(TokenType.EVENT_HEAL, 140, 96, 2, 270)
+                spawn_token(TokenType.EVENT_FULL_HEAL, 90, 128, 2, 90)
             }
+			spawn_token(TokenType.EVENT_HEAL, 140, 96, 2, 270)
 			//heal(1)
 			var bg = instance_create_depth(room_width / 2, room_height / 2, 100, obj_event_bg);
 			bg.image_index = 2;

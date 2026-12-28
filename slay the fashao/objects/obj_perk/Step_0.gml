@@ -31,6 +31,76 @@ if (mouse_check_button_released(mb_left)) released = true;
 if (selected) {
 	image_xscale = lerp(image_xscale, 0.5, 0.1);
 	image_yscale = lerp(image_yscale, 0.5, 0.1);
+	
+	if (inside and mouse_check_button_pressed(mb_left)) and (released = true) {
+		released = false;
+		
+		var unselected_exists = false;
+		with(obj_perk) {
+			if (selected = false) unselected_exists = true;
+		}
+		
+		//can you pay the token?
+		var can_pay = false;
+		if (obj_control.strength + obj_control.endurance + obj_control.stamina + obj_control.wisdom + obj_control.inteligence) > 0 {
+			can_pay = true;
+		}
+		
+		if (perk.id = "reroll") and unselected_exists and can_pay {
+			with(obj_perk) {
+				if (selected = false) {
+					activate_cd = 16;
+					perk = get_random_perk();
+					if (is_perk_active("twoItems")) {
+						max_perk_pick = 2;
+					}
+
+					if (perk.id == "midas") {
+						max_perk_pick = 1
+					}
+				}
+			}
+			
+			var token_choice = [];
+			if (obj_control.strength > 0) array_push(token_choice, 0);
+			if (obj_control.endurance > 0) array_push(token_choice, 1);
+			if (obj_control.stamina > 0) array_push(token_choice, 2);
+			if (obj_control.wisdom > 0) array_push(token_choice, 3);
+			if (obj_control.inteligence > 0) array_push(token_choice, 4);
+			
+			token_choice = array_shuffle(token_choice);
+
+			switch (token_choice[0]) {
+				case 0:
+					obj_control.strength --;
+					var stat = instance_create_depth(32, 55, -4, obj_stat);
+					stat.type = TokenType.STRENGTH;
+				break;
+				case 1:
+					obj_control.endurance --;
+					var stat = instance_create_depth(32, 75, -4, obj_stat);
+					stat.type = TokenType.ENDUREANCE;
+				break;
+				case 2:
+					obj_control.stamina --;
+					var stat = instance_create_depth(32, 95, -4, obj_stat);
+					stat.type = TokenType.STAMINA;
+				break;
+				case 3:
+					obj_control.wisdom --;
+					var stat = instance_create_depth(32, 115, -4, obj_stat);
+					stat.type = TokenType.WISDOM;
+				break;
+				case 4:
+					obj_control.inteligence --;
+					var stat = instance_create_depth(32, 135, -4, obj_stat);
+					stat.type = TokenType.INTELIGENCE;
+				break;
+			}
+			
+			show_activated_perk("reroll")
+		}
+	}
 } else {
 	repeat(3) {
 		var shiny = instance_create_depth(x, y, 1, obj_shiny);
@@ -41,7 +111,13 @@ if (selected) {
 		with(obj_perk) max_perk_pick = approach(max_perk_pick, 0, 1);
 		
 		selected = true;
+		if (is_perk_active("sushi")) {
+			obj_control. player_max_hp += 1;
+			show_activated_perk("sushi");
+		}
 		add_perk(perk.id);
+		
+		if (perk.id = "reroll") released = false;
 		if (perk.id = "tarotDeck") {
 			global.perk_state.tarotDeck.max_int = obj_control.inteligence;
 		}
@@ -69,7 +145,7 @@ if (selected) {
 //activated animation
 if (activated) {
 	activated = false;
-	audio_play_sound(sfx_perk_activated, 10, false, 1, 0, 1 + 0.05 * array_get_index(global.active_perks, perk.id));
+	audio_play_sound(sfx_perk_activated, 10, false, 1, 0, 1 + 0.04 * array_get_index(global.active_perks, perk.id));
 	
 	activate_x = -16;
 	activate_cd = activate_cd_max;

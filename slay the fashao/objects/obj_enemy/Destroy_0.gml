@@ -16,6 +16,14 @@ if (type = EnemyType.SPLIT_SCREEN) {
 	}
 }
 
+if (is_perk_active("perfection")) {
+	global.perk_state.perfection.active = false;
+}
+
+if (is_perk_active("baterry")) {
+	global.perk_state.baterry.conserved_stamina = 0;
+}
+
 if (is_perk_active("vampirism")) {
     obj_control.heal(1)
 		show_activated_perk("vampirism")

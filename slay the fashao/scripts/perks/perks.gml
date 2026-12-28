@@ -28,17 +28,17 @@ function default_perk_list() {
         "poisonFlask",          // ✅
         "ironPlate",            // ✅ untested
         "dreamcatcher",         // ✅ untested
-        "sushi",			    //K
+        "sushi",			    // ✅
         "adaptation",           // ✅ untested
-        "thorns",			    //K
-        "perfection",			//K
+        "thorns",			    // ✅
+        "perfection",			// ✅
         "voodooDoll",           // ✅ untested
         "target",			    //K
         "heavyWeight",          // ✅ untested
         "rest",                 // ✅ untested
-        "baterry",			    //K
-        "reroll",			    //K
-        "electrolytes",			//K
+        "baterry",			    // ✅
+        "reroll",			    // ✅
+        "electrolytes",			// ✅
         "bigBrain"              // ✅ untested
     ]
 }
@@ -55,6 +55,8 @@ function default_perk_state() {
     	"tarotDeck": { max_int: 0 },
         "pray": { count: 0 },
         "heavyWeight": { amount: 0 },
+		"perfection": { active: false },
+		"baterry": { conserved_stamina: 0 },
     }
 }
 
