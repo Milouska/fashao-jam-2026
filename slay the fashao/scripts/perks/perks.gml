@@ -26,6 +26,20 @@ function default_perk_list() {
         "displace",             // ✅
         "midas",                // ✅
         "poisonFlask",          // ✅
+        "ironPlate",
+        "dreamcatcher",
+        "sushi",
+        "adaptation",
+        "thorns",
+        "perfection",
+        "voodooDoll",
+        "target",
+        "heavyWeight",
+        "rest",
+        "baterry",
+        "reroll",
+        "electrolytes",
+        "bigBrain"
     ]
 }
 

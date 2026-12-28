@@ -56,7 +56,21 @@ global.en = {
     "perks.imbalance.name": "Imbalance - Multiplies a random stat by 2, halves a random stat",
     "perks.displace.name": "Displace - Swaps two random stats",
     "perks.midas.name": "Midas - Obtain all perks, lose all tokens",
-    "perks.poisonFlask.name": "Poison Flask - At the start of your turn, deal damage equal to the turn number."
+    "perks.poisonFlask.name": "Poison Flask - At the start of your turn, deal damage equal to the turn number.",
+    "perks.ironPlate.name": "Iron Plate - Gain 1 shield at the start of your turn",
+    "perks.dreamcatcher.name": "Dreamcatcher - Deals 1 damage for each activated perk during combat",
+    "perks.sushi.name": "Sushi - Gain 1 max HP whenever you obtain a perk",
+    "perks.adaptation.name": "Adaptation - Endurance tokens spawn only if enemy intends to attack",
+    "perks.thorns.name": "Thorns - Any unblocked damage is doubled and dealt back to the enemy",
+    "perks.perfection.name": "Perfection - Exactly blocking an enemy attack gives you 2 stamina next round",
+    "perks.voodooDoll.name": "Voodoo Doll - Converts unblocked damage into intelligence",
+    "perks.target.name": "Target - Marks a token, if sliced, deals 1 damage to the enemy",
+    "perks.heavyWeight.name": "Heavy Weight - Unblocked damage increases max HP without healing (max +10)",
+    "perks.rest.name": "Rest - Fountains now offer full heal",
+    "perks.baterry.name": "Baterry - Unspent stamina is conserved between turns",
+    "perks.reroll.name": "Reroll - Perks can be rerolled, but each reroll costs 1 random token",
+    "perks.electrolytes.name": "Electrolytes - Stamina is 15% more effective",
+    "perks.bigBrain.name": "Big Brain - Gain one extra intelligence when you level it up"
 }
 
 // NOTE: Whenever new translations are added, we must extract all unique 
