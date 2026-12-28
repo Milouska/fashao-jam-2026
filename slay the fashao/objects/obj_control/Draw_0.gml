@@ -2,7 +2,7 @@ draw_set_font(font_zh)
 font_add_enable_aa(false)
 
 var t_x = 88
-var t_y = 100
+var t_y = 80
 
 //turn text black when in endgame
 var t_col = c_white;
@@ -10,32 +10,66 @@ if (is_endgame) t_col = c_black;
 
 if (game_state == GameState.OVER) {
     var over_text = global.t("event.over.text")
-    draw_text(room_width / 2 -  string_width(over_text) / 2, y + 32, over_text)
+
+    draw_set_halign(fa_center);
+    draw_text(room_width / 2, y + 32, over_text)
     
     draw_set_halign(fa_right);
-    
     draw_text_colour(room_width / 2 - 120, t_y + 20, global.t("event.over.enemies"), c_gray, c_gray, c_gray, c_gray, 1)
     draw_text_colour(room_width / 2 - 120, t_y + 40, global.t("event.over.tokens"), c_gray, c_gray, c_gray, c_gray, 1)
     draw_text_colour(room_width / 2 - 120, t_y + 60, global.t("event.over.combo"), c_gray, c_gray, c_gray, c_gray, 1)
     draw_text_colour(room_width / 2 - 120, t_y + 80, global.t("event.over.rounds"), c_gray, c_gray, c_gray, c_gray, 1)
     draw_text_colour(room_width / 2 - 120, t_y + 100, global.t("event.over.damage"), c_gray, c_gray, c_gray, c_gray, 1)
     draw_text_colour(room_width / 2 - 120, t_y + 120, global.t("event.over.taken"), c_gray, c_gray, c_gray, c_gray, 1)
-    draw_text_colour(room_width / 2 - 120, t_y + 140, global.t("event.over.intelligence"), c_gray, c_gray, c_gray, c_gray, 1)
-	draw_text_colour(room_width / 2 - 120, t_y + 160, global.t("event.over.time"), c_gray, c_gray, c_gray, c_gray, 1)
-    draw_text_colour(room_width / 2 - 120, t_y + 180, global.t("event.over.final_boss"), c_gray, c_gray, c_gray, c_gray, 1)
+	draw_text_colour(room_width / 2 - 120, t_y + 140, global.t("event.over.time"), c_gray, c_gray, c_gray, c_gray, 1)
+    draw_text_colour(room_width / 2 - 120, t_y + 160, global.t("event.over.final_boss"), c_gray, c_gray, c_gray, c_gray, 1)
     
     draw_set_halign(fa_left);
-
     draw_text_colour(room_width / 2 + 150, t_y + 20, stats.enemies_killed, t_col, t_col, t_col, t_col, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 40, stats.tokens_sliced, t_col, t_col, t_col, t_col, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 60, stats.tokens_max_combo, t_col, t_col, t_col, t_col, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 80, game_rounds - 1, t_col, t_col, t_col, t_col, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 100, stats.damage_given, t_col, t_col, t_col, t_col, 1)
     draw_text_colour(room_width / 2 + 150, t_y + 120, stats.damage_taken, t_col, t_col, t_col, t_col, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 140, inteligence, t_col, t_col, t_col, t_col, 1)
-    draw_text_colour(room_width / 2 + 150, t_y + 160, string("{0}s", game_length_seconds), t_col, t_col, t_col, t_col, 1) 
-    draw_text_colour(room_width / 2 + 150, t_y + 180, stats.damage_final_boss, t_col, t_col, t_col, t_col, 1)
+    draw_text_colour(room_width / 2 + 150, t_y + 140, game_duration, t_col, t_col, t_col, t_col, 1) 
+    draw_text_colour(room_width / 2 + 150, t_y + 160, stats.damage_final_boss, t_col, t_col, t_col, t_col, 1)
     
+    draw_set_halign(fa_center);
+
+    var perk_width = 24
+    var perk_gap = 5
+    var start_x = room_width / 2 - perk_width * 2.5
+
+    for (var i = 0; i < array_length(token_pool); i++) {
+        var pool_x = start_x + (perk_width + perk_gap) * i
+        var name = get_token_name(token_pool[i])
+
+        draw_sprite_ext(
+            spr_token,
+            token_pool[i],
+            pool_x,
+            t_y + 220,
+            0.5,
+            0.5,
+            0, 
+            c_white,
+            1
+        )
+        
+        var color = struct_get(obj_control, string("{0}_col", name))
+
+        draw_text_color(
+            pool_x,
+            t_y + 240,
+            struct_get(obj_control, name),
+            color,
+            color,
+            color,
+            color,
+            1
+        )
+    }
+
     return
 }
 

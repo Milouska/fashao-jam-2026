@@ -38,10 +38,10 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - finalize: start with WALK always & reset values to default
 - finalize: all perks
 
-- thorn barrier gets smaller as it attacks
+- perk fix: crazyToad -> rework token randomization TEST
+- TODO: count how many heaven enemies were killed, if any, draw it in end screen
 
-- remove "intelligence" from death screen
-  - show all 5 tokens with a number below them, centered at the bottom of the death screen
+- thorn barrier gets smaller as it attacks
 
 - experiment
   - intelligence tokens spawn

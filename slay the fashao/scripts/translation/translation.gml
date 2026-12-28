@@ -9,7 +9,7 @@ global.en = {
     "event.over.text": "You died. Again.",
     "event.perk.text": "Choose a perk",
 
-    "event.over.enemies": "Kills",
+    "event.over.enemies": "Enemies slain",
     "event.over.damage": "Damage given",
     "event.over.taken": "Damage taken",
     "event.over.rounds": "Rooms",

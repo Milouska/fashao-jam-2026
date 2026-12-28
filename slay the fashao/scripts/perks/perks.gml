@@ -26,20 +26,20 @@ function default_perk_list() {
         "displace",             // ✅
         "midas",                // ✅
         "poisonFlask",          // ✅
-        "ironPlate",            // ✅ untested
-        "dreamcatcher",         // ✅ untested
+        "ironPlate",            // ✅
+        "dreamcatcher",         // ✅
         "sushi",			    // ✅
-        "adaptation",           // ✅ untested
+        "adaptation",           // ✅
         "thorns",			    // ✅
         "perfection",			// ✅
-        "voodooDoll",           // ✅ untested
+        "voodooDoll",           // ✅
         "target",			    //K
-        "heavyWeight",          // ✅ untested
-        "rest",                 // ✅ untested
+        "heavyWeight",          // ✅
+        "rest",                 // ✅
         "baterry",			    // ✅
         "reroll",			    // ✅
         "electrolytes",			// ✅
-        "bigBrain"              // ✅ untested
+        "bigBrain"              // ✅
     ]
 }
 
@@ -87,13 +87,7 @@ function add_perk(perk_id) {
             break
 
         case "imbalance":
-            var a_token_pool = array_shuffle([
-                TokenType.STRENGTH,
-                TokenType.ENDUREANCE,
-                TokenType.STAMINA,
-                TokenType.WISDOM,
-                TokenType.INTELIGENCE
-            ])
+            var a_token_pool = array_shuffle(obj_control.token_pool)
 
             var a_first_key = get_token_name(a_token_pool[0])
             var a_first_val = struct_get(obj_control, a_first_key)
@@ -133,13 +127,7 @@ function add_perk(perk_id) {
             break
 
         case "displace":
-            var b_token_pool = array_shuffle([
-                TokenType.STRENGTH,
-                TokenType.ENDUREANCE,
-                TokenType.STAMINA,
-                TokenType.WISDOM,
-                TokenType.INTELIGENCE
-            ])
+            var b_token_pool = array_shuffle(obj_control.token_pool)
 
             var b_first_key = get_token_name(b_token_pool[0])
             var b_first_val = struct_get(obj_control, b_first_key)
@@ -200,8 +188,6 @@ function add_perk(perk_id) {
 			stat.type = TokenType.INTELIGENCE;
 
             var list = variable_clone(global.perk_list)
-
-            log(list)
 
             for (var i = 0; i < array_length(list); i++) {
                 call_later(4 * i, time_source_units_frames, method({ i, list, x, y }, function() {

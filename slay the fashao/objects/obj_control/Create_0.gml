@@ -150,6 +150,14 @@ collided_first_type = -1
 collided_tokens = []
 turn_finished = false
 
+token_pool = [
+    TokenType.STRENGTH,
+    TokenType.ENDUREANCE,
+    TokenType.STAMINA,
+    TokenType.WISDOM,
+    TokenType.INTELIGENCE
+]
+
 // Should be called when player can start turn
 function start_player_turn() {
     turn_endurance = 0
@@ -170,49 +178,15 @@ function start_player_turn() {
     player_turn += 1
         
     if (is_perk_active("crazyToad")) {
-        var total_token_amount = irandom_range(1, min(game_rounds, 100))
-        
-        var token_pool = array_shuffle([
-            TokenType.STRENGTH,
-            TokenType.ENDUREANCE,
-            TokenType.STAMINA,
-            TokenType.WISDOM,
-            TokenType.INTELIGENCE
-        ])
-        
-        for (var i = 0; i < array_length(token_pool); i++) {
-            var token_type = token_pool[i]
-            var amount = irandom_range_log(0, total_token_amount, 2)
-            
-            total_token_amount -= max(0, amount)
-            
-            switch(token_type) {
-                case TokenType.STRENGTH: 
-                    strength = amount
-					var stat = instance_create_depth(32, 55, -4, obj_stat);
-					stat.type = TokenType.STRENGTH;
-                    break;
-                case TokenType.ENDUREANCE: 
-                    endurance = amount
-					var stat = instance_create_depth(32, 75, -4, obj_stat);
-					stat.type = TokenType.ENDUREANCE;
-                    break;
-                case TokenType.STAMINA: 
-                    stamina = amount
-					var stat = instance_create_depth(32, 95, -4, obj_stat);
-					stat.type = TokenType.STAMINA;
-                    break;
-                case TokenType.WISDOM: 
-                    wisdom = amount
-					var stat = instance_create_depth(32, 115, -4, obj_stat);
-					stat.type = TokenType.WISDOM;
-                    break;
-                case TokenType.INTELIGENCE: 
-                    inteligence = amount
-					var stat = instance_create_depth(32, 135, -4, obj_stat);
-					stat.type = TokenType.INTELIGENCE;
-                    break;
-            }   
+        repeat(irandom_range(1, min(game_rounds, 100))) {
+            var token_key = array_choose(token_pool)
+            var token_name = get_token_name(token_key)
+
+            var current = struct_get(obj_control, token_name)
+            struct_set(obj_control, token_name, current + 1)
+
+            var stat = instance_create_depth(32, 55 + 20 * array_get_index(token_pool, token_key), -4, obj_stat);
+			stat.type = token_key;
         }
 
         show_activated_perk("crazyToad")
@@ -734,7 +708,7 @@ death_color  = [0.8, 0.0, 0.1]; // rgb
 impact_timer = 0;   // in frames
 
 game_start_timestamp = current_time
-game_length_seconds = 0
+game_duration = 0
 
 function take_damage(dmg) {
     player_hp -= dmg
@@ -774,7 +748,16 @@ function take_damage(dmg) {
         }
         
         player_dead = true
-        game_length_seconds = (current_time - game_start_timestamp) / 1000
+
+        var seconds = (current_time - game_start_timestamp) / 1000
+        var total_minutes = floor(seconds / 60)
+        var total_seconds = floor(seconds % 60)
+
+        if (total_minutes > 0) {
+            game_duration = string("{0}min {1}s", total_minutes, total_seconds)
+        } else {
+            game_duration = string("{0}s", seconds)
+        }
         
         call_later(30, time_source_units_frames, method(self, function() {
             start_event(GameState.OVER)
