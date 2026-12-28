@@ -35,11 +35,21 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 #### TODO
 
 - finalize translations everywhere
-- finalize: start with WALK always
+- finalize: start with WALK always & reset values to default
+
 
 - thorn barrier gets smaller as it attacks
 
-- perk: (if we have 45+ perks we add this): you may rerroll perks once per chest
+- perk: iron plate: Start your turn with 1 shield
+- perk: If a perk activates during combat, deal 1 damage
+- perk: picking up a perk heals you
+- perk: after taking damage this combat, the next attack deals max 1 damage (once per combat)
+- perk: Prevents endurance tokens from spawning if the enemy doesnt attack?
+- perk: thorns: deal 2*unblocked_dmg back to the enemy
+- perk: if you perfectly block enemy attack, you get 2 stamina next round
+- perk: levelling up int gives +2 instead of +1
+- perk: Stamina is 20% more effective
+- perk: (if we have 45+ perks we add this): you may rerroll perks once per chest, but it costs 1 random stat
 
 - remove "intelligence" from death screen
   - show all 5 tokens with a number below them, centered at the bottom of the death screen

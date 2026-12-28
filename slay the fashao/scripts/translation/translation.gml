@@ -29,7 +29,7 @@ global.en = {
     "ui.intelligence": "Intelligence",
     "ui.health": "Health",
     "ui.inventory": "Inventory",
-    "ui.turn": "Turn {0}",
+    "ui.turn": "Room {0}",
 	"ui.fatigue": "Token fatigue {0}",
 
     "perks.twoToTwo.name": "2 to 2 - Gain 2 max HP, heal 2 HP after every fight, but your defense tokens are capped at 2.",
@@ -92,7 +92,7 @@ global.zh = {
     "ui.intelligence": "智力",
     "ui.health": "生命值",
     "ui.inventory": "背包",
-    "ui.turn": "第{0}回合",
+    "ui.turn": "房间{0}",
 	"ui.fatigue": "代币疲劳 {0}",
 
     "perks.twoToTwo.name": "",
