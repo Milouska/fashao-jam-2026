@@ -162,13 +162,15 @@ switch (enemy_state) {
 			}
             
             // Attack ended. We have to make sure player's turn starts again
-            call_later(0.4, time_source_units_seconds, method(self, function() {
-                obj_control.start_player_turn()
+			if (enemy_hp > 0) {
+	            call_later(0.4, time_source_units_seconds, method(self, function() {
+	                obj_control.start_player_turn()
 				
-				with(obj_shield) {
-					gone = true;
-				}
-            }))
+					with(obj_shield) {
+						gone = true;
+					}
+	            }))
+			}
 		}
 	break;
 	case EnemyState.DEATH:
@@ -183,7 +185,11 @@ switch (enemy_state) {
 }
 
 if (enemy_hp <= 0) and (enemy_state != EnemyState.DEATH) {
+	with(obj_token) {
+		instance_destroy();
+	}
 	enemy_state = EnemyState.DEATH;
+	enemy_shake = 24;
 }
 
 if (enemy_shake > 0) {

@@ -76,6 +76,9 @@ function add_perk(perk_id) {
         case "twoToTwo":
             obj_control.player_max_hp += 2
             obj_control.endurance = min(2, obj_control.endurance)
+			var stat = instance_create_depth(32, 75, -4, obj_stat);
+			stat.type = TokenType.ENDUREANCE;
+			
             break
         
         case "potionOfHealth":
@@ -99,6 +102,33 @@ function add_perk(perk_id) {
             var a_second_key = get_token_name(a_token_pool[1])
             var a_second_val = struct_get(obj_control, a_second_key)
             struct_set(obj_control, a_second_key, round(a_second_val / 2))
+			
+			var index = 0;
+			repeat(2) {
+				switch(a_token_pool[index]) {
+					case 0:
+						var stat = instance_create_depth(32, 55, -4, obj_stat);
+						stat.type = TokenType.STRENGTH;
+					break;
+					case 1:
+						var stat = instance_create_depth(32, 75, -4, obj_stat);
+						stat.type = TokenType.ENDUREANCE;
+					break;
+					case 2:
+						var stat = instance_create_depth(32, 95, -4, obj_stat);
+						stat.type = TokenType.STAMINA;
+					break;
+					case 3:
+						var stat = instance_create_depth(32, 115, -4, obj_stat);
+						stat.type = TokenType.WISDOM;
+					break;
+					case 4:
+						var stat = instance_create_depth(32, 135, -4, obj_stat);
+						stat.type = TokenType.INTELIGENCE;
+					break;
+					}
+				index ++;
+			}
 
             break
 
@@ -119,6 +149,33 @@ function add_perk(perk_id) {
 
             struct_set(obj_control, b_first_key, b_second_val)
             struct_set(obj_control, b_second_key, b_first_val)
+			
+			var index = 0;
+			repeat(2) {
+				switch(b_token_pool[index]) {
+					case 0:
+						var stat = instance_create_depth(32, 55, -4, obj_stat);
+						stat.type = TokenType.STRENGTH;
+					break;
+					case 1:
+						var stat = instance_create_depth(32, 75, -4, obj_stat);
+						stat.type = TokenType.ENDUREANCE;
+					break;
+					case 2:
+						var stat = instance_create_depth(32, 95, -4, obj_stat);
+						stat.type = TokenType.STAMINA;
+					break;
+					case 3:
+						var stat = instance_create_depth(32, 115, -4, obj_stat);
+						stat.type = TokenType.WISDOM;
+					break;
+					case 4:
+						var stat = instance_create_depth(32, 135, -4, obj_stat);
+						stat.type = TokenType.INTELIGENCE;
+					break;
+					}
+				index ++;
+			}
 
             break
 
@@ -130,6 +187,17 @@ function add_perk(perk_id) {
                 wisdom = 0
                 inteligence = 0
             }
+			
+			var stat = instance_create_depth(32, 55, -4, obj_stat);
+			stat.type = TokenType.STRENGTH;
+			var stat = instance_create_depth(32, 75, -4, obj_stat);
+			stat.type = TokenType.ENDUREANCE;
+			var stat = instance_create_depth(32, 95, -4, obj_stat);
+			stat.type = TokenType.STAMINA;
+			var stat = instance_create_depth(32, 115, -4, obj_stat);
+			stat.type = TokenType.WISDOM;
+			var stat = instance_create_depth(32, 135, -4, obj_stat);
+			stat.type = TokenType.INTELIGENCE;
 
             var list = variable_clone(global.perk_list)
 

@@ -29,7 +29,7 @@ if (mouse_check_button_pressed(mb_left) && !turn_finished) {
         }
     }
     
-    stamina_cd = stamina * stamina_inc;
+    stamina_cd = stamina * stamina_inc + 5;
 	
 	if (is_perk_active("perfection") and global.perk_state.perfection.active = true) {
 		stamina_cd += 2 * stamina_inc;

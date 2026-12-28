@@ -160,6 +160,12 @@ function start_player_turn() {
         obj_enemy.enemy_shake = 32
         show_activated_perk("poisonFlask")
     }
+	
+	var enemy_dead = false;
+	with(obj_enemy) {
+		if (enemy_hp <= 0) enemy_dead = true;
+	}
+	if (enemy_dead) return;
 
     player_turn += 1
         
@@ -562,11 +568,6 @@ function end_player_turn() {
         endurance += turn_endurance
         stamina += turn_stamina
         inteligence += turn_intelligence
-
-        if (is_perk_active("bigBrain")) {
-            inteligence += 1
-            show_activated_perk("bigBrain")
-        }
 		
 		if (turn_strength) {
 			var stat = instance_create_depth(32, 55, -4, obj_stat);
@@ -585,6 +586,10 @@ function end_player_turn() {
 			stat.type = TokenType.WISDOM;
 		}
 		if (turn_intelligence) {
+			if (is_perk_active("bigBrain")) {
+	            inteligence += 1
+	            show_activated_perk("bigBrain")
+	        }
 			var stat = instance_create_depth(32, 135, -4, obj_stat);
 			stat.type = TokenType.INTELIGENCE;
 		}
