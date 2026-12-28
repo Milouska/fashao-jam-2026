@@ -28,17 +28,17 @@ function default_perk_list() {
         "poisonFlask",          // ✅
         "ironPlate",
         "dreamcatcher",
-        "sushi",
+        "sushi",			    //K
         "adaptation",
-        "thorns",
-        "perfection",
+        "thorns",			    //K
+        "perfection",			//K
         "voodooDoll",
-        "target",
+        "target",			    //K
         "heavyWeight",
         "rest",
-        "baterry",
-        "reroll",
-        "electrolytes",
+        "baterry",			    //K
+        "reroll",			    //K
+        "electrolytes",			//K
         "bigBrain"
     ]
 }
