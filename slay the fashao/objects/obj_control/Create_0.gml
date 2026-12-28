@@ -58,8 +58,8 @@ function play_draw_end(pitch = 8) {
     
     if (!audio_is_playing(sfx_draw_end)) and (audio_is_playing(sfx_draw_sustain)){
         var draw_end = audio_play_sound(sfx_draw_end, 1, false);
-		audio_sound_gain(draw_end, 0.3, 0);
-		audio_sound_pitch(draw_end, 0.8);
+		if (audio_is_playing(draw_end)) audio_sound_gain(draw_end, 0.3, 0);
+		if (audio_is_playing(draw_end)) audio_sound_pitch(draw_end, 0.8);
     }
     audio_stop_sound(sfx_draw_sustain)
 }
@@ -160,13 +160,14 @@ token_pool = [
 
 // Should be called when player can start turn
 function start_player_turn() {
+	collided_tokens = []
     turn_endurance = 0
     turn_finished = false
 
     if (is_perk_active("poisonFlask") && player_turn > 0 && instance_exists(obj_enemy)) {
         obj_enemy.enemy_hp -= player_turn
         obj_enemy.enemy_shake = 32
-        show_activated_perk("poisonFlask")
+        show_activated_perk("poisonFlask", true)
     }
 	
 	var enemy_dead = false;
@@ -201,6 +202,13 @@ function start_player_turn() {
 	}
     repeat(strength) { spawn_token(TokenType.STRENGTH) }
     repeat(wisdom) { spawn_token(TokenType.WISDOM) }
+	
+	if (is_perk_active("target")) {
+		call_later(10, time_source_units_frames, method(self, function() {
+			var nearest = instance_nearest(room_width / 2 + random_range(-10,10), room_height / 2 + random_range(-10,10), obj_token)
+			with(nearest) target = true;
+		}));
+	}
 	
 	if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = true) and (game_state = GameState.COMBAT) {
 		global.perk_state.pandorasBox.first_combat = false;
@@ -670,7 +678,7 @@ function end_player_turn() {
 		shield.row = row;
 		shield_count++;
         
-        call_later(8 * shield_count, time_source_units_frames, function() {
+        call_later(5 * shield_count + row * 4, time_source_units_frames, function() {
             audio_play_sound(sfx_shield, 1, false, 1, 0, 0.5)
         })
 	}

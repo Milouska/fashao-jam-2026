@@ -29,6 +29,11 @@ deactivated = false;
 //bubble melody note
 note = -1; //1,2,3
 
+//target perk interaction
+target = false;
+target_scale = 0;
+target_alpha = 0;
+
 //lamp
 light_radius = 0;
 lamp_start = 30;

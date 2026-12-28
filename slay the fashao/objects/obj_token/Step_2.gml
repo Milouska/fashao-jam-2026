@@ -39,10 +39,22 @@ if (type == TokenType.WISDOM) and (selected == false or (is_perk_active("twoRing
 					wisdom_prev_dir = dir;
 					wisdom_dir_total = 0;
 					show_activated_perk("twoRings", true)
+					if (target = true) and is_perk_active("target") {
+						with(obj_enemy) enemy_hp -= 1;
+						target = false;
+						target_scale = 2;
+						show_activated_perk("target", true)
+					}
 				} else {
 					value = 2;
 				}
 			} else {
+				if (target = true) and is_perk_active("target") {
+					with(obj_enemy) enemy_hp -= 1;
+					target = false;
+					target_scale = 2;
+					show_activated_perk("target", true)
+				}
 				selected = true;
 			}
 		} else {

@@ -64,3 +64,11 @@ if (type = TokenType.BUBBLE_TOKEN) {
 
 token_jump_a = approach(token_jump_a, 0, 0.3);
 token_jump_y = abs(sin(token_jump_a)) * 16;
+
+if (target) {
+	target_scale = approach(target_scale, 1, 0.05);
+	target_alpha = approach(target_alpha, 0.8, 0.08);
+} else {
+	target_scale = approach(target_scale, 2, 0.05);
+	target_alpha = approach(target_alpha, 0, 0.08);
+}

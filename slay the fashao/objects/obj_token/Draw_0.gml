@@ -43,4 +43,7 @@ if (type = TokenType.LAMP_PERK) {
 	draw_set_alpha(1);
 }
 
+draw_sprite_ext(spr_perk, 32, x, y, target_scale, target_scale, target_alpha * 90, c_white, target_alpha);
+
+
 //draw_text(x,y+ 24, type);

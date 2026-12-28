@@ -236,6 +236,13 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
         array_push(collided_tokens, collidee.id)
         collidee.selected = true
         collidee.play_token_hit()
+		
+		if (collidee.target = true) and is_perk_active("target") {
+			with(obj_enemy) enemy_hp -= 1;
+			collidee.target = false;
+			collidee.target_scale = 2;
+			show_activated_perk("target", true)
+		}
         
         // WHile walking, we skip the check
         if (game_state != GameState.COMBAT) {
