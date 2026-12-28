@@ -38,10 +38,7 @@ if (type == TokenType.WISDOM) and (selected == false or (is_perk_active("twoRing
 					selected = true;
 					wisdom_prev_dir = dir;
 					wisdom_dir_total = 0;
-					if (is_perk_active("dreamcatcher")) {
-						with(obj_enemy) enemy_hp -= 1;
-					}
-					show_activated_perk("twoRings")
+					show_activated_perk("twoRings", true)
 				} else {
 					value = 2;
 				}

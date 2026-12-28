@@ -186,7 +186,7 @@ function get_random_perk() {
     }
 }
 
-function show_activated_perk(perk_id) {
+function show_activated_perk(perk_id, dream = false) {
     if (is_undefined(perk_id) || !array_contains(global.active_perks, perk_id)) {
         log("Attempted to activate invalid perk")
     }
@@ -195,11 +195,17 @@ function show_activated_perk(perk_id) {
         if (perk_id == perk.id) {
             activated = true;
         }
+		
+		if (perk.id = "dreamcatcher" and dream) {
+			activated = true;
+		}
     }
 
-    if (is_perk_active("dreamcatcher") && obj_control.game_state == GameState.COMBAT) {
-        obj_enemy.enemy_hp -= 1
-        obj_enemy.enemy_shake = 32
+    if (is_perk_active("dreamcatcher") && obj_control.game_state == GameState.COMBAT) and dream {
+		with(obj_enemy) {
+	        enemy_hp -= 1;
+	        enemy_shake = 32;
+		}
     }
 }
 

@@ -214,27 +214,23 @@ function start_player_turn() {
     
     if (is_perk_active("adaptation") && obj_enemy.enemy_attacks[obj_enemy.turn_count] > 0) or (!is_perk_active("adaptation")) {
         repeat(endurance) { spawn_token(TokenType.ENDUREANCE) }
-
-        if (is_perk_active("adaptation")) {
+    } else {
+		if (is_perk_active("adaptation")) {
             show_activated_perk("adaptation")
         }
-    }
+	}
     repeat(strength) { spawn_token(TokenType.STRENGTH) }
     repeat(wisdom) { spawn_token(TokenType.WISDOM) }
 	
 	if (is_perk_active("pandorasBox")) and (global.perk_state.pandorasBox.first_combat = true) and (game_state = GameState.COMBAT) {
 		global.perk_state.pandorasBox.first_combat = false;
 		repeat(3) spawn_token(choose(TokenType.STRENGTH, TokenType.ENDUREANCE, TokenType.WISDOM))
-		if (is_perk_active("dreamcatcher")) {
-			with(obj_enemy) enemy_hp -= 1;
-			show_activated_perk("dreamcatcher")
-		}
-        show_activated_perk("pandorasBox")
+        show_activated_perk("pandorasBox", true)
 	}
 	
 	if (is_perk_active("lamp")) {
 		spawn_token(TokenType.LAMP_PERK);
-        show_activated_perk("lamp")
+        show_activated_perk("lamp", true)
 	}
 	
 	with(obj_enemy) {
@@ -678,7 +674,7 @@ function end_player_turn() {
 
     if (is_perk_active("ironPlate")) {
         turn_endurance += 1
-        show_activated_perk("ironPlate")
+        show_activated_perk("ironPlate", true)
     }
 
     if (!instance_exists(enemy)) {
@@ -740,32 +736,20 @@ function take_damage(dmg) {
 	
     // when player enters 1 HP it activates sac dagger
 	if (is_perk_active("sacDagger")) and (player_hp = 1) {
-		if (is_perk_active("dreamcatcher")) {
-			with(obj_enemy) enemy_hp -= 1;
-			show_activated_perk("dreamcatcher")
-		}
-		show_activated_perk("sacDagger")
+		show_activated_perk("sacDagger", true)
 	}
 
     if (is_perk_active("voodooDoll")) {
         inteligence += dmg
-		if (is_perk_active("dreamcatcher")) {
-			with(obj_enemy) enemy_hp -= 1;
-			show_activated_perk("dreamcatcher")
-		}
 		var stat = instance_create_depth(32, 135, -4, obj_stat);
 		stat.type = TokenType.INTELIGENCE;
-        show_activated_perk("voodooDoll")
+        show_activated_perk("voodooDoll", true)
     }
 
     if (is_perk_active("heavyWeight") && global.perk_state.heavyWeight.amount < 6) {
-		if (is_perk_active("dreamcatcher")) {
-			with(obj_enemy) enemy_hp -= 1;
-			show_activated_perk("dreamcatcher")
-		}
 		global.perk_state.heavyWeight.amount ++;
         player_max_hp += 1;
-        show_activated_perk("heavyWeight")
+        show_activated_perk("heavyWeight", true)
     }
 	
 	var iteration = dmg;

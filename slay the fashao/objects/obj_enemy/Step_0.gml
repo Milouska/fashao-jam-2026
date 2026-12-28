@@ -73,21 +73,13 @@ switch (enemy_state) {
 					
 					if (is_perk_active("thorns")) {
 						enemy_hp -= damage * 2;
-						if (is_perk_active("dreamcatcher")) {
-							enemy_hp -= 1;
-							show_activated_perk("dreamcatcher");
-						}
-						show_activated_perk("thorns");
+						show_activated_perk("thorns", true);
 					}
 				}
 				
 				if (damage = 0) and (is_perk_active("perfection")) {
-					if (is_perk_active("dreamcatcher")) {
-						enemy_hp -= 1;
-						show_activated_perk("dreamcatcher");
-					}
 					global.perk_state.perfection.active = true;
-					show_activated_perk("perfection");
+					show_activated_perk("perfection", true);
 				}
 				
 				damage = max(0, damage);
@@ -188,6 +180,10 @@ switch (enemy_state) {
 			}
 		}
 	break;
+}
+
+if (enemy_hp <= 0) and (enemy_state != EnemyState.DEATH) {
+	enemy_state = EnemyState.DEATH;
 }
 
 if (enemy_shake > 0) {
