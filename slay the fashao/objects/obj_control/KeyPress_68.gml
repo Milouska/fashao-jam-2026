@@ -1,0 +1,1 @@
+take_damage(player_max_hp)

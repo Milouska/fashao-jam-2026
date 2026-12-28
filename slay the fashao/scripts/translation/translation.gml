@@ -12,7 +12,7 @@ global.en = {
     "event.over.enemies": "Kills",
     "event.over.damage": "Damage given",
     "event.over.taken": "Damage taken",
-    "event.over.rounds": "Rounds",
+    "event.over.rounds": "Rooms",
     "event.over.tokens": "Tokens sliced",
     "event.over.intelligence": "Intelligence",
     "event.over.intelligence.high": "brilliant",
