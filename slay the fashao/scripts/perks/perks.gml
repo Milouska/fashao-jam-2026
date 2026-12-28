@@ -200,7 +200,6 @@ function show_activated_perk(perk_id) {
     if (is_perk_active("dreamcatcher") && obj_control.game_state == GameState.COMBAT) {
         obj_enemy.enemy_hp -= 1
         obj_enemy.enemy_shake = 32
-        show_activated_perk("dreamcatcher")
     }
 }
 
