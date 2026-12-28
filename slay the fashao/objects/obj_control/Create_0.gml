@@ -179,6 +179,12 @@ function start_player_turn() {
     player_turn += 1
         
     if (is_perk_active("crazyToad")) {
+        obj_control.strength = 0
+        obj_control.endurance = 0
+        obj_control.stamina = 0
+        obj_control.wisdom = 0
+        obj_control.inteligence = 0
+
         repeat(irandom_range(1, min(game_rounds, 100))) {
             var token_key = array_choose(token_pool)
             var token_name = get_token_name(token_key)
