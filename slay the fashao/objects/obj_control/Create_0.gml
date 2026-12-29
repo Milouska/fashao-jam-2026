@@ -1,14 +1,13 @@
 depth = -1
-
 randomize()
 
 defaults = {
     HP: 6, 
-    STRENGHT: 1, //1
-    ENDURANCE: 1, //1
-    STAMINA: 5, //5
-    WISDOM: 0, //0
-    INTELLIGENCE: 4, //4
+    STRENGHT: 1,
+    ENDURANCE: 1, 
+    STAMINA: 5, 
+    WISDOM: 0, 
+    INTELLIGENCE: 4, 
 }
 
 stats = {
@@ -21,8 +20,12 @@ stats = {
     enemies_killed_heaven: 0,
 }
 
-swipe_started = false;
+// After players beat final boss, we unlock the choice at the beginning of the game
+ini_open("data.ini")
+has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 0)
+ini_close()
 
+swipe_started = false;
 is_endgame = false;
 
 // Global shader setup
@@ -55,8 +58,6 @@ function increase_heaven_volume(new_volume) {
 token_select_pitch = 0.9;
 
 function play_draw_end(pitch = 8) {
-    log("HELLOOO")
-    
     if (!audio_is_playing(sfx_draw_end)) and (audio_is_playing(sfx_draw_sustain)){
         var draw_end = audio_play_sound(sfx_draw_end, 1, false);
 		if (audio_is_playing(draw_end)) audio_sound_gain(draw_end, 0.3, 0);
@@ -800,6 +801,8 @@ enum GameState {
     OVER,
     // Choose between 3 random perks
     PERK,
+    // Start of the game, contains random starting hands (and 1 default aka PURE)
+    START
 }
 
 balance_turn = 0
@@ -873,7 +876,6 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].clouds = 13
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 7
                         global.enemy_attacks[EnemyType.NIGHTMARE].hp = 16
-                        global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [3, 2, 3, 0]
 
                         global.enemy_pool = [
                             EnemyType.BABY,
@@ -888,7 +890,16 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 24
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+                        global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [3, 2, 3, 0]
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 21
 						global.enemy_attacks[EnemyType.FISH].bubbles = 3
+						global.enemy_attacks[EnemyType.FISH].hp = 16
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 19
+                        global.enemy_attacks[EnemyType.FIRELORD].hp = 22
+                        global.enemy_attacks[EnemyType.FIRELORD].attacks = [4, 2, 0]
+                        global.enemy_attacks[EnemyType.THORNS].attacks = [3, 0, 3, 3, 0]
+                        global.enemy_attacks[EnemyType.THORNS].hp = 18
+
                         global.enemy_pool = [
                             EnemyType.BABY,
 							EnemyType.FISH,
@@ -906,8 +917,17 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 32
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 27
+						global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [0, 0, 9]
 						global.enemy_attacks[EnemyType.FISH].bubbles = 4
+						global.enemy_attacks[EnemyType.FISH].hp = 22
 						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 9
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 24
+                        global.enemy_attacks[EnemyType.FIRELORD].hp = 25
+                        global.enemy_attacks[EnemyType.FIRELORD].attacks = [8, 4, 0]
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].attacks = [6, 10, 0, 2]
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 38
+
                         global.enemy_pool = [
 							EnemyType.FISH,
                             EnemyType.FIRELORD,
@@ -1016,8 +1036,30 @@ function start_event(state_type, options = { is_crossroads: false }) {
 			spawn_token(TokenType.EVENT_KEY, random(360), 0, random_range(2,4), random(360));
 			
             break
+
+        case GameState.START:
+            log("=== STARTING HAND ===")
+
+            var start_options = array_shuffle([
+                "perk",
+                "strong",
+                "deal", 
+                "anger", 
+                "timeout",
+            ])
+
+            for (var i = 0; i < 3; i++) {
+                call_later(10 * i, time_source_units_frames, method({ i, start_options }, function() {
+                    instance_create_depth(room_width / 2, 200 + i * 40, 1, obj_start_item, {
+                        type: i == 2 
+                            ? "default"
+                            : start_options[i]
+                    })
+                }))
+            }
+        break
         
-         case GameState.OVER:
+        case GameState.OVER:
             log("=== GAME OVER ===")
             with(obj_token) { instance_destroy() }
             with(obj_enemy) { 
@@ -1027,9 +1069,9 @@ function start_event(state_type, options = { is_crossroads: false }) {
             audio_play_sound(sfx_death, 1, false, 1)
             spawn_token(TokenType.BASIC_RESTART, 0, 20)
             spawn_token(TokenType.BASIC_QUIT, 180, 20)            
-            spawn_token(TokenType.BASIC_SCREENSHOT, 270, 20)
+            spawn_token(TokenType.BASIC_SCREENSHOT, 270, 5)
                 
-            break
+        break
         
         default:
             log("=== UNKNOWN EVENT ===")
@@ -1058,4 +1100,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.WALK)
+start_event(has_beat_final_boss ? GameState.START : GameState.WALK)

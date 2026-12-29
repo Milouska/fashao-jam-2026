@@ -50,6 +50,7 @@
     {"id":{"name":"obj_shield","path":"objects/obj_shield/obj_shield.yy",},},
     {"id":{"name":"obj_shiny","path":"objects/obj_shiny/obj_shiny.yy",},},
     {"id":{"name":"obj_slash","path":"objects/obj_slash/obj_slash.yy",},},
+    {"id":{"name":"obj_start_item","path":"objects/obj_start_item/obj_start_item.yy",},},
     {"id":{"name":"obj_stat","path":"objects/obj_stat/obj_stat.yy",},},
     {"id":{"name":"obj_token_flash","path":"objects/obj_token_flash/obj_token_flash.yy",},},
     {"id":{"name":"obj_token_quickflash","path":"objects/obj_token_quickflash/obj_token_quickflash.yy",},},

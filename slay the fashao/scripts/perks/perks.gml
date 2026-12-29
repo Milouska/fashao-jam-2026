@@ -67,6 +67,8 @@ function add_perk(perk_id) {
         log("PERK IS ALREADY IN USE")
         return
     }
+
+    log(string("Added perk {0}", perk_id))
     
     array_push(global.active_perks, perk_id)
     array_delete(global.perk_list, array_get_index(global.perk_list, perk_id), 1)

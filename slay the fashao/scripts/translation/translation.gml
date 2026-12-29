@@ -8,6 +8,7 @@ global.en = {
     "event.fork.text": "It appears the tube splits into two.",
     "event.over.text": "You died. Again.",
     "event.perk.text": "Choose a perk",
+    "event.start.text": "Pick a starting hand",
 
     "event.over.enemies": "Enemies slain",
     "event.over.damage": "Damage given",
@@ -22,6 +23,14 @@ global.en = {
     "event.over.combo": "Token combo",
     "event.over.final_boss": "Final boss damage",
     "event.over.heaven": "Holy victims",
+
+    "starting.default": "Start game without any alterations",
+    "starting.perk": "Start with 1 random perk",
+    "starting.strong": "Start with 1 extra strength and endurance",
+    "starting.smart": "Start with 2 extra intelligence",
+    "starting.deal": "Gain 2 random perks, but 0 intelligence",
+    "starting.anger": "Start with 3 extra strength, but 0 endurance",
+    "starting.timeout": "Start with 3 extra concentration, but 0 intelligence",
 
     "ui.stats": "STATS",
     "ui.strength": "Strength",
@@ -87,6 +96,7 @@ global.zh = {
     "event.fork.text": "前方的道路似乎分成了两条。",
     "event.over.text": "你死了。又一次。",
     "event.perk.text": "选择一项福利",
+    "event.start.text": "",
 
     "event.over.enemies": "击杀数",
     "event.over.damage": "造成伤害",
@@ -101,6 +111,14 @@ global.zh = {
     "event.over.combo": "代币组合",
     "event.over.final_boss": "最终Boss伤害",
     "event.over.heaven": "",
+
+    "starting.default": "",
+    "starting.perk": "",
+    "starting.strong": "",
+    "starting.smart": "",
+    "starting.deal": "",
+    "starting.anger": "",
+    "starting.timeout": "",
 
     "ui.stats": "属性",
     "ui.strength": "力量",

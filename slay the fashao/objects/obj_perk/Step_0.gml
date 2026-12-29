@@ -143,7 +143,7 @@ if (selected) {
 }
 
 //activated animation
-if (activated) {
+if (activated && obj_control.game_state != GameState.OVER) {
 	activated = false;
 	audio_play_sound(sfx_perk_activated, 10, false, 1, 0, 1 + 0.04 * array_get_index(global.active_perks, perk.id));
 	

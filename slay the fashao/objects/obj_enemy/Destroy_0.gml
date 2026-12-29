@@ -31,6 +31,11 @@ if (is_perk_active("vampirism")) {
 
 if (is_final_bossfight) {
     obj_control.is_endgame = true
+		obj_control.has_beat_final_boss = true
+
+		ini_open("data.ini")
+		ini_write_real("stats", "has_beat_final_boss", 1)
+		ini_close()
 }
 
 if (obj_control.is_endgame) {
