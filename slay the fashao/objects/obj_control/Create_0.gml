@@ -887,7 +887,16 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 24
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 21
 						global.enemy_attacks[EnemyType.FISH].bubbles = 3
+						global.enemy_attacks[EnemyType.FISH].hp = 16
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 19
+                        global.enemy_attacks[EnemyType.FIRELORD].hp = 22
+                        global.enemy_attacks[EnemyType.FIRELORD].attacks = [4, 2, 0]
+                        global.enemy_attacks[EnemyType.THORNS].attacks = [3, 0, 3, 3, 0]
+                        global.enemy_attacks[EnemyType.THORNS].hp = 18
+
+
                         global.enemy_pool = [
                             EnemyType.BABY,
 							EnemyType.FISH,
@@ -905,8 +914,17 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 32
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 27
+						global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [0, 0, 9]
 						global.enemy_attacks[EnemyType.FISH].bubbles = 4
+						global.enemy_attacks[EnemyType.FISH].hp = 22
 						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 9
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 24
+                        global.enemy_attacks[EnemyType.FIRELORD].hp = 25
+                        global.enemy_attacks[EnemyType.FIRELORD].attacks = [8, 4, 0]
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].attacks = [6, 10, 0, 2]
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 38
+
                         global.enemy_pool = [
 							EnemyType.FISH,
                             EnemyType.FIRELORD,
