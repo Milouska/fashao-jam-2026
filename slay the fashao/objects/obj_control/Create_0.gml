@@ -22,7 +22,7 @@ stats = {
 
 // After players beat final boss, we unlock the choice at the beginning of the game
 ini_open("data.ini")
-has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 1)
+has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 0)
 ini_close()
 
 swipe_started = false;
