@@ -1,5 +1,4 @@
 depth = -1
-
 randomize()
 
 defaults = {
@@ -20,6 +19,11 @@ stats = {
     damage_final_boss: 0,
     enemies_killed_heaven: 0,
 }
+
+// After players beat final boss, we unlock the choice at the beginning of the game
+ini_open("data.ini")
+has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 0)
+ini_close()
 
 swipe_started = false;
 is_endgame = false;
@@ -872,7 +876,6 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].clouds = 13
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 7
                         global.enemy_attacks[EnemyType.NIGHTMARE].hp = 16
-                        global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [3, 2, 3, 0]
 
                         global.enemy_pool = [
                             EnemyType.BABY,
@@ -887,6 +890,7 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 24
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+                        global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [3, 2, 3, 0]
 						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 21
 						global.enemy_attacks[EnemyType.FISH].bubbles = 3
 						global.enemy_attacks[EnemyType.FISH].hp = 16
@@ -895,7 +899,6 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.FIRELORD].attacks = [4, 2, 0]
                         global.enemy_attacks[EnemyType.THORNS].attacks = [3, 0, 3, 3, 0]
                         global.enemy_attacks[EnemyType.THORNS].hp = 18
-
 
                         global.enemy_pool = [
                             EnemyType.BABY,
@@ -1098,4 +1101,7 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.START)
+start_event(has_beat_final_boss 
+    ? GameState.START 
+    : GameState.WALK
+)

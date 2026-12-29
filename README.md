@@ -52,9 +52,16 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
   - start with 10 concentration, but 0 int
   - start normally XD (highest chance)
 
+  - unlocks after beating the final boss
+
 #### TODO
 
 - finalize translations everywhere
 - finalize: start with WALK always & reset values to default
 - finalize: all perks
-- thorn barrier gets smaller as it attacks
+
+- thorn barrier starts very small and gets bigger, splitting the playground in half
+
+- combos: after 6 perks, show combo +n text for a moment next to sliced token
+- perk: 10 of the same sliced tokens in a row does something
+- perk: you can slice one more of the opposite token than before
