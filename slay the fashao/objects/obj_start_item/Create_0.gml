@@ -1,7 +1,4 @@
-// TODO: fade in animation (opacity + 10px from top)
-// TODO: fade out animation (opacity + 10px down)
-// TODO: hover 
-// TODO: selection && apply
+// TODO: fade out animation (opacity + 10px down). The items except this one should disappear first while this one gets bigger and fades away and then the game begins
 
 start_x = x
 start_y = y
@@ -75,3 +72,4 @@ function select_start(option_id) {
       obj_control.start_event(GameState.WALK)
   })
 }
+

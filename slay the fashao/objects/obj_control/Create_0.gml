@@ -22,7 +22,7 @@ stats = {
 
 // After players beat final boss, we unlock the choice at the beginning of the game
 ini_open("data.ini")
-has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 0)
+has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 1)
 ini_close()
 
 swipe_started = false;
@@ -1039,21 +1039,20 @@ function start_event(state_type, options = { is_crossroads: false }) {
 
         case GameState.START:
             log("=== STARTING HAND ===")
-            // Pick 2 random starting hands + default
+
             var start_options = array_shuffle([
-                { id: "perk", text: "Start with 1 random perk" },
-                { id: "strong", text: "Start with 1 extra strength and endurance" },
-                { id: "smart", text: "Start with 2 extra intelligence" },
-                { id: "deal", text: "Gain 2 random perks, but 0 intelligence" },
-                { id: "anger", text: "Start with 3 extra strength, but 0 endurance" },
-                { id: "timeout", text: "Start with 3 extra concentration, but 0 intelligence" },
+                "perk",
+                "strong",
+                "deal", 
+                "anger", 
+                "timeout",
             ])
 
             for (var i = 0; i < 3; i++) {
                 call_later(10 * i, time_source_units_frames, method({ i, start_options }, function() {
                     instance_create_depth(room_width / 2, 200 + i * 40, 1, obj_start_item, {
                         type: i == 2 
-                            ? { id: "default", text: "Start game without any alterations" }
+                            ? "default"
                             : start_options[i]
                     })
                 }))
@@ -1070,7 +1069,7 @@ function start_event(state_type, options = { is_crossroads: false }) {
             audio_play_sound(sfx_death, 1, false, 1)
             spawn_token(TokenType.BASIC_RESTART, 0, 20)
             spawn_token(TokenType.BASIC_QUIT, 180, 20)            
-            spawn_token(TokenType .BASIC_SCREENSHOT, 270, 5)
+            spawn_token(TokenType.BASIC_SCREENSHOT, 270, 5)
                 
         break
         
@@ -1101,7 +1100,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(has_beat_final_boss 
-    ? GameState.START 
-    : GameState.WALK
-)
+start_event(has_beat_final_boss ? GameState.START : GameState.WALK)

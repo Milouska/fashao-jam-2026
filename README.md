@@ -43,17 +43,6 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
   - enemies now have two types of attacks, normal and fireball (magic)
   - deals 1 dmg to int tokens, 2 damage to shields
 
-**Starting hands**
-  - start with a perk
-  - start with one extra strength
-  - start with 6 int
-  - start with two perks, but with 0 int
-  - start with three extra strength, but no endurance
-  - start with 10 concentration, but 0 int
-  - start normally XD (highest chance)
-
-  - unlocks after beating the final boss
-
 #### TODO
 
 - finalize translations everywhere

@@ -24,6 +24,14 @@ global.en = {
     "event.over.final_boss": "Final boss damage",
     "event.over.heaven": "Holy victims",
 
+    "starting.default": "Start game without any alterations",
+    "starting.perk": "Start with 1 random perk",
+    "starting.strong": "Start with 1 extra strength and endurance",
+    "starting.smart": "Start with 2 extra intelligence",
+    "starting.deal": "Gain 2 random perks, but 0 intelligence",
+    "starting.anger": "Start with 3 extra strength, but 0 endurance",
+    "starting.timeout": "Start with 3 extra concentration, but 0 intelligence",
+
     "ui.stats": "STATS",
     "ui.strength": "Strength",
     "ui.endurance": "Endurance",
@@ -103,6 +111,14 @@ global.zh = {
     "event.over.combo": "代币组合",
     "event.over.final_boss": "最终Boss伤害",
     "event.over.heaven": "",
+
+    "starting.default": "",
+    "starting.perk": "",
+    "starting.strong": "",
+    "starting.smart": "",
+    "starting.deal": "",
+    "starting.anger": "",
+    "starting.timeout": "",
 
     "ui.stats": "属性",
     "ui.strength": "力量",

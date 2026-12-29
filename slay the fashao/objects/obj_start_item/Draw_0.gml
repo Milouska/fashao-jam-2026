@@ -3,6 +3,6 @@ if (hovering || selected) {
 }
 
 draw_set_halign(fa_center)
-draw_text(x, y, type.text)
+draw_text(x, y, global.t(string("starting.{0}", type)))
 draw_set_halign(fa_left)
 
