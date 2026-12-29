@@ -20,12 +20,11 @@ selected = false
 
 function spawn_random_perk() {
     var perk = get_random_perk()
-    instance_create_depth(room_width / 2, room_width / 2, 0, obj_perk, {
-      perk,
-      selected: true,
-      target_x: get_perk_target_x(0),
-      target_y: get_perk_target_y(0),
-    })
+    var inst = instance_create_depth(room_width / 2, room_width / 2, 0, obj_perk)
+    inst.perk = perk
+    inst.selected = true
+    inst.target_x = get_perk_target_x(0)
+    inst.target_y = get_perk_target_y(0)
 
     add_perk(perk.id)
 }
@@ -53,6 +52,11 @@ function select_start(option_id) {
       obj_control.inteligence = 0
       spawn_random_perk()
       call_later(5, time_source_units_frames, spawn_random_perk)
+    break
+
+    case "anger":
+      obj_control.strength += 3
+      obj_control.endurance = 0
     break
 
     case "timeout":
