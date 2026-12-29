@@ -4,11 +4,11 @@ randomize()
 
 defaults = {
     HP: 6, 
-    STRENGHT: 1, //1
-    ENDURANCE: 1, //1
-    STAMINA: 5, //5
-    WISDOM: 0, //0
-    INTELLIGENCE: 4, //4
+    STRENGHT: 1,
+    ENDURANCE: 1, 
+    STAMINA: 5, 
+    WISDOM: 0, 
+    INTELLIGENCE: 4, 
 }
 
 stats = {
@@ -22,7 +22,6 @@ stats = {
 }
 
 swipe_started = false;
-
 is_endgame = false;
 
 // Global shader setup
@@ -55,8 +54,6 @@ function increase_heaven_volume(new_volume) {
 token_select_pitch = 0.9;
 
 function play_draw_end(pitch = 8) {
-    log("HELLOOO")
-    
     if (!audio_is_playing(sfx_draw_end)) and (audio_is_playing(sfx_draw_sustain)){
         var draw_end = audio_play_sound(sfx_draw_end, 1, false);
 		if (audio_is_playing(draw_end)) audio_sound_gain(draw_end, 0.3, 0);
@@ -800,6 +797,8 @@ enum GameState {
     OVER,
     // Choose between 3 random perks
     PERK,
+    // Start of the game, contains random starting hands (and 1 default aka PURE)
+    START
 }
 
 balance_turn = 0
@@ -1016,8 +1015,31 @@ function start_event(state_type, options = { is_crossroads: false }) {
 			spawn_token(TokenType.EVENT_KEY, random(360), 0, random_range(2,4), random(360));
 			
             break
+
+        case GameState.START:
+            log("=== STARTING HAND ===")
+            // Pick 2 random starting hands + default
+            var start_options = array_shuffle([
+                { id: "perk", text: "Start with 1 random perk" },
+                { id: "strong", text: "Start with 1 extra strength and endurance" },
+                { id: "smart", text: "Start with 2 extra intelligence" },
+                { id: "deal", text: "Gain 2 random perks, but 0 intelligence" },
+                { id: "anger", text: "Start with 3 extra strength, but 0 endurance" },
+                { id: "timeout", text: "Start with 3 extra concentration, but 0 intelligence" },
+            ])
+
+            for (var i = 0; i < 3; i++) {
+                call_later(10 * i, time_source_units_frames, method({ i, start_options }, function() {
+                    instance_create_depth(room_width / 2, 200 + i * 40, 1, obj_start_item, {
+                        type: i == 2 
+                            ? { id: "default", text: "Start game without any alterations" }
+                            : start_options[i]
+                    })
+                }))
+            }
+        break
         
-         case GameState.OVER:
+        case GameState.OVER:
             log("=== GAME OVER ===")
             with(obj_token) { instance_destroy() }
             with(obj_enemy) { 
@@ -1027,9 +1049,9 @@ function start_event(state_type, options = { is_crossroads: false }) {
             audio_play_sound(sfx_death, 1, false, 1)
             spawn_token(TokenType.BASIC_RESTART, 0, 20)
             spawn_token(TokenType.BASIC_QUIT, 180, 20)            
-            spawn_token(TokenType.BASIC_SCREENSHOT, 270, 20)
+            spawn_token(TokenType .BASIC_SCREENSHOT, 270, 5)
                 
-            break
+        break
         
         default:
             log("=== UNKNOWN EVENT ===")
@@ -1058,4 +1080,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.WALK)
+start_event(GameState.START)

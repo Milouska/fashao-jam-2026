@@ -19,7 +19,7 @@ if (selected) {
 	    a = 0.5;
 	}
 	
-	if (activate_cd > 0) a = 1;
+	if (activate_cd > 0 || obj_control.game_state == GameState.OVER) a = 1;
 }
 
 

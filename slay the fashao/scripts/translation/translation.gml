@@ -8,6 +8,7 @@ global.en = {
     "event.fork.text": "It appears the tube splits into two.",
     "event.over.text": "You died. Again.",
     "event.perk.text": "Choose a perk",
+    "event.start.text": "Pick a starting hand",
 
     "event.over.enemies": "Enemies slain",
     "event.over.damage": "Damage given",
@@ -87,6 +88,7 @@ global.zh = {
     "event.fork.text": "前方的道路似乎分成了两条。",
     "event.over.text": "你死了。又一次。",
     "event.perk.text": "选择一项福利",
+    "event.start.text": "",
 
     "event.over.enemies": "击杀数",
     "event.over.damage": "造成伤害",
