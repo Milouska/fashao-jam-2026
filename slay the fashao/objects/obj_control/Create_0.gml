@@ -3,9 +3,9 @@ randomize()
 
 defaults = {
     HP: 6, 
-    STRENGHT: 1,
+    STRENGHT: 10, // 1
     ENDURANCE: 1, 
-    STAMINA: 5, 
+    STAMINA: 20, //5 
     WISDOM: 0, 
     INTELLIGENCE: 4, 
 }

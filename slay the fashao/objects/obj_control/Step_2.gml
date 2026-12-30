@@ -236,6 +236,14 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
         array_push(collided_tokens, collidee.id)
         collidee.selected = true
         collidee.play_token_hit()
+
+				// Spawn combo markers
+				var len = array_length(collided_tokens)
+				if (len > 5) {
+					var inst = instance_create_depth(collidee.x, collidee.y, -500, obj_combo_indicator)
+					inst.text = len
+					inst.color = struct_get(obj_control, string("{0}_col", get_token_name(collidee.type)))
+				}
 		
 		if (collidee.target = true) and is_perk_active("target") {
 			with(obj_enemy) enemy_hp -= 1;
