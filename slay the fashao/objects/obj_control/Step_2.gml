@@ -108,7 +108,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	}
 	
 	//screen break line collision check
-	if (instance_exists(obj_screen_slash)) {
+	if (instance_exists(obj_screen_slash) && game_state != GameState.OVER) {
 		var screen = collision_line(mouse_x, mouse_y, mouse_xprevious, mouse_yprevious, obj_screen_slash, true, true);
 		if (screen) {
 			end_player_turn()

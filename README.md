@@ -49,8 +49,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 - finalize: start with WALK always & reset values to default
 - finalize: all perks
 
-- thorn barrier starts very small and gets bigger, splitting the playground in half
-
-- combos: after 6 perks, show combo +n text for a moment next to sliced token
-- perk: 10 of the same sliced tokens in a row does something
-- perk: you can slice one more of the opposite token than before
+- combos (ciselka highlight po 6 tokenech + perk co da bonus za kombo)
+- thorn barrier rework
+- vybalancovat new game + a dat tem tlacitkum lepsi efekty xd (s tim budu potrebovat pomoct)
+- balancing
