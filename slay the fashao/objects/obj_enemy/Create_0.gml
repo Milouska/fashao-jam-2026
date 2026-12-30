@@ -80,9 +80,9 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 65 && obj_control.
 }
 
 // FORTH BOSSFIGHT - queued + after round 99
-if (obj_control.queue_bossfight && obj_control.game_rounds >= 100 && obj_control.game_rounds < 200) {
+if (obj_control.queue_bossfight && obj_control.game_rounds >= 120 && obj_control.game_rounds < 200) {
     type = EnemyType.BABY;
-    enemy_attacks = [0, 0, 0, 12, 0]
+    enemy_attacks = [0, 0, 0, 10, 0]
     enemy_hp = 60
     obj_control.queue_bossfight = false
 }
@@ -91,7 +91,10 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 100 && obj_control
 // The idea is that player is not meant to beat this
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 200 && !obj_control.is_endgame) {
     type = EnemyType.THRONE;
-    enemy_attacks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    enemy_attacks = []
+    for (var i = 1; i <= 41; i++) {
+        array_push(enemy_attacks, i)
+    }
     enemy_hp = 300
     obj_control.queue_bossfight = false
     is_final_bossfight = true
