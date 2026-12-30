@@ -1100,4 +1100,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(has_beat_final_boss ? GameState.START : GameState.WALK)
+start_event(GameState.WALK)
