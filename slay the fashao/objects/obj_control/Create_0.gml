@@ -818,7 +818,7 @@ function start_event(state_type, options = { is_crossroads: false }) {
     player_turn = 0
     
     // First fight after these specific rounds will be a bossfight
-    if (game_rounds == 35 || game_rounds == 50 || game_rounds == 65 || game_rounds == 80 || game_rounds > 200) {
+    if (game_rounds == 35 || game_rounds == 50 || game_rounds == 65 || game_rounds == 80 || game_rounds == 120 || game_rounds > 200) {
         queue_bossfight = true
     }
     
