@@ -285,10 +285,10 @@ function start_player_turn() {
 				        token.direction = random(360);
 						switch (bubble_melody[0]) {
 							case 1:
-								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
 							break;
 							case 2:
-								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
 							break;
 							case 3:
 								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
@@ -305,10 +305,10 @@ function start_player_turn() {
 				        token.direction = random(360);
 						switch (bubble_melody[1]) {
 							case 1:
-								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
 							break;
 							case 2:
-								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
 							break;
 							case 3:
 								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
@@ -325,10 +325,10 @@ function start_player_turn() {
 				        token.direction = random(360);
 						switch (bubble_melody[2]) {
 							case 1:
-								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
 							break;
 							case 2:
-								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
 							break;
 							case 3:
 								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
@@ -348,10 +348,10 @@ function start_player_turn() {
 				        token.direction = random(360);
 						switch (bubble_melody[0]) {
 							case 1:
-								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
 							break;
 							case 2:
-								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
 							break;
 							case 3:
 								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
@@ -368,10 +368,10 @@ function start_player_turn() {
 				        token.direction = random(360);
 						switch (bubble_melody[1]) {
 							case 1:
-								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
 							break;
 							case 2:
-								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
 							break;
 							case 3:
 								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
@@ -391,10 +391,10 @@ function start_player_turn() {
 				        token.direction = random(360);
 						switch (bubble_melody[0]) {
 							case 1:
-								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
 							break;
 							case 2:
-								audio_play_sound(sfx_enemy_lute_2, 4, false, 1, 0, 1);
+								audio_play_sound(sfx_enemy_lute_1, 4, false, 1, 0, 1);
 							break;
 							case 3:
 								audio_play_sound(sfx_enemy_lute_3, 4, false, 1, 0, 1);
@@ -899,14 +899,14 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         ]
                     } else if (inst.game_rounds > 50 && inst.game_rounds <= 85) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
-                        global.enemy_attacks[EnemyType.GIANT].hp = 24
+                        global.enemy_attacks[EnemyType.GIANT].hp = 25
 
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 8
                         global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [3, 2, 3, 0]
 						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 18
 
 						global.enemy_attacks[EnemyType.FISH].bubbles = 3
-						global.enemy_attacks[EnemyType.FISH].hp = 16
+						global.enemy_attacks[EnemyType.FISH].hp = 15
 
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 19
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].attacks = [3, 2, 2, 0]
@@ -934,19 +934,19 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         ]
                     } else if (inst.game_rounds > 85 && inst.game_rounds <= 140) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-                        global.enemy_attacks[EnemyType.GIANT].hp = 32
+                        global.enemy_attacks[EnemyType.GIANT].hp = 34
 
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 9
 						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 20
 						global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [4, 4, 4, 0]
 
 						global.enemy_attacks[EnemyType.FISH].bubbles = 4
-						global.enemy_attacks[EnemyType.FISH].hp = 22
+						global.enemy_attacks[EnemyType.FISH].hp = 20
 
 						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 8
-						global.enemy_attacks[EnemyType.TRIDENT].hp = 20
+						global.enemy_attacks[EnemyType.TRIDENT].hp = 18
 
-                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 22
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 20
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].clouds = 20
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].attacks = [3, 2, 4, 0]
 
@@ -957,12 +957,12 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         global.enemy_attacks[EnemyType.BABY].attacks = [4, 4]
 
                         global.enemy_attacks[EnemyType.LEECH].leech = 2
-                        global.enemy_attacks[EnemyType.LEECH].hp = 16
+                        global.enemy_attacks[EnemyType.LEECH].hp = 14
 
-                        global.enemy_attacks[EnemyType.BORDERLESS].hp = 16
+                        global.enemy_attacks[EnemyType.BORDERLESS].hp = 14
                         global.enemy_attacks[EnemyType.BORDERLESS].attacks = [1, 4, 2, 4, 1, 0]
 
-                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 14
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 12
 
                         global.enemy_pool = [
 							EnemyType.FISH,
@@ -978,23 +978,32 @@ function start_event(state_type, options = { is_crossroads: false }) {
                         ]
                     } else if (inst.game_rounds > 140 && inst.game_rounds <= 200) {
                         global.enemy_attacks[EnemyType.SPLIT_SCREEN].attacks = [3, 4, 0, 2, 0]
-                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 30
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 25
 
                         global.enemy_attacks[EnemyType.FISH].bubbles = 5
-						global.enemy_attacks[EnemyType.FISH].hp = 28
+						global.enemy_attacks[EnemyType.FISH].hp = 22
 
 						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 9
-						global.enemy_attacks[EnemyType.TRIDENT].hp = 26
+						global.enemy_attacks[EnemyType.TRIDENT].hp = 20
 
                         global.enemy_attacks[EnemyType.LEECH].leech = 3
 
-						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 22
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 18
 						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+						global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [4, 5, 4, 0]
+
 
                         global.enemy_attacks[EnemyType.BORDERLESS].hp = 20
-                        global.enemy_attacks[EnemyType.BORDERLESS].attacks = [2, 4, 3, 4, 1, 0]
+                        global.enemy_attacks[EnemyType.BORDERLESS].attacks = [2, 5, 3, 5, 1, 0]
 
-                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 25
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 20
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].clouds = 24
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].attacks = [4, 2, 4, 0]
+
+                        global.enemy_attacks[EnemyType.BABY].hp = 14
+                        global.enemy_attacks[EnemyType.BABY].attacks = [5, 5]
+
+                        global.enemy_attacks[EnemyType.FIRELORD].attacks = [6, 5, 0]
 
                         global.enemy_pool = [
 							EnemyType.FISH,
