@@ -28,10 +28,9 @@ if (pending_slash > 0) {
 				if (missed) {
 					instance_create_depth(room_width / 2 + random_range(-32, 32), room_height / 2 + random_range(-32, 32), -100, obj_miss);
 				} else {
-		            inst.enemy_hp -= dmg * str_mult;
-		            obj_control.stats.damage_given += dmg * str_mult
+								inst.take_damage(dmg * str_mult)
+								
 		            if (inst.is_final_bossfight) {
-		                obj_control.stats.damage_final_boss += dmg * str_mult
 		                obj_control.increase_heaven_volume(dmg * str_mult / inst.max_enemy_hp)
 		            }
 				}
@@ -56,12 +55,9 @@ if (pending_slash > 0) {
 	call_later(len / spd, time_source_units_frames, method({ inst: id, dmg, wis_mult }, function() {
 		if (instance_exists(inst)) {
 	        if (!inst.bubble_barrier) {
-	            inst.enemy_hp -= dmg * wis_mult;
-	            obj_control.stats.damage_given += dmg * wis_mult
-	            inst.enemy_shake = 24;
+							inst.take_damage(dmg * wis_mult)
             
 	            if (inst.is_final_bossfight) {
-	                obj_control.stats.damage_final_boss += dmg * wis_mult
 	                obj_control.increase_heaven_volume(dmg * wis_mult / inst.max_enemy_hp)
 	            }
 	        }else {

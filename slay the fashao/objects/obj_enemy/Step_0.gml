@@ -14,8 +14,7 @@ switch (enemy_state) {
 			enemy_alpha = 1;
             
             if (is_perk_active("longBow")) {
-                enemy_shake = 32;
-                enemy_hp -= 2
+								take_damage(2)
 								show_activated_perk("longBow")
             }
 
@@ -72,7 +71,7 @@ switch (enemy_state) {
 					obj_control.take_damage(damage);
 					
 					if (is_perk_active("thorns")) {
-						enemy_hp -= damage * 2;
+						take_damage(damage * 2)
 						show_activated_perk("thorns", true);
 					}
 				}
@@ -88,7 +87,7 @@ switch (enemy_state) {
 				with(obj_camera) hshake = 20;
 				attacked = true;
 				
-				if (type = EnemyType.LEECH) and (damage > 0) {
+				if (type = EnemyType.LEECH) {
 					repeat(leech) {
 						var stats = [];
 						if (obj_control.strength > 0) array_push(stats, 0);

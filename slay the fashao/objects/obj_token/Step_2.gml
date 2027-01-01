@@ -40,7 +40,7 @@ if (type == TokenType.WISDOM) and (selected == false or (is_perk_active("twoRing
 					wisdom_dir_total = 0;
 					show_activated_perk("twoRings", true)
 					if (target = true) and is_perk_active("target") {
-						with(obj_enemy) enemy_hp -= 1;
+						obj_enemy.take_damage(1)
 						target = false;
 						target_scale = 2;
 						show_activated_perk("target", true)
@@ -50,7 +50,7 @@ if (type == TokenType.WISDOM) and (selected == false or (is_perk_active("twoRing
 				}
 			} else {
 				if (target = true) and is_perk_active("target") {
-					with(obj_enemy) enemy_hp -= 1;
+					obj_enemy.take_damage(1)
 					target = false;
 					target_scale = 2;
 					show_activated_perk("target", true)

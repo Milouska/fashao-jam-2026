@@ -21,7 +21,7 @@ function default_perk_list() {
         "looting",              // ✅
         "twoItems",             // ✅
         "lamp",                 // ✅
-        "odurawaz",
+        "odurawaz",             // ✅
         "imbalance",            // ✅
         "displace",             // ✅
         "midas",                // ✅
@@ -33,7 +33,7 @@ function default_perk_list() {
         "thorns",			    // ✅
         "perfection",			// ✅
         "voodooDoll",           // ✅
-        "target",			    //K
+        "target",			    // ✅
         "heavyWeight",          // ✅
         "rest",                 // ✅
         "baterry",			    // ✅
@@ -258,10 +258,7 @@ function show_activated_perk(perk_id, dream = false) {
     }
 
     if (is_perk_active("dreamcatcher") && obj_control.game_state == GameState.COMBAT) and dream {
-		with(obj_enemy) {
-	        enemy_hp -= 1;
-	        enemy_shake = 32;
-		}
+        obj_enemy.take_damage(1)
     }
 }
 

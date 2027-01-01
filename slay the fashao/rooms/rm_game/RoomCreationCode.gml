@@ -44,7 +44,7 @@ global.enemy_attacks = [
   // Leech
   {
     attacks: [3, 3],
-    hp: 9,
+    hp: 8,
 	leech: 1, //how many stats does leech take
   },
   // Fish
@@ -69,6 +69,11 @@ global.enemy_attacks = [
 	attacks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     hp: 10, //300
   },
+  // BOrderless
+  {
+    attacks: [1, 3, 1, 3, 1, 0],
+    hp: 8,
+  }
 ]
 
 // Base enemy pool
@@ -82,5 +87,7 @@ global.perk_list = default_perk_list()
 global.active_perks = []
 global.hovered_perk = undefined
 global.perk_state = default_perk_state()
+
+global.selected_hand = undefined
 
 get_random_weighted_event.bag = []

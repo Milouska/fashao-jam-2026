@@ -1,19 +1,27 @@
-if (type = EnemyType.CLOUD_MONKEY) {
+if (type == EnemyType.CLOUD_MONKEY) {
 	with(obj_cloud) {
 		gone = true;
 	}
 }
 
-if (type = EnemyType.THORNS) {
+if (type == EnemyType.THORNS) {
 	with(obj_barier) {
 		thorned = false;
 	}
 }
 
-if (type = EnemyType.SPLIT_SCREEN) {
+if (type == EnemyType.SPLIT_SCREEN) {
 	with(obj_screen_slash) {
 		gone = true;
 	}
+}
+
+if (type == EnemyType.LEECH) {
+	obj_control.strength = player_strength
+	obj_control.endurance = player_endurance
+	obj_control.stamina = player_stamina
+	obj_control.wisdom = player_wisdom
+	obj_control.inteligence = player_inteligence
 }
 
 if (is_perk_active("perfection")) {

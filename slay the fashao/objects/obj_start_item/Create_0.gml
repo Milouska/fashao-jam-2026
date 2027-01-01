@@ -28,6 +28,7 @@ function spawn_random_perk() {
 
 function select_start(option_id) {
   selected = true
+  global.selected_hand = id
 
   log(string("Starting with {0}", option_id))
 

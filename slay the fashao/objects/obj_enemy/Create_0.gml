@@ -12,7 +12,8 @@ enum EnemyType {
 	FISH,
 	TRIDENT,
 	LUTE,
-	THRONE
+	THRONE,
+    BORDERLESS,
 }
 
 death_callback = undefined
@@ -74,12 +75,12 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 50 && obj_control.
 // THIRD BOSSFIGHT - queued + after round 60
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 65 && obj_control.game_rounds < 100) {
     type = EnemyType.LUTE;
-    enemy_attacks = [2, 3]
-    enemy_hp = 12
+    enemy_attacks = [2, 3, 3]
+    enemy_hp = 20
     obj_control.queue_bossfight = false
 }
 
-// FORTH BOSSFIGHT - queued + after round 99
+// FOURTH BOSSFIGHT - queued + after round 99
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 120 && obj_control.game_rounds < 200) {
     type = EnemyType.BABY;
     enemy_attacks = [0, 0, 0, 10, 0]
@@ -92,10 +93,10 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 120 && obj_control
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 200 && !obj_control.is_endgame) {
     type = EnemyType.THRONE;
     enemy_attacks = []
-    for (var i = 1; i <= 41; i++) {
+    for (var i = 0; i <= 40; i++) {
         array_push(enemy_attacks, i)
     }
-    enemy_hp = 300
+    enemy_hp = 262
     obj_control.queue_bossfight = false
     is_final_bossfight = true
 }
@@ -166,3 +167,28 @@ pending_fireball = 0;
 
 // Shape
 shape_size = 0
+
+// LEECH steals tokens from a player, but returns them when he dies
+player_strength = obj_control.strength
+player_endurance = obj_control.endurance
+player_stamina = obj_control.stamina
+player_wisdom = obj_control.wisdom
+player_inteligence = obj_control.inteligence
+
+if (type == EnemyType.BORDERLESS) {
+    with(obj_barier) {
+        instance_destroy()
+    }
+}
+
+
+function take_damage(amount, shake = 32) {
+    enemy_hp -= amount
+    enemy_shake = shake
+
+    obj_control.stats.damage_given += amount
+
+    if (is_final_bossfight) {
+        obj_control.stats.damage_final_boss += amount
+    }
+}

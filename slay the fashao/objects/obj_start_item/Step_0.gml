@@ -9,7 +9,7 @@ end_y = start_y + string_height(text) + padding * 2
 
 hovering = point_in_rectangle(mouse_x, mouse_y, start_x, start_y, end_x, end_y)
 
-if (!selected && hovering && mouse_check_button_pressed(mb_left)) {
+if (!selected && hovering && obj_control.swipe_started && is_undefined(global.selected_hand)) {
   select_start(type)
   selected = true
 }

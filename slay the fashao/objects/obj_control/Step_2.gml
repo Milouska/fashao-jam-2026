@@ -60,7 +60,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 	audio_sound_pitch(sfx_draw_sustain, pitch);
 	
 	//If we run out of concentration, we stop the movement
-	if (game_state == GameState.COMBAT) {
+	if (game_state == GameState.COMBAT && !time_stopped) {
 		stamina_cd = approach(stamina_cd, 0, 1);
 		if (is_perk_active("lamp") and warm and (stamina_cd > 0)) stamina_cd += 0.75;
 		stamina_y = lerp(stamina_y, 0, 0.2);
@@ -185,6 +185,14 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 			
 			return;
 		}
+
+		if (collidee.type == TokenType.TIME_STOP_PERK) {
+			show_activated_perk("odurawaz")
+			time_stopped = true
+			time_stopped_used = true
+			with(collidee) instance_destroy();
+			return
+		}
 		
 		if (collidee.type = TokenType.NOTE1_TOKEN or collidee.type = TokenType.NOTE2_TOKEN or collidee.type = TokenType.NOTE3_TOKEN) {
 			if (instance_exists(obj_enemy)) {
@@ -208,17 +216,17 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 					}
 				} else {
 					obj_enemy.bubble_failed = true;
-                    note_pitch = choose(0.35, 0.45, 1.33, 1.7)
+          note_pitch = choose(0.35, 0.45, 1.33, 1.7)
 				}
                     
                 // Play note
                 switch(collidee.type) {
                     case TokenType.NOTE1_TOKEN:
-                        audio_play_sound(sfx_enemy_lute_1, 1, false, 1, 0, note_pitch)
+                        audio_play_sound(sfx_enemy_lute_2, 1, false, 1, 0, note_pitch)
                         break;
                     
                     case TokenType.NOTE2_TOKEN:
-                        audio_play_sound(sfx_enemy_lute_2, 1, false, 1, 0, note_pitch)
+                        audio_play_sound(sfx_enemy_lute_1, 1, false, 1, 0, note_pitch)
                         break;  
                     
                     case TokenType.NOTE3_TOKEN:
@@ -246,7 +254,7 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 				// }
 		
 		if (collidee.target = true) and is_perk_active("target") {
-			with(obj_enemy) enemy_hp -= 1;
+			obj_enemy.take_damage(1, 0)
 			collidee.target = false;
 			collidee.target_scale = 2;
 			show_activated_perk("target", true)

@@ -34,7 +34,7 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
 
 #### Experiments 
 
-**Intelligence as a token**
+- **Intelligence as a token**
   - intelligence tokens spawn
   - slicing int tokens, gives you ammo for fireballs
   - slicing int tokens also gives you magic armor
@@ -43,17 +43,12 @@ And listened to [this playlist](https://open.spotify.com/playlist/5jH5YWqYkvVJSB
   - enemies now have two types of attacks, normal and fireball (magic)
   - deals 1 dmg to int tokens, 2 damage to shields
 
-**Combos**
-- combos (ciselka highlight po 6 tokenech + perk co da bonus za kombo)
+- **Combo perk**
+  - Slicing more than X tokens enters a combo which then rewards you somehow
 
-#### TODO
+- **Token shrink**
+  - Enemy that shrinks tokens
 
-- finalize translations everywhere
-- finalize: start with WALK always & reset values to default
-- finalize: all perks
-
-- thorn barrier rework
-- vybalancovat new game + a dat tem tlacitkum lepsi efekty xd (s tim budu potrebovat pomoct)
-- balancing
-
-一上下不专两个中为之乎了二于亡交人代以任休会伤似但位低体何你供保倍值倾做停全减几击分切到剂前割力加动劳包匕化十升半即去又双反发受变口只可司合同后吸周命和回围圈圣在场塔增复外多大天失夺好始娃子字它完宝害对寿将少局属巫已币师常帽平并应开弓弹当得御思性恢息恰意慢慧戏成或战房所手才打承护抵拉择挡捕换掉掠接掷提改攻效敌数斗斜斯时是智最有未机杀条板果标格梦棘次止死每毒水池泉注流消游潘火灯点牌狂献率环现球瓦瓶生用电画留疯疲的益盏盒直盾砸祈神祭祷移空第等算管箱级终绕给缓网罗美翻者而耐耗肉肌背能脑至荆药获落蜍蟾蠢血衡补被解触记货质起超路转达迈还连适选逝造道重量钢铁长间防降限随非靶项额首魔鲁…。（），？
+- **Rework thorns enemy**
+  - Every turn it shrinks the thorns by 25% -> 50% -> 25% -> 0%
+  - Players then have to choose whether they slice tokens inside or outside of this boundary

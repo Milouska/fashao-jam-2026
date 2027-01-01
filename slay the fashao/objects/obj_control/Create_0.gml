@@ -3,9 +3,9 @@ randomize()
 
 defaults = {
     HP: 6, 
-    STRENGHT: 10, // 1
+    STRENGHT: 1,
     ENDURANCE: 1, 
-    STAMINA: 20, //5 
+    STAMINA: 5,
     WISDOM: 0, 
     INTELLIGENCE: 4, 
 }
@@ -22,7 +22,7 @@ stats = {
 
 // After players beat final boss, we unlock the choice at the beginning of the game
 ini_open("data.ini")
-has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 0)
+has_beat_final_boss = ini_read_real("stats", "has_beat_final_boss", 1)
 ini_close()
 
 swipe_started = false;
@@ -91,6 +91,9 @@ stamina_cd_max = 0;
 stamina_inc = 9;
 stamina_y = 0;
 warm = false;
+
+time_stopped = false
+time_stopped_used = false
 
 //draw surface
 draw_surf = noone;
@@ -167,8 +170,7 @@ function start_player_turn() {
     turn_finished = false
 
     if (is_perk_active("poisonFlask") && player_turn > 0 && instance_exists(obj_enemy)) {
-        obj_enemy.enemy_hp -= player_turn
-        obj_enemy.enemy_shake = 32
+        obj_enemy.take_damage(player_turn)
         show_activated_perk("poisonFlask", true)
     }
 	
@@ -228,6 +230,10 @@ function start_player_turn() {
 		spawn_token(TokenType.LAMP_PERK);
         show_activated_perk("lamp", true)
 	}
+
+    if (is_perk_active("odurawaz") && !time_stopped_used) {
+        spawn_token(TokenType.TIME_STOP_PERK)
+    }
 	
 	with(obj_enemy) {
 		if (type == EnemyType.NIGHTMARE) {
@@ -418,6 +424,8 @@ function end_player_turn() {
 	with(obj_levelup_bg) state = 1;
         
     play_draw_end()
+
+    time_stopped = false
         
     token_select_pitch = 0.9
     turn_finished = true
@@ -816,6 +824,8 @@ function start_event(state_type, options = { is_crossroads: false }) {
     game_state = state_type
     game_rounds++
     player_turn = 0
+
+    time_stopped_used = false
     
     // First fight after these specific rounds will be a bossfight
     if (game_rounds == 35 || game_rounds == 50 || game_rounds == 65 || game_rounds == 80 || game_rounds == 120 || game_rounds > 200) {
@@ -867,15 +877,15 @@ function start_event(state_type, options = { is_crossroads: false }) {
                     } else if (inst.game_rounds > 35 && inst.game_rounds <= 50) {
                         global.enemy_attacks[EnemyType.BABY].hp = 6
                         global.enemy_attacks[EnemyType.BABY].attacks = [3, 3]
+
                         global.enemy_attacks[EnemyType.GIANT].attacks = [1, 2, 3, 4, 5]
                         global.enemy_attacks[EnemyType.GIANT].hp = 12
 
                         global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [0,0,6]
-                        global.enemy_attacks[EnemyType.NIGHTMARE].hp = 14
+                        global.enemy_attacks[EnemyType.NIGHTMARE].hp = 16
+						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 7
 
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].clouds = 13
-						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 7
-                        global.enemy_attacks[EnemyType.NIGHTMARE].hp = 16
 
                         global.enemy_pool = [
                             EnemyType.BABY,
@@ -885,20 +895,29 @@ function start_event(state_type, options = { is_crossroads: false }) {
                             EnemyType.NIGHTMARE,
                             EnemyType.LEECH,
                             EnemyType.THORNS,
+                            EnemyType.BORDERLESS,
                         ]
-                    } else if (inst.game_rounds > 50 && inst.game_rounds <= 65) {
+                    } else if (inst.game_rounds > 50 && inst.game_rounds <= 85) {
                         global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 24
-						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+
+						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 8
                         global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [3, 2, 3, 0]
-						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 21
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 18
+
 						global.enemy_attacks[EnemyType.FISH].bubbles = 3
 						global.enemy_attacks[EnemyType.FISH].hp = 16
+
                         global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 19
-                        global.enemy_attacks[EnemyType.FIRELORD].hp = 22
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].attacks = [3, 2, 2, 0]
+
+                        global.enemy_attacks[EnemyType.FIRELORD].hp = 15
                         global.enemy_attacks[EnemyType.FIRELORD].attacks = [4, 2, 0]
+
                         global.enemy_attacks[EnemyType.THORNS].attacks = [3, 0, 3, 3, 0]
-                        global.enemy_attacks[EnemyType.THORNS].hp = 18
+                        global.enemy_attacks[EnemyType.THORNS].hp = 17
+                        
+                        global.enemy_attacks[EnemyType.LEECH].hp = 11
 
                         global.enemy_pool = [
                             EnemyType.BABY,
@@ -913,20 +932,37 @@ function start_event(state_type, options = { is_crossroads: false }) {
                             EnemyType.SPLIT_SCREEN,
 							EnemyType.TRIDENT,
                         ]
-                    } else if (inst.game_rounds > 65 && inst.game_rounds <= 200) {
-                        global.enemy_attacks[EnemyType.GIANT].attacks = [2, 3, 4, 5, 6, 7, 8, 9]
+                    } else if (inst.game_rounds > 85 && inst.game_rounds <= 140) {
+                        global.enemy_attacks[EnemyType.GIANT].attacks = [1, 2, 3, 4, 5, 6, 7, 8, 9]
                         global.enemy_attacks[EnemyType.GIANT].hp = 32
-						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
-						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 27
-						global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [0, 0, 9]
+
+						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 9
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 20
+						global.enemy_attacks[EnemyType.NIGHTMARE].attacks = [4, 4, 4, 0]
+
 						global.enemy_attacks[EnemyType.FISH].bubbles = 4
 						global.enemy_attacks[EnemyType.FISH].hp = 22
-						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 9
-                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 24
-                        global.enemy_attacks[EnemyType.FIRELORD].hp = 25
-                        global.enemy_attacks[EnemyType.FIRELORD].attacks = [8, 4, 0]
-                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].attacks = [6, 10, 0, 2]
-                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 38
+
+						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 8
+						global.enemy_attacks[EnemyType.TRIDENT].hp = 20
+
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 22
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].clouds = 20
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].attacks = [3, 2, 4, 0]
+
+                        global.enemy_attacks[EnemyType.FIRELORD].hp = 18
+                        global.enemy_attacks[EnemyType.FIRELORD].attacks = [5, 4, 0]
+
+                        global.enemy_attacks[EnemyType.BABY].hp = 10
+                        global.enemy_attacks[EnemyType.BABY].attacks = [4, 4]
+
+                        global.enemy_attacks[EnemyType.LEECH].leech = 2
+                        global.enemy_attacks[EnemyType.LEECH].hp = 16
+
+                        global.enemy_attacks[EnemyType.BORDERLESS].hp = 16
+                        global.enemy_attacks[EnemyType.BORDERLESS].attacks = [1, 4, 2, 4, 1, 0]
+
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 14
 
                         global.enemy_pool = [
 							EnemyType.FISH,
@@ -938,6 +974,41 @@ function start_event(state_type, options = { is_crossroads: false }) {
 							EnemyType.TRIDENT,
 							EnemyType.GIANT,
 							EnemyType.LUTE,
+                            EnemyType.BORDERLESS,
+                        ]
+                    } else if (inst.game_rounds > 140 && inst.game_rounds <= 200) {
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].attacks = [3, 4, 0, 2, 0]
+                        global.enemy_attacks[EnemyType.SPLIT_SCREEN].hp = 30
+
+                        global.enemy_attacks[EnemyType.FISH].bubbles = 5
+						global.enemy_attacks[EnemyType.FISH].hp = 28
+
+						global.enemy_attacks[EnemyType.TRIDENT].tridents_spawn = 9
+						global.enemy_attacks[EnemyType.TRIDENT].hp = 26
+
+                        global.enemy_attacks[EnemyType.LEECH].leech = 3
+
+						global.enemy_attacks[EnemyType.NIGHTMARE].hp = 22
+						global.enemy_attacks[EnemyType.NIGHTMARE].tokens = 10
+
+                        global.enemy_attacks[EnemyType.BORDERLESS].hp = 20
+                        global.enemy_attacks[EnemyType.BORDERLESS].attacks = [2, 4, 3, 4, 1, 0]
+
+                        global.enemy_attacks[EnemyType.CLOUD_MONKEY].hp = 25
+
+                        global.enemy_pool = [
+							EnemyType.FISH,
+                            EnemyType.FIRELORD,
+                            EnemyType.CLOUD_MONKEY,
+                            EnemyType.NIGHTMARE,
+                            EnemyType.THORNS,
+                            EnemyType.SPLIT_SCREEN,
+							EnemyType.TRIDENT,
+							EnemyType.GIANT,
+							EnemyType.LUTE,
+                            EnemyType.BORDERLESS,
+                            EnemyType.LEECH,
+                            EnemyType.BABY,
                         ]
                     }
                 }))
@@ -1050,7 +1121,7 @@ function start_event(state_type, options = { is_crossroads: false }) {
 
             for (var i = 0; i < 3; i++) {
                 call_later(10 * i, time_source_units_frames, method({ i, start_options }, function() {
-                    instance_create_depth(room_width / 2, 200 + i * 40, 1, obj_start_item, {
+                    instance_create_depth(room_width / 2, 200 + i * 50, 1, obj_start_item, {
                         type: i == 2 
                             ? "default"
                             : start_options[i]
@@ -1100,4 +1171,4 @@ function spawn_barier(radius = 144) {
 }
 
 /// START OF THE GAME - always walk VvvvvV
-start_event(GameState.WALK)
+start_event(has_beat_final_boss ? GameState.START : GameState.WALK)

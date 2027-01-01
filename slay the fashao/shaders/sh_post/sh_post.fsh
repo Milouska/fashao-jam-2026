@@ -17,8 +17,8 @@ const float PIXEL_SIZE    = 1.0;   // size of effect pixels in game pixels (1, 2
 const float DITHER_LEVELS = 24.0;  // pattern strength: lower = stronger
 const float DITHER_HARD   = 1.0;   // 0 = soft pattern (never steps), 1 = hard colour steps
 
-const float GRAIN         = 0.01;  // opacity of the noise (light specks on dark, dark on light)
-const float GRAIN_FPS     = 3.0;  // how often the noise changes
+const float GRAIN         = 0.03;  // opacity of the noise (light specks on dark, dark on light)
+const float GRAIN_FPS     = 10.0;  // how often the noise changes
 
 const float CHROMA_EDGE   = 1.5;   // permanent fringe at the screen corners, in effect pixels
 const float CHROMA_REACH  = 0.25;   // how far that fringe extends inward: 0 = none, 1 = to the centre
