@@ -258,7 +258,9 @@ function show_activated_perk(perk_id, dream = false) {
     }
 
     if (is_perk_active("dreamcatcher") && obj_control.game_state == GameState.COMBAT) and dream {
-        obj_enemy.take_damage(1)
+        with(obj_enemy) {
+            take_damage(1)
+        }
     }
 }
 

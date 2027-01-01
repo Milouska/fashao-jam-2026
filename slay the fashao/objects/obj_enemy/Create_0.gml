@@ -76,7 +76,7 @@ if (obj_control.queue_bossfight && obj_control.game_rounds >= 50 && obj_control.
 if (obj_control.queue_bossfight && obj_control.game_rounds >= 65 && obj_control.game_rounds < 100) {
     type = EnemyType.LUTE;
     enemy_attacks = [2, 3, 3]
-    enemy_hp = 20
+    enemy_hp = 15
     obj_control.queue_bossfight = false
 }
 
@@ -180,7 +180,6 @@ if (type == EnemyType.BORDERLESS) {
         instance_destroy()
     }
 }
-
 
 function take_damage(amount, shake = 32) {
     enemy_hp -= amount
