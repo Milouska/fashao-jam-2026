@@ -254,7 +254,9 @@ if (mouse_check_button(mb_left) && swipe_started && !turn_finished) {
 				// }
 		
 		if (collidee.target = true) and is_perk_active("target") {
-			obj_enemy.take_damage(1, 0)
+			with(obj_enemy) {
+				take_damage(1, 0)
+			}
 			collidee.target = false;
 			collidee.target_scale = 2;
 			show_activated_perk("target", true)
