@@ -58,7 +58,8 @@ function increase_heaven_volume(new_volume) {
 token_select_pitch = 0.9;
 
 function play_draw_end(pitch = 8) {
-    if (!audio_is_playing(sfx_draw_end)) and (audio_is_playing(sfx_draw_sustain)){
+    if (audio_is_playing(sfx_draw_sustain)){
+		if (audio_is_playing(sfx_draw_end)) audio_stop_sound(sfx_draw_end);
         var draw_end = audio_play_sound(sfx_draw_end, 1, false);
 		if (audio_is_playing(draw_end)) audio_sound_gain(draw_end, 0.3, 0);
 		if (audio_is_playing(draw_end)) audio_sound_pitch(draw_end, 0.8);
